@@ -1,0 +1,228 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "id": "cell-0",
+      "metadata": {},
+      "source": [
+        "# BERT and XLM-RoBERTa Homework\n",
+        "\n",
+        "Run the cells in order in Google Colab."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "id": "cell-1",
+      "metadata": {},
+      "source": [
+        "%pip install -q \"transformers<5\" sentencepiece pandas scikit-learn"
+      ],
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "cell_type": "markdown",
+      "id": "cell-2",
+      "metadata": {},
+      "source": [
+        "## 1. Understanding BERT and XLM-RoBERTa\n",
+        "\n",
+        "Both models are Transformer encoders. Self-attention lets each token use context from both sides of the input, including across two sentences. This helps with tasks like natural language inference, where the model predicts the relationship between a premise and a hypothesis.\n",
+        "\n",
+        "| Model | Tokenization | Pretrained versions |\n",
+        "|---|---|---|\n",
+        "| BERT | WordPiece splits text into subwords. The uncased tokenizer lowercases input. | `bert-base-uncased` is an English model. `bert-base-cased` preserves case, and `bert-large-uncased` has a larger encoder. |\n",
+        "| XLM-RoBERTa | SentencePiece splits text into subwords using a shared multilingual vocabulary. | `xlm-roberta-base` and the larger `xlm-roberta-large` were pretrained on text from 100 languages. |\n",
+        "\n",
+        "[Google BERT model card](https://huggingface.co/google-bert/bert-base-uncased) · [XLM-RoBERTa model card](https://huggingface.co/FacebookAI/xlm-roberta-base)"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "id": "cell-3",
+      "metadata": {},
+      "source": [
+        "from transformers import BertTokenizer, XLMRobertaTokenizer\n",
+        "\n",
+        "bert = BertTokenizer.from_pretrained(\"google-bert/bert-base-uncased\")\n",
+        "xlmr = XLMRobertaTokenizer.from_pretrained(\"FacebookAI/xlm-roberta-base\")\n",
+        "\n",
+        "tokenizers = {\"BERT\": bert, \"XLM-RoBERTa\": xlmr}"
+      ],
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "cell_type": "markdown",
+      "id": "cell-4",
+      "metadata": {},
+      "source": [
+        "## 2. Tokenizing text\n",
+        "\n",
+        "`input_ids` are vocabulary IDs. The `attention_mask` marks which positions the model should pay attention to. For this classification task, `labels` are the target classes taken from the CSV's `label` column."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "id": "cell-5",
+      "metadata": {},
+      "source": [
+        "premise = \"A musician is playing the piano.\"\n",
+        "hypothesis = \"Someone is making music.\"\n",
+        "\n",
+        "for name, tokenizer in tokenizers.items():\n",
+        "    single = tokenizer.encode_plus(premise, add_special_tokens=True)\n",
+        "    pair = tokenizer.encode_plus(premise, text_pair=hypothesis, add_special_tokens=True)\n",
+        "\n",
+        "    for example, encoded in [(\"Single\", single), (\"Pair\", pair)]:\n",
+        "        print(name, example)\n",
+        "        print(\"input_ids:\", encoded[\"input_ids\"])\n",
+        "        print(\"attention_mask:\", encoded[\"attention_mask\"])\n",
+        "        # Keep special tokens visible so the sentence boundaries are easy to see.\n",
+        "        print(\"decoded:\", tokenizer.decode(encoded[\"input_ids\"], skip_special_tokens=False))\n",
+        "        print()"
+      ],
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "cell_type": "markdown",
+      "id": "cell-6",
+      "metadata": {},
+      "source": [
+        "## 3. Preparing model input\n",
+        "\n",
+        "BERT formats a pair as `[CLS] A [SEP] B [SEP]`. XLM-RoBERTa formats it as `<s> A </s></s> B </s>`. Passing `add_special_tokens=True` lets each tokenizer insert its own boundary tokens."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "id": "cell-7",
+      "metadata": {},
+      "source": [
+        "max_length = 24\n",
+        "\n",
+        "for name, tokenizer in tokenizers.items():\n",
+        "    print(name)\n",
+        "    print(\"Special tokens:\", tokenizer.special_tokens_map)\n",
+        "    print(\"Vocabulary size:\", tokenizer.vocab_size)\n",
+        "\n",
+        "    for example, first_text in [(\"Short\", premise), (\"Long\", (premise + \" \") * 10)]:\n",
+        "        # max_length includes special tokens and applies to both sentences together.\n",
+        "        # Short inputs are padded. Long inputs are truncated to fit.\n",
+        "        encoded = tokenizer.encode_plus(\n",
+        "            first_text,\n",
+        "            text_pair=hypothesis,\n",
+        "            add_special_tokens=True,\n",
+        "            max_length=max_length,\n",
+        "            padding=\"max_length\",\n",
+        "            truncation=True,\n",
+        "            return_attention_mask=True,\n",
+        "        )\n",
+        "        print(example, \"tokens:\", tokenizer.convert_ids_to_tokens(encoded[\"input_ids\"]))\n",
+        "        # 1 marks text or a special token. 0 marks padding.\n",
+        "        print(example, \"attention_mask:\", encoded[\"attention_mask\"])\n",
+        "    print()"
+      ],
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "cell_type": "markdown",
+      "id": "cell-8",
+      "metadata": {},
+      "source": [
+        "## 4. Loading and exploring the dataset\n",
+        "\n",
+        "Use `premise` and `hypothesis` as the sentence pair and `label` as the training target. The test set supplies the sentence pairs for prediction."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "id": "cell-9",
+      "metadata": {},
+      "source": [
+        "from io import BytesIO\n",
+        "from pathlib import Path\n",
+        "from urllib.request import urlretrieve\n",
+        "from zipfile import ZipFile\n",
+        "\n",
+        "import pandas as pd\n",
+        "from IPython.display import display\n",
+        "\n",
+        "dataset_url = \"https://github.com/devtlv/Datasets-GEN-AI-Bootcamp/raw/refs/heads/main/Week%206/W6D1%20GenAi%20France/Basics%20of%20BERT%20and%20XLM-RoBERTa%20-%20PyTorch%20-%202.zip\"\n",
+        "archive_path = Path(\"bert_xlmr_dataset.zip\")\n",
+        "if not archive_path.exists():\n",
+        "    urlretrieve(dataset_url, archive_path)\n",
+        "\n",
+        "# The outer ZIP contains two ZIP files, each holding one CSV.\n",
+        "folder = \"Basics of BERT and XLM-RoBERTa - PyTorch\"\n",
+        "with ZipFile(archive_path) as archive:\n",
+        "    train_df = pd.read_csv(BytesIO(archive.read(f\"{folder}/train.csv.zip\")), compression=\"zip\")\n",
+        "    test_df = pd.read_csv(BytesIO(archive.read(f\"{folder}/test.csv.zip\")), compression=\"zip\")\n",
+        "\n",
+        "print(\"Training shape:\", train_df.shape)\n",
+        "display(train_df.head())\n",
+        "print(\"Test shape:\", test_df.shape)\n",
+        "display(test_df.head())\n",
+        "\n",
+        "# Keep the two text columns and their corresponding target labels.\n",
+        "features = train_df[[\"premise\", \"hypothesis\"]]\n",
+        "labels = train_df[\"label\"]"
+      ],
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "cell_type": "markdown",
+      "id": "cell-10",
+      "metadata": {},
+      "source": [
+        "## 5. Creating cross-validation folds\n",
+        "\n",
+        "Stratification keeps the label proportions approximately the same in each split. Each training row is used for validation once across the five folds."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "id": "cell-11",
+      "metadata": {},
+      "source": [
+        "from sklearn.model_selection import StratifiedKFold\n",
+        "\n",
+        "kf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\n",
+        "training_splits = []\n",
+        "validation_splits = []\n",
+        "\n",
+        "print(\"Full training set label proportions (%):\")\n",
+        "print(labels.value_counts(normalize=True).sort_index().mul(100).round(2).to_dict())\n",
+        "\n",
+        "for fold, (train_idx, val_idx) in enumerate(kf.split(features, labels), start=1):\n",
+        "    # split() returns row positions, so use iloc to select the original rows.\n",
+        "    fold_train = train_df.iloc[train_idx]\n",
+        "    fold_val = train_df.iloc[val_idx]\n",
+        "    training_splits.append(fold_train)\n",
+        "    validation_splits.append(fold_val)\n",
+        "\n",
+        "    print(f\"Fold {fold}: {len(fold_train)} training, {len(fold_val)} validation\")\n",
+        "    for name, split in [(\"Training\", fold_train), (\"Validation\", fold_val)]:\n",
+        "        proportions = split[\"label\"].value_counts(normalize=True).sort_index()\n",
+        "        print(f\"  {name} label proportions (%):\", proportions.mul(100).round(2).to_dict())"
+      ],
+      "outputs": [],
+      "execution_count": null
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3",
+      "language": "python"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
