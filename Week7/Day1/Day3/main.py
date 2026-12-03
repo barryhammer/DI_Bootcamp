@@ -6,6 +6,7 @@ from transformers import BertForSequenceClassification, BertTokenizer
 import random
 import numpy as np
 
+
 # 1. Initialize the tokenizer for our chosen model
 MODEL_NAME = "bert-base-uncased"
 SEED = 555
