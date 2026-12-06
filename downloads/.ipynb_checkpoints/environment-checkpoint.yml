@@ -1,0 +1,20 @@
+name: sentiment-env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - jupyter
+  - notebook
+  - numpy
+  - pandas
+  - scikit-learn
+  - nltk
+  - spacy
+  - textblob
+  - vaderSentiment
+  - transformers
+  - pytorch
+  - matplotlib
+  - seaborn
+  - pip

@@ -1,0 +1,45 @@
+pyproject.toml is the standard configuration file for modern Python projects, unifying build settings, project metadata, dependencies, and tool configurations in one place. It replaces older scattered files like setup.py, setup.cfg, requirements.txt, and .flake8.
+
+Core Sections (Tables)
+
+Per the Python Packaging User Guide, a pyproject.toml file consists of up to four primary TOML tables:
+• [build-system]. Declares which build backend (such as setuptools, hatchling, flit_core, or poetry-core) and build dependencies are needed to package the project.
+• [project]. Defines standard package metadata including name, version, description, requires-python, runtime dependencies, optional-dependencies, and CLI entry points ([project.scripts]).
+• [dependency-groups]. Specifies non-published dependencies required for local development tasks like testing, linting, or building documentation.
+• [tool.*]. Stores tool-specific configurations under subtables (for example, [tool.pytest.ini_options], [tool.ruff], or [tool.mypy]), eliminating separate config files.
+
+Minimal Example
+
+toml
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "my-package"
+version = "0.1.0"
+description = "A short description of the project"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4.0",
+]
+
+[tool.ruff]
+line-length = 88
+Use code with caution.
+
+Common Workflow
+
+• Editable local install. Run pip install -e . (or uv sync / poetry install) in the root directory to install the package and its runtime dependencies into an active virtual environment.
+• Building distributions. Run python -m build to generate .whl and .tar.gz distribution archives using the declared [build-system] backend.
+If you're setting up a new file or migrating an existing project, let me know:
+• Project type (distributable library, CLI tool, or web/data application)
+• Package manager or build tool (pip, uv, Poetry, Hatch, or Setuptools)
+• Development tools you want configured (Ruff, pytest, mypy, etc.)
