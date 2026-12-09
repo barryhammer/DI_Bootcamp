@@ -1453,10 +1453,85 @@ button.addEventListener('click', () => {
 **querySelector()** takes a CSS selector and returns the *first* matching element, or null if there is no match.  
 **addEventListener()** tells the browser what to do when the event happens.  
 `defer` lets the browser parse the HTML before running the external script.
+#### Forms
+DOM Forms let you access, read, validate, and dynamically control HTML <form> elements and their inputs using JavaScript.  
+A DOM form is an HTML `<form>` that JavaScript can read and interact with through the Document Object Model (DOM). A typical workflow is to find the form, read its inputs, and handle what happens when the user submits it.
+1. DOM forms
+    ```
+    <form id="signup-form">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" required minlength="3">
 
-For form inputs, use `.value` to read what the user typed. Listen for the submit event on the form itself. If your JavaScript handles the submission, use `event.preventDefault()` to prevent the browser’s usual form submission.
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required>
+
+    <button type="submit">Sign up</button>
+    <button type="reset">Clear</button>
+
+    <p id="form-message" role="status"></p>
+    </form>
+    ```
+    Each input has two identifiers with different jobs.
+    * `id` identifies the element in the page. The label’s for attribute matches it, so clicking the label focuses the input.
+    * `name` identifies the field in the submitted data. JavaScript can also use it to find a field within a form.
+    * `type` tells the browser what kind of input to expect. Here, `type="email"` also enables basic email format validation.
+2. Accessing forms and inputs
+    ```
+    const form = document.querySelector("#signup-form");
+
+    const usernameInput = form.elements.namedItem("username");
+    const emailInput = form.elements.namedItem("email");
+
+    console.log(usernameInput.value);
+    console.log(emailInput.value);
+    document.querySelector() finds the form by its id. form.elements.namedItem() looks for a control inside that form by its name or id. You can also select an input directly with document.querySelector("#email").
+    ```
+    Read `.value`` when you need the current value, usually inside an event handler. If you read it when the page first loads, you’ll get whatever was in the field at that moment.
+3. Common methods and properties
+    * **input.value**: Reads or sets the current value as a string.
+    * **input.checked**: Reads or sets whether a checkbox or radio button is selected.
+    * **input.disabled**: Reads or sets whether the user can interact with the input.  Disabled fields are omitted from submitted form data.
+    * **form.elements**: Gives you the controls associated with the form.
+    * **new FormData(form)**: Collects the form’s submitted values so you can retrieve them by name, such as `data.get("email")`.
+    * **form.reset()**: Restores the fields to their initial values. If they started empty, it clears them.
+    * **form.checkValidity()**: Returns true if the form passes its validation rules.
+    * **form.reportValidity()**: Checks the rules and asks the browser to show validation messages if any fields fail.
+4. Handling events and validation
+    Listen for submit on the form so the same code runs whether the user clicks Sign up or presses Enter. Place this script after the HTML form, or load it as an external script with defer.
+    ```
+    const form = document.querySelector("#signup-form");
+    const usernameInput = form.elements.namedItem("username");
+    const message = document.querySelector("#form-message");
+
+    form.addEventListener("submit", (event) => {
+    event.preventDefault(); // Keep the browser from submitting and navigating away.
+
+    const data = new FormData(form);
+    const username = data.get("username").trim();
+
+    // Apply the length rule after removing spaces from both ends.
+    if (username.length < 3) {
+        message.textContent = "Enter a username with at least three characters.";
+        usernameInput.focus();
+        return;
+    }
+
+    message.textContent = `Thanks, ${username}! Your form passed validation.`;
+    });
+
+    form.addEventListener("reset", () => {
+    message.textContent = "";
+    });
+    ```  
+    The browser checks `required`, `minlength`, and the `email` format before the submit handler runs. If a field fails, the browser shows its own message and the handler doesn’t run. The JavaScript adds a rule that HTML alone doesn’t capture here. For example, "  A" has three characters as typed, but only one after `.trim()`.
+
+    Two other events are useful when you want feedback before submission.
+    - `input` fires as the user changes a field, which is useful for a live character count.
+    - `change` fires when a change is committed, such as when the user selects an option or leaves a text field after editing it.  
+
+    This example validates the form in the browser and displays a message. If you connect it to an API, validate the data on the server too, since requests can reach the API without going through the form.
 ### Errors and exceptions
-To test against failures and to handle the failure, you can use try, catch, and throw work together to handle runtime errors gracefully without crashing your entire program.
+To test against failures and to handle the failure, use `try`, `catch`, and `throw`. They  work together to handle runtime errors gracefully without crashing your entire program.
 * **try**: Defines a block of code to run and test for errors. If an error occurs, execution stops immediately and jumps to the catch block.
 * **catch**: Defines a block of code that runs only if an error is thrown inside the try block. It receives the error object so you can inspect or recover from it.
 * **throw**: Manually creates and raises a custom error. You can throw any value (strings, numbers, objects), though throwing an Error instance is best practice because it captures a stack trace.
@@ -1616,7 +1691,7 @@ The ***first*** `await` gets the response. The ***second*** await reads its body
     console.log(userRoles.has('Bob'));   // true
     console.log(userRoles.size);         // 2
 
-    ```  
+    ```
     One thing to watch for is that `+` can add numbers **or** join strings. Input values from a form are *strings*, so convert them before doing arithmetic.
     ```
     console.log('5' + 2) // '52'
