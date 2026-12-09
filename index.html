@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My first JavaScript button</title>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button type="button" id="myButton">Click me!</button>
+  <script>
+    const button = document.getElementById('myButton');
+
+button.addEventListener('click', () => {
+  alert('Button was clicked!');
+});
+  </script>
+</body>
+</html>
