@@ -86,6 +86,49 @@ To use GitHub, you must make a new account. You can then create a repository to 
 ![Colab](Colab.jpg) 
 
 - **Terminal or Command Prompt?**: Each machine has a built-in text-based command-line shell that lets you run commands, manage files, troubleshoot issues, and automate tasks with `batch` (.bat) scripts. What you have depends on your machine. Windows users can open a Command Prompt with *Window+cmd*. Mac users can open Terminal on their machines. For the purposes of this document, the term **Terminal** will be used for both.  
+
+## A high-level description of how everything works together
+We will be discussing many different topics over the coming weeks, including topics that will seem strange when you first use them. The following text is given here to give you an idea how everything works together, and where the end-goal will be.
+### Programming basics
+**Basic Python**. Python is a programming language you can use to automate tasks, process data, and build applications. You start with variables, strings, lists, dictionaries, conditions, loops, and functions. In the study assistant, a first Python script could go through a list of notes and print the ones that contain a keyword. That exercise teaches a pattern you’ll reuse throughout the course: take some input, apply a rule, and return a result.
+
+**Basic JavaScript**. JavaScript is the language you use to make a web page respond to the user. Many ideas carry over from Python, including conditions, loops, and functions. In the browser, JavaScript can also interact with the DOM, the browser’s representation of the HTML page. The study assistant could listen for a form submission, read the question from an input field, and display the answer on the page.
+### Building a full-stack application
+**Advanced Python**. As a Python program grows, you learn to split it into modules, handle errors, work with files and external packages, and isolate dependencies in a virtual environment. You’ll also encounter tools such as classes for grouping related data and behavior, and decorators for wrapping functions with reusable behavior. For the study assistant, you could separate reading notes, preparing them for search, and answering questions into modules you can test independently.
+
+**Advanced JavaScript**. Array methods such as map, filter, and reduce help you transform and summarize data. Promises and `async`/`await` help you work with operations that take time, such as a network request. In the study assistant, JavaScript can show a loading message while it waits for an answer, display the answer and its sources when they arrive, and show an error if the request fails.
+
+*Node.js*. Node.js lets you run JavaScript outside the browser, including on a server. In the study assistant, a Node.js server could receive the browser’s question, contact the database or a Python service, and send an answer back. If you use both languages, Node.js runs the server-side JavaScript and Python runs in its own process or service. They can communicate through an API.
+
+*SQL databases*. A relational database such as PostgreSQL stores structured information in tables. Each row in a notes table might hold a note’s ID, title, and text, while a separate table records the questions students asked. SQL is the language you use to insert, retrieve, update, and delete records. You could use it to retrieve all notes for one topic or link a saved question to the student who asked it.
+
+*JSON*. JSON is a text format for exchanging structured data. It represents values such as strings, numbers, booleans, arrays, and objects. The browser could send a question as {"question": "What is tokenization?"}, then receive an answer and a list of sources in JSON. Both Python and JavaScript can convert between JSON text and their own data structures.
+
+**APIs**. An API defines how one piece of software can request something from another. In a web API, an endpoint is a URL and HTTP method you use for a particular operation. For example, the study assistant might use GET /api/notes to read notes and POST /api/questions to submit a question. The browser uses fetch() to make the request, and the server sends back an HTTP status code and, often, a JSON response.
+
+### Adding language and AI features
+**Natural Language Processing (NLP)**. NLP is the field concerned with how computers analyze and work with human language. It includes tasks such as splitting text into tokens, detecting sentiment, and finding documents that are relevant to a question. In the study assistant, NLP techniques can help find notes about “splitting text into tokens” when a student searches for “tokenization.”
+
+**Large Language Models (LLMs)**. An LLM is a model trained on large amounts of text to learn patterns in language. A text-generating LLM produces a response by repeatedly predicting the next token, which can be a word, part of a word, or punctuation. An LLM can use a question and accompanying notes to produce a plain-English explanation. It can also produce a fluent explanation with factual errors, so your application needs a way to check its answers.
+
+**Generative AI (GenAI)**. Generative AI is the broader category of AI systems that produce content such as text, code, images, or audio. A text-generating LLM is one type of generative AI. When the study assistant finds relevant notes, it is doing retrieval. When it writes a new explanation based on those notes, it is using GenAI.
+
+**Prompt engineering**. Prompt engineering means designing and testing the instructions, context, and examples you give a model. A study assistant prompt could say, “Explain the answer to a beginner in three sentences. Use the supplied notes, cite the note title, and say when the notes don’t contain enough information.” You can run that prompt against several questions and revise it when the answers miss your requirements.
+
+**Retrieval-Augmented Generation (RAG)**. RAG gives an LLM relevant material at the time it answers. The study assistant can split notes into passages, search for passages related to a question, and include the best matches in the model’s prompt. One common search method uses embeddings, numerical representations that help compare the meaning of a question and a passage. The model can then answer using your course notes without you having to retrain it whenever those notes change.
+
+**LLM evaluation**. Evaluation is how you check whether an AI feature works across a set of examples. For the study assistant, prepare questions with expected answers and source notes, plus some questions the notes can’t answer. Check whether the search found the right passage, whether each factual claim is supported by that passage, and whether the assistant handled missing information appropriately. A metric such as BLEU measures wording overlap with a reference, which can be useful for some tasks, while a factual or source check tells you whether the answer is supported.
+
+**Open-source and open-weight LLMs**. Some models can be downloaded and run on your own machine, for example with Ollama. Open-weight means the trained model weights are available. A model’s license and the availability of other development materials determine what you can inspect, modify, or redistribute and whether it qualifies as open source. For the study assistant, you could try a local model and a hosted model on the same questions to compare answer quality, response time, and hardware needs.
+### Connecting AI to tools
+**Model Context Protocol (MCP)**. MCP is a standard that lets an AI application discover and access tools and data exposed by an MCP server. For example, the study assistant might connect to a server that offers a search_notes tool. The AI application can discover how to call that tool and make it available to the model. The tool itself could use a database query or an API behind the scenes.
+
+**Agentic AI**. An agentic application gives a model some control over which steps to take to reach a goal. A fixed RAG workflow can search once and then generate an answer. An agentic study assistant could search for a term, inspect what came back, revise its search, and decide whether it has enough information to answer. The application still defines the available tools, which actions require approval, and when the workflow must stop.
+### Recognizing the libraries and using AI to learn
+**Common libraries and modules**. Think of these by the job they do. In Python, json reads and writes JSON, pathlib works with file paths, NumPy handles numerical arrays, pandas works with tables, and scikit-learn provides traditional machine-learning tools and metrics. For language-model work, PyTorch handles tensors and model training, Hugging Face Transformers loads models and tokenizers, Datasets loads and processes datasets, Accelerate helps run PyTorch code across devices, and Evaluate helps compute metrics. In the browser, the DOM and fetch() are built-in APIs. React helps build interfaces, Express helps define Node.js server routes, and pg connects Node.js to PostgreSQL. For AI workflows, LlamaIndex can help connect documents to retrieval, and LangGraph can help define multi-step workflows that keep track of their state.
+
+**Using Claude or ChatGPT effectively**Update. Use AI as a tutor, debugging partner, and code reviewer. Start by stating the goal, what you tried, and what you expected to happen. Paste the smallest relevant code sample and the exact error, with credentials and personal data removed. Ask for one hint at a time when you’re learning, or for the smallest proposed fix and a test case when you’re debugging. Before keeping generated code, run it, test a normal input and an edge case, and explain in your own words why it works. A useful prompt is “Help me debug this one step at a time. Give me one thing to inspect first, wait for my result, and show the full fix only if I ask.”
+
 ## The basics of web pages - HTML, CSS and JavaScript 
 Websites come in thousands of varieties, with an almost endless range of colors and styles. HTML (Hypertext Markup Language) defines the structure of a web page, CSS (Cascading Style Sheets) determines how it looks, and JavaScript makes it interactive. In case you were wondering, JavaScript borrowed its name from Java, though the two are very different languages.
 
@@ -94,24 +137,23 @@ To see how they work together, imagine it’s the year 2100 and we can 3D-print 
 That’s a LOT to think about, and we’ve only covered the outside! Does our human have eyelashes? How far can they twist their waist or bend their wrist? If we had to write code for a human body, even the basics could take thousands of lines.
 
 ### HTML
-Thankfully, writing a basic web page is a lot less time consuming. If you want to have a little fun, you can navigate to this page: [https://www.programiz.com/html/online-compiler](https://www.programiz.com/html/online-compiler).  
-An HTML comment opens with `\<!--` and closes with `--\>`.
+
+Thankfully, writing a basic web page is a lot less time consuming. If you want to have a little fun, you can try the [Programiz HTML online compiler](https://www.programiz.com/html/online-compiler).
+
+An HTML comment opens with `<!--` and closes with `-->`.
 
 **For right now, you can ignore the top part of an HTML page:**
 
-``` html
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css" />
   <title>Browser</title>
 </head>
 ```
-
-The title appears in the browser tab. HTML tags such as `\<title\>` and `\</title\>` mark the start and end of an element. Elements such as `\<img\>` (for an image) and `\<input\>` (for entering and selecting data on the web page) have no closing tag.
-
 If HTML defines the ‘body’ of our human (after all, the main tag in HTML after `\<head\>` is `\<body\>`), the next part is the CSS.
 
 ### CSS 
