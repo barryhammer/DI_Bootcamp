@@ -1,7 +1,11 @@
 import re
+from pathlib import Path
 
 # 1. Read the raw file
-with open("Hackathon\sample_handbook.txt", "r", encoding="utf-8") as file:
+# Locate the text file in the same directory as parser.py
+file_path = Path(__file__).resolve().parent / "sample_handbook.txt"
+
+with open(file_path, "r", encoding="utf-8") as file:
     raw_text = file.read()
 
 # 2. Split the text whenever a numbered uppercase section header appears
