@@ -104,4 +104,8 @@ Build an AI-driven tool to ingest documents, perform semantic search, and genera
 * `python -m pip install torch --index-url https://download.pytorch.org/whl/cpu`: Install CPU version of PyTorch
 * `python -m pip install -r requirements.txt`: Install packages listed in requirements.txt
 * `python -m pip check`: Check for dependency conflicts
+* `pip list`: List of Python packages
 * `deactivate`: Deactivate virtual environment
+* `Ctrl+C`: Hard stop running process
+
+* `python -m pip install "opentelemetry-sdk<1.46" "opentelemetry-api<1.46"`: Downgrade installed library to different version.
