@@ -4,7 +4,14 @@
 ### Define Scope & Document Types
 Decision - start with plain text, then work up to PDF and Word if we have time.
 ### Outline a high level ingestion workflow
-* Upload * *Text Extraction → Embedding → Vector Store → Query Interface → Summarization → Output
+Upload → Text Extraction → Embedding → Vector Store → Query Interface → Summarization → Output
+### Completed 
+
+## Implement Document Ingestion & Text Extraction
+
+    First, set up file upload endpoints (e.g., in a simple Flask or Streamlit app). - Yehoudit
+    Then, use a library like PyPDF2 or python-docx to extract raw text from each document. - Barry
+
 
 ## Split & Preprocess Text
 
@@ -36,7 +43,19 @@ Decision - start with plain text, then work up to PDF and Word if we have time.
     Then, pass the concatenated top‑k chunks into the summarizer to produce a concise summary.
 
 
-## Evaluate Search & Summarization
+## valuate Search & Summarization
+
+    First, assemble a test set of queries with ground‑truth relevant passages and summaries.
+    Then, compute:
+        Search: precision@k, recall@k
+        Summarization: BLEU, ROUGE, perplexity
+
+
+## Optimize for CPU & Scale
+
+    First, ensure batch embedding and summarization with small batch sizes (2–4).
+    Then, disable large FAISS features (e.g., IVF) and subsample documents if needed.
+
 
     First, assemble a test set of queries with ground‑truth relevant passages and summaries.
     Then, compute: 
