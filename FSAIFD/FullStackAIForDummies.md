@@ -1107,7 +1107,7 @@ You can use one line or multi-line comments in a JavaScript program.
 `// This is a one-line comment.   `
 
 `// Anything to the right of the double-slash is a comment.`
-```
+```javascript
 /* This is a multi-line comment.
 This comment will only end when the closing tag is used. */
 ```
@@ -1152,6 +1152,7 @@ console.log(!hasTicket)             // false
 A condition can also use a value directly. `false`,`0`, `0n`, `''`, `null`, `undefined`, and `NaN` are common **falsy values**. 
 > A falsy value is any value that coerces to false when evaluated in a boolean context (like an if statement). In JavaScript, everything else is truthy.  
 You might expect an empty array to behave like an empty list in Python, but `[]` is truthy in JavaScript. Use `items.length === 0` to check whether an array is empty.
+
 ### Arrays
 Arrays work the same in JavaScript as they do for Python.  
 `const a = [1, 2, 3]`
@@ -1161,20 +1162,20 @@ Arrays work the same in JavaScript as they do for Python.
 * **spread operator**: 
 When you use a spread operator `[...arrayName]`, it expands the contents of the original array. 
 For example:  
-``` 
+```javascript
 const fruits = ['banana', 'pear', 'apple']
 const morefruits = [...fruits]
 console.log(morefruits)
 // [ 'banana', 'pear', 'apple' ]
 ```
 * **push()**: Use the `push()` operator to append a value to the end of an array. You can add multiple items to an array using this method.
-```
+```javascript
 fruits.push('mango')
 console.log(fruits)
 // [ 'banana', 'pear', 'apple', ‘mango’ ]
 ```
 * **unshift()**: To add a value to the beginning of an array, use unshift(). You can add multiple items to an array using this method.
-```
+```javascript
 fruits.unshift('orange')
 fruits // [ 'orange', 'banana', 'pear', 'apple', ‘mango’ ]
 ```
@@ -1192,7 +1193,7 @@ fruits // [ 'orange', 'banana', 'pear', 'apple', ‘mango’ ]
 Like Python, it is possible to create multi-dimensional arrays. A two-dimensional array can be imagined like a series of rows and columns.  
 A three-dimensional array is like a stack of grids. Each grid has rows and columns, and the third dimension tells you which layer of the stack to look at.  
 Think of a spreadsheet workbook with several sheets. To find a cell, you need three pieces of information: sheet, row, and column. You could write that as `data[layer][row][column]`. For example, `data[1][0][2]` gets the value from the second layer, first row, and third column, because the code starts counting at zero.
-```
+```javascript
 const matrix = [
   [1, 2, 3],
   [4, 5, 6],
@@ -1208,19 +1209,19 @@ You can fill in an array with a specified length and a value for each of the ite
 This initializes an array of 12 elements, and fills each element with the number 0.
 * **Array destructuring**  
 To get a list of the values in an array, you can do so in the following manner:
-```
+```javascript
 const list = [1, 2, 3, 4, 5]
 const [first, second, third, fourth, fifth] = list
 ```  
 You can also use a **spread operator** to make a new array with values from the original array.
-```
+```javascript
 const list = [1, 2, 3, 4, 5]
 const [first, second, ...others] = list
 ```  
 `others` is an array containing [3, 4, 5].
 * **includes()**  
 You can check if an array contains a value using the `includes()` method.
-```
+```javascript
 const list = [1, 2, 3, 4]
 list.includes(1) // true
 list.includes(5) // false
@@ -1228,7 +1229,7 @@ list.includes(5) // false
 ### Conditionals
 #### if, else if, and else
 Where Python uses `elif`, JavaScript uses `else if`. Put the condition inside parentheses and the code to run inside curly braces.
-```
+```javascript
 const score = 82
 if (score >= 90) {
   console.log('Excellent')
@@ -1241,7 +1242,7 @@ if (score >= 90) {
 JavaScript checks the conditions from top to bottom and runs the first matching block.
 #### switch
 Use switch when you want to check one value against several possible matches. Use `break` to exit the switch after a case runs. Without it, execution continues into the next case.
-```
+```javascript
 const drink = 'coffee'
 switch (drink) {
   case 'coffee':
@@ -1256,7 +1257,7 @@ switch (drink) {
 ```
 #### The ternary operator
 You can use a ternary expression to choose between two values. The value after `?` is used if the condition is true. The value after `:` is used otherwise.
-```
+```javascript
 const age = 20
 const ticketType = age >= 18 ? 'Adult' : 'Child'
 console.log(ticketType)  // Adult
@@ -1264,7 +1265,7 @@ console.log(ticketType)  // Adult
 ### Loops
 #### for
 A regular for loop has three parts. First, you set the starting value. Then you specify how long the loop should continue. Finally, you specify what changes after each iteration.
-```
+```javascript
 const fruits = ['banana', 'pear', 'apple']
 for (let i = 0; i < fruits.length; i++) {
   console.log(i, fruits[i])
@@ -1276,7 +1277,7 @@ for (let i = 0; i < fruits.length; i++) {
 Here, `i` is the index. Starting at 0 lets you access the first item with `fruits[0]`. The condition uses `<` because the last index is fruits.length `-1`.
 #### for...of
 If you only need the values, use for...of. This works like looping through a list with for fruit in fruits in Python.
-```
+```javascript
 const fruits = ['banana', 'pear', 'apple']
 for (const fruit of fruits) {
   console.log(fruit)
@@ -1288,7 +1289,7 @@ apple
 ```
 #### while
 A while loop continues as long as a condition is **true**. In this example, `count++` increases count by one so the loop can eventually stop.
-```
+```javascript
 let count = 1
 while (count <= 3) {
   console.log(count)
@@ -1302,7 +1303,7 @@ while (count <= 3) {
 Inside a loop, `break` ends the loop and continue skips the rest of the current iteration.
 ### Functions
 A function lets you write a piece of code once and use it again with different values. The names in the function definition are parameters. The values you pass in are arguments.
-```
+```javascript
 function greet(name = 'there') {
   return `Hello, ${name}!`
 }
@@ -1325,7 +1326,7 @@ const double = number => {
 ```
 #### Arrays and functions
 JavaScript has several array methods that take a callback, which is a function you pass to another function or method. `map()` and `filter()` work much like the Python functions with the same names. The JavaScript array methods return arrays directly.
-```
+```js
 const numbers = [1, 2, 3, 4, 5]
 numbers.forEach(number => console.log(number))   // Prints each number
 console.log(numbers.map(number => number * 2))  // [2, 4, 6, 8, 10]
@@ -1366,7 +1367,7 @@ myCombine = numbers.reduce((sum, n) => sum + n, 0);
 console.log(myCombine); // Returns 10 by adding each number to a running total that starts at 0.
 </code></pre>
 Use `reduce()` when you want to combine the items in an array into one result. The accumulator holds the result so far.
-```
+```js
 const prices = [7, 12, 10]
 const total = prices.reduce((sum, price) => {
   return sum + price
@@ -1376,14 +1377,14 @@ console.log(total)  // 29
 If you use curly braces with `reduce()`, remember to return the updated accumulator. The next iteration uses that returned value as its sum.
 #### slice(), splice(), and sort()
 * **slice()** returns a portion of an array. The ending index is excluded. **splice()** changes the original array and returns the removed items.
-```
+```js
 const fruits = ['banana', 'pear', 'apple', 'mango']
 console.log(fruits.slice(1, 3)) // ['pear', 'apple'] - Starts at index 1, goes until index 3.
 console.log(fruits.splice(1, 1, 'kiwi')) // ['pear'] - Starts at index 1, removes 1 item and swaps it for 'kiwi'
 console.log(fruits) // ['banana', 'kiwi', 'apple', 'mango']
 ```
 **sort()** changes the original array too. When sorting numbers, pass a comparison function because the default sort compares values as strings. You can copy the array first if you still need the original order.
-```
+```js
 const numbers = [10, 2, 30]
 const sorted = [...numbers].sort((a, b) => a - b) // The spread operator fills in sorted with the values from array numbers.
 console.log(sorted)   // [2, 10, 30]
@@ -1391,7 +1392,7 @@ console.log(numbers)  // [10, 2, 30]
 ```
 ### Objects
 A JavaScript object stores named properties. You can think of a plain object as similar to a Python dictionary.
-```
+```js
 const movie = {
   title: 'Jaws',
   year: 1975,
@@ -1406,7 +1407,7 @@ console.log(movie[property])  // Thriller
 Use dot notation when you know the property name as you write the code. Use brackets when the property name comes from a variable. `movie.property` would look for a property literally called property.
 #### Changing and copying an object
 You can change the properties of an object declared with `const`. The part that `const` protects is the variable assignment itself.
-```
+```js
 const original = { title: 'Jaws', year: 1975 }
 const sameMovie = original
 const copy = { ...original }
@@ -1416,7 +1417,7 @@ console.log(copy.year)      // 1975
 ```
 `sameMovie` and `original` each refer to the same object. The spread operator `{ ...original }` makes a shallow copy, which means it copies the top-level properties. If a property contains another object or array, both copies still refer to that nested value.
  #### Working with object properties
-```
+```js
 const movie = { title: 'Jaws', year: 1975 }
 console.log(Object.keys(movie))    // ['title', 'year']
 console.log(Object.values(movie))  // ['Jaws', 1975]
@@ -1432,7 +1433,7 @@ console.log(title, year)  // Jaws 1975
 
 #### Optional chaining and default values
 Use `?.` if a property might be missing. Use `??` to supply a default when a value is null or undefined.
-```
+```js
 const movie = { title: 'Jaws', rating: 0 }
 console.log(movie.director?.name ?? 'Unknown')  // Unknown
 console.log(movie.rating ?? Unrated') // 0
@@ -1440,7 +1441,7 @@ console.log(movie.rating ?? Unrated') // 0
 The 0 is kept because `??` only looks for null or undefined. `||` would use the fallback for 0 as well.
 ### Object-oriented programming
 A class gives you a way to create several objects with the same set of properties and methods. `constructor()` runs when you create an object with `new`. In this example, `this` refers to the object you are creating or calling the method on.
-```
+```js
 class Animal {
   constructor(name) {
     this.name = name
@@ -1465,7 +1466,7 @@ console.log(dog.bark())  // Woof!
 Two other class features you may see are **getters**, which let you access a calculated value like a property, and **static** methods, which you call on the class itself.
 ### Scope and hoisting
 **Scope** tells you where a variable can be used. `let` and `const` are *block-scoped*, so a variable declared inside an `if` block is available ***only*** inside that block. `var` is *function-scoped* when declared inside a function.
-```
+```js
 if (true) {
   let message = 'Inside the block'
   console.log(message)  // Inside the block
@@ -1499,7 +1500,7 @@ button.addEventListener('click', () => {
 DOM Forms let you access, read, validate, and dynamically control HTML <form> elements and their inputs using JavaScript.  
 A DOM form is an HTML `<form>` that JavaScript can read and interact with through the Document Object Model (DOM). A typical workflow is to find the form, read its inputs, and handle what happens when the user submits it.
 1. DOM forms
-    ```
+    ```html
     <form id="signup-form">
     <label for="username">Username</label>
     <input id="username" name="username" type="text" required minlength="3">
@@ -1518,7 +1519,7 @@ A DOM form is an HTML `<form>` that JavaScript can read and interact with throug
     * `name` identifies the field in the submitted data. JavaScript can also use it to find a field within a form.
     * `type` tells the browser what kind of input to expect. Here, `type="email"` also enables basic email format validation.
 2. Accessing forms and inputs
-    ```
+    ```js
     const form = document.querySelector("#signup-form");
 
     const usernameInput = form.elements.namedItem("username");
@@ -1540,7 +1541,7 @@ A DOM form is an HTML `<form>` that JavaScript can read and interact with throug
     * **form.reportValidity()**: Checks the rules and asks the browser to show validation messages if any fields fail.
 4. Handling events and validation
     Listen for submit on the form so the same code runs whether the user clicks Sign up or presses Enter. Place this script after the HTML form, or load it as an external script with defer.
-    ```
+    ```js
     const form = document.querySelector("#signup-form");
     const usernameInput = form.elements.namedItem("username");
     const message = document.querySelector("#form-message");
@@ -1578,7 +1579,7 @@ To test against failures and to handle the failure, use `try`, `catch`, and `thr
 * **catch**: Defines a block of code that runs only if an error is thrown inside the try block. It receives the error object so you can inspect or recover from it.
 * **throw**: Manually creates and raises a custom error. You can throw any value (strings, numbers, objects), though throwing an Error instance is best practice because it captures a stack trace.
 * **finally (Optional)**:. Runs after try and catch complete, regardless of whether an error occurred. It is typically used for cleanup tasks like closing files or hiding loading spinners.
-```
+```js
 function divide(a, b) {
   if (b === 0) {
     // Manually trigger an error
@@ -1604,7 +1605,7 @@ If you get an error in the console, check its type, message, and line number. A 
 ### Asynchronous programming and the event loop
 Some operations take time, such as waiting for a timer or getting data from a server. JavaScript can start that work and continue running other code while it waits.  
 A Promise represents an operation that may finish successfully or fail later. You can handle a promise with `.then()` and `.catch()`, or with `await` and `try...catch` inside an async function.
-```
+```js
 console.log('First')
 setTimeout(() => {
   console.log('Third')
@@ -1613,6 +1614,145 @@ setTimeout(() => {
 console.log('Second')
 ```
 The output is First, Second, then Third. A delay of 0 means the timer callback can run once the current code has finished and the event loop can run it. It still has to wait for `console.log('Second')`.
+
+### JavaScript vs. Python - The main differences
+
+| Concept | Python | JavaScript |
+| --- | --- | --- |
+| Primary uses | Backend development, automation, data science, AI and machine learning | Frontend development, backend development and interactive web applications |
+| File extension | `.py` | `.js` |
+| Print output | `print(x)` | `console.log(x)` |
+| Variable declaration | `x = 5` | `let x = 5` |
+| Constant declaration | `PI = 3.14` (convention only) | `const PI = 3.14` |
+| Code blocks | Indentation | Curly braces `{}` |
+| Statement termination | Newline | Semicolon (usually optional) |
+| Single-line comment | `# Comment` | `// Comment` |
+| Naming convention | `snake_case` | `camelCase` |
+| Data typing | Dynamic | Dynamic |
+| Numerical types | `int`, `float`, `complex` | `Number`, `BigInt` |
+| Boolean true | `True` | `true` |
+| Boolean false | `False` | `false` |
+| No value | `None` | `null` or `undefined` |
+| String concatenation | `"Hi " + name` | `"Hi " + name` |
+| String repetition | `"*" * 5` | `"*".repeat(5)` |
+| String interpolation | `f"Hi {name}"` | `` `Hi ${name}` `` |
+| String length | `len(name)` | `name.length` |
+| Convert to string | `str(x)` | `String(x)` |
+| Convert to integer | `int(x)` | `parseInt(x, 10)` |
+| Convert to floating-point number | `float(x)` | `parseFloat(x)` |
+| Check data type | `type(x)` | `typeof x` |
+| List / array | `arr = [1, 2, 3]` | `const arr = [1, 2, 3]` |
+| List / array length | `len(arr)` | `arr.length` |
+| First element | `arr[0]` | `arr[0]` |
+| Last element | `arr[-1]` | `arr.at(-1)` |
+| Add element to end | `arr.append(x)` | `arr.push(x)` |
+| Add element to beginning | `arr.insert(0, x)` | `arr.unshift(x)` |
+| Remove last element | `arr.pop()` | `arr.pop()` |
+| Remove first element | `arr.pop(0)` | `arr.shift()` |
+| Remove element by index | `arr.pop(2)` | `arr.splice(2, 1)` |
+| List / array slicing | `arr[1:4]` | `arr.slice(1, 4)` |
+| Check membership | `x in arr` | `arr.includes(x)` |
+| Find element index | `arr.index(x)` | `arr.indexOf(x)` |
+| Sort numbers | `arr.sort()` | `arr.sort((a, b) => a - b)` |
+| Reverse elements | `arr.reverse()` | `arr.reverse()` |
+| Shallow copy | `arr.copy()` | `[...arr]` |
+| Combine lists / arrays | `arr1 + arr2` | `[...arr1, ...arr2]` |
+| Unpacking / spread | `*arr` | `...arr` |
+| Map | `list(map(lambda x: x * 2, arr))` | `arr.map(x => x * 2)` |
+| Filter | `list(filter(lambda x: x > 10, arr))` | `arr.filter(x => x > 10)` |
+| Reduce | `reduce(lambda a, b: a + b, arr, 0)` | `arr.reduce((a, b) => a + b, 0)` |
+| Check if any element matches | `any(x > 10 for x in arr)` | `arr.some(x => x > 10)` |
+| Check if every element matches | `all(x > 10 for x in arr)` | `arr.every(x => x > 10)` |
+| List comprehension | `[x * 2 for x in arr]` | `arr.map(x => x * 2)` |
+| Dictionary / object | `person = {"name": "John"}` | `const person = {name: "John"}` |
+| Access dictionary / object property | `person["name"]` | `person.name` or `person["name"]` |
+| Safely get a property | `person.get("name")` | `person.name` |
+| Get keys | `person.keys()` | `Object.keys(person)` |
+| Get values | `person.values()` | `Object.values(person)` |
+| Get key-value pairs | `person.items()` | `Object.entries(person)` |
+| Add or update a property | `person["age"] = 30` | `person.age = 30` |
+| Remove a property | `del person["age"]` | `delete person.age` |
+| Check if a key exists | `"name" in person` | `Object.hasOwn(person, "name")` |
+| Create a set | `set([1, 2, 3])` | `new Set([1, 2, 3])` |
+| Logical AND | `and` | `&&` |
+| Logical OR | `or` | `\|\|` |
+| Logical NOT | `not` | `!` |
+| Equality | `==` | `===` (preferred) |
+| Inequality | `!=` | `!==` (preferred) |
+| Exponentiation | `2 ** 3` | `2 ** 3` |
+| Increment | `x += 1` | `x++` or `x += 1` |
+| Decrement | `x -= 1` | `x--` or `x -= 1` |
+| Conditional statement | `if x > 5:` | `if (x > 5) {}` |
+| Else if | `elif` | `else if` |
+| Ternary operator | `a if condition else b` | `condition ? a : b` |
+| Loop over values | `for x in arr:` | `for (const x of arr) {}` |
+| Loop over indexes | `for i in range(len(arr)):` | `for (let i = 0; i < arr.length; i++) {}` |
+| Loop over indexes and values | `for i, x in enumerate(arr):` | `for (const [i, x] of arr.entries()) {}` |
+| While loop | `while x < 5:` | `while (x < 5) {}` |
+| Function declaration | `def my_func():` | `function myFunc() {}` |
+| Anonymous function | `lambda x: x * 2` | `x => x * 2` |
+| Default parameter | `def greet(name="Guest"):` | `function greet(name = "Guest") {}` |
+| Variable-length arguments | `def func(*args):` | `function func(...args) {}` |
+| Return value | `return x` | `return x` |
+| Class declaration | `class Person:` | `class Person {}` |
+| Constructor | `__init__(self)` | `constructor()` |
+| Current object reference | `self` | `this` |
+| Inheritance | `class Dog(Animal):` | `class Dog extends Animal {}` |
+| Create an object instance | `person = Person()` | `const person = new Person()` |
+| Exception handling | `try / except / finally` | `try / catch / finally` |
+| Raise an exception | `raise ValueError("Error")` | `throw new Error("Error")` |
+| Import a module | `import math` | `import ... from ...` |
+| Package manager | pip | npm |
+| Dependency file | `requirements.txt` or `pyproject.toml` | `package.json` |
+| Asynchronous function | `async def fetch_data():` | `async function fetchData() {}` |
+| Await asynchronous operation | `await fetch_data()` | `await fetchData()` |
+| Make HTTP requests | Requests / HTTPX | Fetch API / Axios |
+| Parse JSON | `json.loads(data)` | `JSON.parse(data)` |
+| Convert to JSON | `json.dumps(data)` | `JSON.stringify(data)` |
+| Common web frameworks | Django, Flask, FastAPI | Express, Next.js |
+| Common UI tools | Tkinter, Streamlit | React, Vue, Angular |
+| Common testing tools | pytest, unittest | Jest, Vitest, Cypress, Playwright |
+| Machine learning libraries | NumPy, pandas, PyTorch, scikit-learn | TensorFlow.js, Transformers.js |
+| Browser DOM manipulation | Not natively supported | `document.querySelector()` |
+| Execution environment | Python interpreter | Web browser or runtime such as Node.js |
+
+#### Important behavioral differences
+There are several differences between Python and JavaScript that go beyond syntax. These are particularly important when debugging applications.
+
+| Value | Python | JavaScript |
+| --- | --- | --- |
+| Zero | Falsy | Falsy |
+| Nonzero number | Truthy | Truthy |
+| Empty string (`""`) | Falsy | Falsy |
+| Non-empty string | Truthy | Truthy |
+| Empty list / array (`[]`) | Falsy | Truthy |
+| Empty dictionary / object (`{}`) | Falsy | Truthy |
+| Empty set | Falsy | Truthy |
+| `None` / `null` | Falsy | Falsy |
+| `undefined` | Not applicable | Falsy |
+| NaN | Truthy | Falsy |
+| Boolean false | Falsy | Falsy |
+| Boolean true | Truthy | Truthy |
+
+
+| Concept | Python | JavaScript |
+| --- | --- | --- |
+| Block scope | Variables declared inside an `if` or `for` block remain accessible in the surrounding scope once assigned. | Variables declared using `let` or `const` are limited to their enclosing block. |
+| Constants | Uppercase variable names indicate constants by convention. | `const` prevents reassignment of the variable binding. |
+| Mutable constants | No general built-in enforcement of constants. | Objects and arrays declared with `const` can still be modified. |
+| Negative indexing | Supported directly using `arr[-1]`. | Use `arr.at(-1)`; `arr[-1]` does not retrieve the last element. |
+| Invalid array index | Raises an `IndexError`. | Normally returns `undefined`. |
+| Missing dictionary / object key | Bracket access raises `KeyError`; `.get()` returns `None` by default. | Returns `undefined` for a missing property. |
+| Equality comparison | `==` compares values according to Python's equality rules. | `==` permits type coercion; `===` avoids type coercion. |
+| Comparing lists / arrays | Lists with equal contents compare as equal. | Distinct arrays are not strictly equal, even when their contents match. |
+| Looping with `in` | Iterates through list values or dictionary keys. | `for...in` iterates through enumerable property names, including array index strings. |
+| Looping with `of` | No direct equivalent keyword. | `for...of` iterates through the values of an iterable. |
+| Default sorting | Numbers are sorted numerically. | Elements are sorted as strings unless a comparison function is supplied. |
+| Map and filter | Return iterators that can be converted into lists. | Return new arrays. |
+| Integer division | `7 // 2` returns `3`. | `Math.floor(7 / 2)` returns `3`. |
+
+> Python's `reduce()` requires `from functools import reduce` before use. Also, Python's `int()` and `float()` do not behave exactly like JavaScript's `parseInt()` and `parseFloat()` when processing invalid or partially numeric strings.
+
 ### API
 An **API** (Application Programming Interface) is a set of rules that lets one piece of software communicate with another. For example, a movie website can use a web API to request a list of comedies from a server and display the results. The browser sends an HTTP request to a URL called an **endpoint**, and the server sends back a response, often in **JSON**.  
 The following are the most often used API calls:
@@ -1646,7 +1786,7 @@ const jsonText = JSON.stringify(movie);
 ```
 #### fetch()
 `fetch()` is a built-in JavaScript function that sends an HTTP request. You give it a URL, and it uses GET by default. It returns a **Promise** that resolves to a **Response** object once the server’s status and headers arrive. You can then read the response body.
-```
+```js
 async function getMovie() {
   // Send a GET request to the movie API.
   const response = await fetch('/api/movies/42');
@@ -1674,12 +1814,12 @@ The ***first*** `await` gets the response. The ***second*** await reads its body
 * **Math.floor()**:  Always rounds a number down and returns the largest integer less than or equal to the given input.  
 ` Math.floor(4.9)  // 4`
 * **Math.random()**: Returns a number from 0 up to, but excluding, 1.  
-    ```
+    ```js
     myNum = Math.random();
     console.log(myNum); // 0.6312331225516274
     ```
 * **JSON.parse()**: Parses a JSON-formatted string and converts it into a native JavaScript value or object.  
-    ```
+    ```js
     const jsonString = '{"name": "Alex", "age": 30, "isAdmin": false}';
     const user = JSON.parse(jsonString);
 
@@ -1687,21 +1827,21 @@ The ***first*** `await` gets the response. The ***second*** await reads its body
     console.log(user.age);  // 30
     ```
 * **JSON.stringify()**: Converts a JavaScript value (usually an object or array) into a JSON-formatted string
-    ```
+    ```js
     const user = { name: "Alex", age: 28, isAdmin: false };
     const jsonString = JSON.stringify(user);
 
     console.log(jsonString); 
     // Output: '{"name":"Alex","age":28,"isAdmin":false}'
     ```
-    ```
+    ```js
     const filteredJson = JSON.stringify(user, ["name", "isAdmin"]);
 
     console.log(filteredJson); 
     // Output: '{"name":"Alex","isAdmin":false}'
     ```
 * **Set**: Stores unique values of any type — whether primitive values or object references. Unlike arrays, a Set automatically ignores duplicate entries and preserves the insertion order of its elements. You create a Set using the `new Set()` constructor, optionally passing in an iterable like an array.
-    ```
+    ```js
     // Create a Set (duplicates are automatically removed)
     const fruits = new Set(['apple', 'banana', 'apple']);
     console.log(fruits); // Set(2) { 'apple', 'banana' }
@@ -1722,7 +1862,7 @@ The ***first*** `await` gets the response. The ***second*** await reads its body
     fruits.clear();
     ```
 * **Map**: Holds key-value pairs and remembers the original insertion order of the keys. Unlike plain JavaScript objects ({}), a Map allows keys of any data type (including objects, functions, and primitives).
-    ```
+    ```js
     const userRoles = new Map();
 
     // Set key-value pairs
@@ -1735,19 +1875,19 @@ The ***first*** `await` gets the response. The ***second*** await reads its body
 
     ```
     One thing to watch for is that `+` can add numbers **or** join strings. Input values from a form are *strings*, so convert them before doing arithmetic.
-    ```
+    ```js
     console.log('5' + 2) // '52'
     console.log(Number('5') + 2) // 7
     ```
 ### ES modules
 As a program grows, you can split it into separate files. Use export in the file that provides a function and import in the file that uses it.
-```
+```js
 // math.js
 export function add(a, b) {
   return a + b
 }
 ```
-```
+```js
 // app.js
 import { add } from './math.js'
 
@@ -1757,7 +1897,7 @@ If you run this in the browser, load the main file with `<script type="module" s
 
 ### RegExp - Regular expressions
 A regular expression, or RegExp, describes a pattern to look for in a string. Use `.test()` when you want a true or false answer.
-```
+```js
 const startsWithThreeDigits = /^\d{3}/
 
 console.log(startsWithThreeDigits.test('123 Main Street'))  // true
@@ -1767,7 +1907,7 @@ console.log(startsWithThreeDigits.test('Main Street 123'))  // false
 The `/` characters surround the pattern. `^` means the beginning of the string, `\d` means a digit, and `{3}` means three of the preceding item.
 
 ## TypeScript
-TypeScript is an open-source programming language developed by Microsoft that builds on JavaScript by adding a static type system. It supports familiar JavaScript features such as variables, arrays, functions, classes, DOM events, and asynchronous operations, but it also helps developers detect mistakes before their programs run. A TypeScript compiler checks the types and translates TypeScript code into JavaScript, which can then run in a browser or in a runtime such as Node.js. Type annotations are removed during compilation, so they do not validate incoming data at runtime.
+**TypeScript** is an open-source programming language developed by Microsoft that builds on JavaScript by adding a static type system. It supports familiar JavaScript features such as variables, arrays, functions, classes, DOM events, and asynchronous operations, but it also helps developers detect mistakes before their programs run. A TypeScript compiler checks the types and translates TypeScript code into JavaScript, which can then run in a browser or in a runtime such as Node.js. Type annotations are removed during compilation, so they do not validate incoming data at runtime.
 
 For example, JavaScript allows the following call, even though it may produce an unexpected result:
 
@@ -1983,9 +2123,9 @@ console.log(multiply(4, 5)); // 20
 
 | Parameter | What it means | Example |
 | --- | --- | --- |
-| Optional	| The caller can leave it out. Inside the function it may be undefined. |	`title?: string` |
-| Default	| The function supplies a value if the caller omits it or passes undefined.	| `name: string = "Guest"` |
-| Rest|	The remaining arguments are collected in an array. The rest parameter goes last.	| `...numbers: number[]`|
+| `Optional`	| The caller can leave it out. Inside the function it may be undefined. |	`title?: string` |
+| `Default`	| The function supplies a value if the caller omits it or passes undefined.	| `name: string = "Guest"` |
+| `Rest` |	The remaining arguments are collected in an array. The rest parameter goes last.	| `...numbers: number[]`|
 
 ```typescript
 function greet(name = "Guest", title?: string): string {
@@ -2257,12 +2397,12 @@ Utility types let you create a variation of a type you already have.
 
 | Utility | What it does | Example |
 | --- | --- | --- |
-|Pick	|Keeps selected properties	| `Pick<Product, "id" \| "name">`|
-|Omit	| Removes selected properties	| `Omit<Product, "id">`|
-|Partial	| Makes all properties optional	| `Partial<Product>`|
-|Required	| Makes all properties required	| `Required<Product>`|
-|Readonly	| Prevents top-level property reassignment through the type	| `Readonly<Product>`|
-|Record	| Describes an object with the given keys and value type	| `Record<"pending" \| "done", number>`|
+|`Pick`	|Keeps selected properties	| `Pick<Product, "id" \| "name">`|
+|`Omit`	| Removes selected properties	| `Omit<Product, "id">`|
+|`Partial`	| Makes all properties optional	| `Partial<Product>`|
+|`Required`	| Makes all properties required	| `Required<Product>`|
+|`Readonly`	| Prevents top-level property reassignment through the type	| `Readonly<Product>`|
+|`Record`	| Describes an object with the given keys and value type	| `Record<"pending" \| "done", number>`|
 
 ```typescript
 interface Product {
@@ -2280,7 +2420,7 @@ This is useful when updating a product. The caller can send only the fields that
 
 ### Enums and constant values
 
-An enum defines a named set of *possible values*. String enums are useful for fixed categories, but a union of string literals is often simpler when you only need type checking.
+An **enum** defines a named set of *possible values*. String enums are useful for fixed categories, but a union of string literals is often simpler when you only need type checking.
 
 ```typescript
 enum TestStatus {
@@ -2561,9 +2701,133 @@ Run `npx tsc` from the project folder to compile, `npx tsc --noEmit` to check ty
 | Running browser DOM code in Node.js | Run DOM examples in the browser with the required HTML. |
 | Running old generated JavaScript | Recompile after changing the .ts file. |
 
+### JavaScript vs. TypeScript — Main Differences
+TypeScript is a programming language built on JavaScript that adds optional static typing and additional tools for detecting errors before execution. Unlike Python and JavaScript, which are separate programming languages, TypeScript is a superset of JavaScript. Most standard JavaScript code is also valid TypeScript syntax, although the TypeScript compiler may report type errors.
+
+The main advantage of TypeScript is improved code reliability, maintainability, and development-time error detection, particularly when working on larger applications.
+
+
+| Concept | JavaScript | TypeScript |
+| --- | --- | --- |
+| Language type | Dynamically typed | Statically typed, with optional type annotations |
+| File extension | `.js` | `.ts` |
+| File extension with JSX | `.jsx` | `.tsx` |
+| Execution | Runs in browsers and JavaScript runtimes | Normally converted into JavaScript before execution |
+| Type checking | Primarily at runtime | During development and compilation |
+| Variable declaration | `let x = 5` | `let x: number = 5` |
+| Constant declaration | `const PI = 3.14` | `const PI: number = 3.14` |
+| String variable | `let name = "John"` | `let name: string = "John"` |
+| Boolean variable | `let active = true` | `let active: boolean = true` |
+| Type inference | No static type system | Automatically infers types from values |
+| Changing variable type | `let x = 5; x = "Hi";` is valid | Normally produces a type error |
+| Array declaration | `let nums = [1, 2, 3]` | `let nums: number[] = [1, 2, 3]` |
+| Mixed-type array | `let arr = [1, "Hi"]` | `let arr: (number \| string)[] = [1, "Hi"]` |
+| Tuple | Not natively supported as a distinct type | `let person: [string, number] = ["John", 30]` |
+| Object declaration | `const user = {name: "John"}` | `const user: {name: string} = {name: "John"}` |
+| Function parameters | `function add(a, b) {}` | `function add(a: number, b: number) {}` |
+| Function return type | Determined at runtime | `function getAge(): number { return 30; }` |
+| Arrow functions | `(a, b) => a + b` | `(a: number, b: number): number => a + b` |
+| Optional parameter | `function greet(name) {}` | `function greet(name?: string) {}` |
+| Default parameter | `function greet(name = "Guest") {}` | `function greet(name: string = "Guest") {}` |
+| Rest parameters | `function sum(...nums) {}` | `function sum(...nums: number[]) {}` |
+| Function overloading | Implemented manually | Supports overload signatures with a single implementation |
+| Interfaces | Not supported | `interface Person { name: string; }` |
+| Type aliases | Not supported | `type ID = string \| number;` |
+| Union types | No static equivalent | `let id: string \| number;` |
+| Intersection types | No static equivalent | `type Employee = Person & Worker;` |
+| Literal types | No static equivalent | `type Status = "Pass" \| "Fail";` |
+| Generics | No static equivalent | `function identity<T>(x: T): T { return x; }` |
+| Generic constraints | Not supported | `T extends Person` |
+| Enums | Usually implemented using objects | `enum Status { Pass, Fail }` |
+| Optional object property | A property can be absent | `age?: number` |
+| Read-only property | Can use Object.freeze() or property descriptors | `readonly id: number` |
+| Type assertion | Not supported | `value as string` |
+| Const assertion | Not supported | `as const` |
+| Type narrowing | Runtime checks using typeof and instanceof | Runtime checks also refine the static type |
+| Custom type guards | Boolean-returning validation functions | Type predicates such as `value is Person` |
+| Utility types | Not supported | `Partial<T>`, `Pick<T>`, `Omit<T>`, `Record<K, V>` |
+| keyof operator | Not supported | Produces a union of property names |
+| Indexed access types | Not supported | `Person["name"]` retrieves a property's type |
+| any type | Values are dynamically typed | `any` explicitly bypasses most type checking |
+| unknown type | Not supported as a static type | `unknown` requires type checking before most operations |
+| never type | Not supported | Represents a value that cannot occur |
+| void return type | Cannot explicitly declare | Indicates that a function provides no useful return value |
+| Null and undefined | Both supported | Both supported, with optional strict null checking |
+| Optional chaining | `user?.name` | `user?.name`, with additional type checking |
+| Nullish coalescing | `name ?? "Guest"` | `name ?? "Guest"`, with additional type checking |
+| Class declaration | `class Person {}` | `class Person {}` with optional property and method types |
+| Constructor | `constructor(name) {}` | `constructor(name: string) {}` |
+| Access modifiers | Native private fields using `#` | `public`, `private`, `protected`, and native `#` fields |
+| Constructor parameter properties | Not supported | `constructor(public name: string) {}` |
+| Abstract classes | No native abstract class syntax | `abstract class Animal {}` |
+| Abstract methods | Must be implemented manually | `abstract speak(): void;` |
+| Class inheritance | `class Dog extends Animal {}` | `class Dog extends Animal {}` |
+| Interface implementation | Not supported | `class Car implements Vehicle {}` |
+| Method overriding | Supported | Supported, with an optional `override` keyword |
+| Static members | Supported | Supported, with optional type annotations |
+| Module imports | `import { add } from "./math";` | Same syntax, with additional type checking |
+| Type-only imports | Not supported | `import type { Person } from "./types";` |
+| DOM manipulation | `document.querySelector("#input")` | Same DOM API, with element and null type checking |
+| Asynchronous functions | `async function getData() {}` | `async function getData(): Promise<Data> {}` |
+| Promise types | Cannot explicitly declare the resolved type | `Promise<string>` |
+| Runtime validation | Must be performed explicitly | Must still be performed explicitly |
+| Error detection | Runtime errors, linters and analysis tools | Compiler type errors, runtime errors and linters |
+| Compiler | Not required for ordinary execution | TypeScript compiler (`tsc`) or another transformation tool |
+| Installation | No separate language installation for browser use | `npm install --save-dev typescript` |
+| Project configuration | `package.json`, optionally `jsconfig.json` | `package.json` and `tsconfig.json` |
+| Type declaration files | Not part of standard JavaScript | `.d.ts` files describe types |
+| Third-party library types | Runtime APIs, optionally documented with JSDoc | Built-in declarations or packages such as `@types/node` |
+| React support | JSX components | TSX components with typed props and state |
+| IDE support | Autocompletion and code analysis | Enhanced type-aware autocompletion and error detection |
+| Runtime performance | Executes as JavaScript | Generated JavaScript generally has comparable performance |
+| Learning curve | Lower initial learning curve | Requires additional knowledge of the type system |
+| Typical use | Small scripts, interactive websites and applications | Maintainable applications, shared libraries and larger codebases |
+
+#### Important Behavioral Differences
+Unlike Python and JavaScript, JavaScript and TypeScript share the same underlying runtime behavior. Features such as array methods, loops, DOM manipulation, asynchronous programming, truthy and falsy values, and equality operators generally behave identically.
+
+The important differences concern how code is checked before execution.
+
+| Concept | JavaScript | TypeScript |
+| --- | --- | --- |
+| Incorrect function argument | May execute and produce an unexpected result or runtime error. | Can report incompatible arguments before execution. |
+| Missing object property | Usually returns `undefined`. | Can report that the property does not exist on the declared type. |
+| Variable type changes | Allowed at runtime. | Normally rejected when incompatible with the variable's declared or inferred type. |
+| Incorrect array element type | Can be inserted into an array. | Can produce a type error when the array has a declared or inferred element type. |
+| Null and undefined | Problems are often discovered during execution. | Strict null checking helps detect potentially missing values before execution. |
+| Refactoring | Changes may introduce errors discovered later. | Type checking can identify affected parts of the application. |
+| Interfaces and type aliases | Not available. | Used during type checking and removed from generated JavaScript. |
+| Read-only properties | Require JavaScript runtime mechanisms for enforcement. | The `readonly` modifier provides compile-time protection. |
+| Private class members | Native `#` fields provide runtime privacy. | The `private` modifier provides type-checking restrictions; `#` also provides runtime privacy. |
+| API response validation | Must validate incoming data at runtime. | Type annotations alone do not validate incoming data at runtime. |
+| Compilation errors | No mandatory separate compilation step. | Type errors can be detected during compilation; use `noEmitOnError` to prevent output when errors occur. |
+
+#### Practical Code Comparison
+**JavaScript**
+```js
+function add(a, b) {
+    return a + b;
+}
+
+console.log(add(5, 10));   // 15
+console.log(add(5, "10")); // "510"
+```
+
+**TypeScript**
+```ts
+function add(a: number, b: number): number {
+    return a + b;
+}
+
+console.log(add(5, 10));   // 15
+console.log(add(5, "10")); // TypeScript type error
+```
+
+TypeScript detects that "10" is a string rather than a number before the application runs.
+
 ## React
 
-React is an open-source JavaScript library originally developed at Facebook (now Meta) for creating interactive user interfaces. It allows developers to divide a web application into small, reusable pieces called components, each of which can have its own appearance and behavior. Instead of manually finding HTML elements and changing the DOM every time data changes, developers describe what the interface should look like, and React updates the necessary parts of the DOM. React works with HTML, CSS, JavaScript, and TypeScript; it is not a replacement for any of these languages.
+**React** is an open-source JavaScript library originally developed at Facebook (now Meta) for creating interactive user interfaces. It allows developers to divide a web application into small, reusable pieces called components, each of which can have its own appearance and behavior. Instead of manually finding HTML elements and changing the DOM every time data changes, developers describe what the interface should look like, and React updates the necessary parts of the DOM. React works with HTML, CSS, JavaScript, and TypeScript; it is not a replacement for any of these languages.
 
 React primarily handles the user interface. For a full-stack application, it can communicate with a backend built using Node.js, Python/FastAPI, or another server technology through an API. React itself does not provide a database, backend server, or complete routing system.
 
@@ -2605,7 +2869,7 @@ When the button is clicked, the state changes. React renders the component again
 
 ### Getting started
 
-Make sure Node.js and npm are installed. Vite is a development and build tool that can set up a small React project. Use a current supported Node.js version that satisfies Vite's requirements.
+Make sure **Node.js** and npm are installed. Vite is a development and build tool that can set up a small React project. Use a current supported Node.js version that satisfies Vite's requirements.
 
 ```bash
 node --version
@@ -2663,7 +2927,7 @@ In a React TypeScript project, files containing JSX normally have the .tsx exten
 
 ### JSX (JavaScript XML)
 
-JSX is a syntax extension used to describe an interface inside JavaScript. It resembles HTML, but is transformed into JavaScript by the build tool before execution. Curly braces allow JavaScript expressions to be inserted into markup.
+**JSX** is a syntax extension used to describe an interface inside JavaScript. It resembles HTML, but is transformed into JavaScript by the build tool before execution. Curly braces allow JavaScript expressions to be inserted into markup.
 
 ```jsx
 export default function App() {
@@ -2682,10 +2946,10 @@ export default function App() {
 
 | HTML | JSX |
 | --- | --- |
-| class | className |
-| for (on a label) | htmlFor |
-| onclick | onClick |
-| img tag without a closing slash | Self-closing img tag |
+| **class** | **className** |
+| **for** (on a label) | **htmlFor** |
+| **onclick** | **onClick** |
+| **img** tag without a closing slash | Self-closing **img** tag |
 | Text inserted through DOM operations | JavaScript expression inside braces |
 
 Adjacent JSX elements must be grouped, for example inside a parent div or a fragment (the shorthand empty tag). JavaScript statements such as if and for cannot be placed directly where JSX expects an expression.
@@ -2727,7 +2991,7 @@ Older React code may contain class components that extend React.Component. They 
 
 ### Props (properties)
 
-Props are values supplied to a component by its parent. They work like function arguments and should be treated as read-only. One component can be reused with different prop values.
+**Props** are values supplied to a component by its parent. They work like function arguments and should be treated as read-only. One component can be reused with different prop values.
 
 ```jsx
 function MovieCard({ title, year, genre = "Unknown" }) {
@@ -2753,7 +3017,7 @@ The title, year and genre are passed as props. Strings can be written in quotes;
 
 ### Children and component composition
 
-The children prop lets a component wrap content provided by another component. This is useful for reusable cards, panels and layouts.
+The **children prop** lets a component wrap content provided by another component. This is useful for reusable cards, panels and layouts.
 
 ```jsx
 function Panel({ title, children }) {
@@ -2792,7 +3056,7 @@ Calling `handleClick()` directly in the event prop would execute it during rende
 
 ### State and useState
 
-State is data that a component remembers between renders. The useState hook returns the current value and a setter function. Calling the setter queues a state update rather than immediately changing the variable in the current function call.
+**State** is data that a component remembers between renders. The `useState` hook returns the current value and a setter function. Calling the setter queues a state update rather than immediately changing the variable in the current function call.
 
 ```jsx
 import { useState } from "react";
@@ -2846,7 +3110,7 @@ This only demonstrates a UI state change; it is not a real authentication mechan
 
 ### Lists and keys
 
-The JavaScript map method is often used to turn data into a list of components. Each item needs a stable key that is unique among its siblings. Keys help React associate an item with its existing component when the list changes.
+The JavaScript `map` method is often used to turn data into a list of components. Each item needs a stable key that is unique among its siblings. Keys help React associate an item with its existing component when the list changes.
 
 ```jsx
 export default function App() {
@@ -3021,7 +3285,7 @@ Rendering a component does not necessarily mean every element will be replaced. 
 
 ### Hooks
 
-Hooks are React functions that allow function components to use React features such as state, context, references and effects.
+**Hooks** are React functions that allow function components to use React features such as state, context, references and effects.
 
 | Hook | Purpose |
 | --- | --- |
@@ -3683,6 +3947,4450 @@ React is the core UI library; the tools listed here are optional additions. Star
 - [Vite: Getting Started](https://vite.dev/guide/) — project setup.
 - [React Router](https://reactrouter.com/) — navigation.
 - [Testing Library](https://testing-library.com/docs/react-testing-library/intro/) — component testing.
+## PostgreSQL
+
+**PostgreSQL** is an open-source relational database management system (RDBMS) that stores structured information in tables consisting of rows and columns. It uses SQL (Structured Query Language) to create databases, retrieve information, modify records, and define relationships between tables. PostgreSQL runs as a database server and can be accessed through command-line tools, graphical applications such as pgAdmin, or programming languages such as Python and JavaScript.
+
+In a full-stack application, the frontend typically communicates with a backend API, which uses PostgreSQL to store, retrieve, and update persistent data. PostgreSQL also supports advanced functionality such as transactions, views, indexes, stored functions, JSON data, and extensions.
+
+### Basic database terminology
+
+| Term | Description |
+| --- | --- |
+| Database | A collection of related schemas and data |
+| Schema | A namespace that groups tables and other database objects |
+| Table | A collection of records organized into columns |
+| Row / record | An individual entry in a table |
+| Column / field | A particular attribute stored for each row |
+| Primary key | A unique, non-null identifier for a row |
+| Foreign key | A constraint linking a column or group of columns to a key in another table |
+| Constraint | A rule enforced by the database |
+| Query | A request to retrieve or manipulate data |
+| Index | A structure that helps PostgreSQL locate data efficiently |
+| Transaction | One or more database operations treated as a single unit of work |
+
+### Using PostgreSQL from the command line
+
+After installing PostgreSQL, you can use the psql command-line client to connect to the database server. On Windows, include the PostgreSQL bin directory in PATH if the psql command is not recognized, or launch SQL Shell (psql).
+
+Open Command Prompt, PowerShell, or a terminal:
+
+```bash
+psql -U postgres -d postgres
+psql -h localhost -p 5432 -U postgres -d school
+```
+
+The first command connects to the postgres database using the postgres role. The second connects to the school database on the specified host and port, once it exists. The default PostgreSQL port is usually 5432.
+
+| psql command | Purpose |
+| --- | --- |
+| `\l` | List databases |
+| `\c school` | Connect to the school database |
+| `\dt` | List visible tables |
+| `\d students` | Display the structure of the students table |
+| `\dn` | List schemas |
+| `\du` | List database roles |
+| `\conninfo` | Show current connection details |
+| `\?` | Show psql meta-command help |
+| `\h UPDATE` | Show SQL syntax help for UPDATE |
+| `\i script.sql` | Execute a SQL script |
+| `\q` | Quit psql |
+
+Commands beginning with a backslash are specific to psql and do not normally require a semicolon. SQL statements normally end in a semicolon. If using pgAdmin's Query Tool, connect to the desired database using the graphical interface rather than using psql meta-commands.
+
+### Creating a database and tables
+
+Create a database in a development environment:
+
+```sql
+CREATE DATABASE school;
+```
+
+Connect to it in psql:
+
+```text
+\c school
+```
+
+The examples in this section use three related tables: students, courses, and enrollments. Run the following setup once in an empty school database. Other examples either query these tables or explicitly identify separate practice tables.
+
+```sql
+CREATE TABLE students (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    age INTEGER CHECK (age >= 0),
+    grade INTEGER CHECK (grade BETWEEN 0 AND 100),
+    email VARCHAR(150) UNIQUE,
+    country VARCHAR(50)
+);
+
+CREATE TABLE courses (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title VARCHAR(100) NOT NULL UNIQUE,
+    hours INTEGER NOT NULL CHECK (hours > 0),
+    cost NUMERIC(10, 2) NOT NULL CHECK (cost >= 0)
+);
+
+CREATE TABLE enrollments (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    student_id INTEGER NOT NULL REFERENCES students(id),
+    course_id INTEGER NOT NULL REFERENCES courses(id),
+    enrolled_on DATE NOT NULL DEFAULT CURRENT_DATE,
+    UNIQUE (student_id, course_id)
+);
+```
+
+### Common PostgreSQL data types
+
+| Data type | Description | Example |
+| --- | --- | --- |
+| INTEGER / INT | Whole numbers | 54 |
+| SMALLINT | Smaller whole-number range | 100 |
+| BIGINT | Larger whole-number range | 9000000000 |
+| NUMERIC(10,2) | Exact decimal number with specified precision and scale | 99.95 |
+| REAL / DOUBLE PRECISION | Approximate floating-point numbers | 3.14159 |
+| VARCHAR(100) | Variable-length text limited to 100 characters | 'Barry' |
+| TEXT | Variable-length text without a declared length limit | 'Course description' |
+| BOOLEAN | True or false | TRUE |
+| DATE | Calendar date | '2026-12-15' |
+| TIMESTAMP | Date and time without time zone | '2026-12-15 09:30:00' |
+| TIMESTAMPTZ | A timestamp representing an instant, displayed in the session time zone | '2026-12-15 09:30:00+02' |
+| JSONB | JSON data in a queryable binary representation | '{"status":"Pass"}' |
+| UUID | Universally unique identifier | '550e8400-e29b-41d4-a716-446655440000' |
+
+Use NUMERIC for prices and financial values when exact decimal arithmetic matters. An identity column generates values automatically. SERIAL is an older PostgreSQL shorthand still commonly seen in existing code; identity columns are the modern SQL-standard alternative.
+
+### Constraints
+
+| Constraint | Purpose |
+| --- | --- |
+| PRIMARY KEY | Ensures a unique, non-null row identifier |
+| FOREIGN KEY | Enforces an existing referenced key, unless null is permitted |
+| NOT NULL | Prevents missing values |
+| UNIQUE | Prevents duplicate values; multiple NULL values are allowed by default |
+| CHECK | Enforces a condition on a row |
+| DEFAULT | Supplies a value if the column is omitted or DEFAULT is requested |
+| GENERATED ALWAYS AS IDENTITY | Generates values for an identity column |
+
+For example, the grade CHECK constraint prevents grades outside 0–100, but permits NULL because the column does not have a NOT NULL constraint. A CHECK condition is satisfied when its result is true or unknown (NULL).
+
+### INSERT — Adding records
+
+The INSERT statement adds new rows to a table. Specify the column names rather than relying on the physical order of columns.
+
+```sql
+INSERT INTO students (first_name, last_name, age, grade, email, country)
+VALUES
+    ('Barry', 'Hammer', 54, 95, 'barry@example.com', 'Israel'),
+    ('Sarah', 'Jones', 22, 88, 'sarah@example.com', 'Israel'),
+    ('John', 'Smith', 25, 76, 'john@example.com', 'USA'),
+    ('David', 'Green', 30, 91, NULL, 'Netherlands')
+RETURNING *;
+
+INSERT INTO courses (title, hours, cost)
+VALUES
+    ('Python', 40, 300.00),
+    ('JavaScript', 30, 250.00),
+    ('Web Development', 60, 450.00),
+    ('Git Basics', 10, 80.00);
+```
+
+RETURNING reports the inserted rows, including their automatically generated IDs. The relationship examples below assume these are the first records in the newly created tables.
+
+### SELECT — Retrieving records
+
+```sql
+-- Retrieve every column and row.
+SELECT * FROM students;
+
+-- Retrieve specific columns.
+SELECT first_name, grade FROM students;
+
+-- Filter and sort.
+SELECT first_name, grade
+FROM students
+WHERE grade >= 80
+ORDER BY grade DESC, id ASC;
+
+-- Limit and skip records (use a deterministic ORDER BY).
+SELECT * FROM students ORDER BY id LIMIT 2 OFFSET 1;
+
+-- Remove duplicates in the result.
+SELECT DISTINCT country FROM students;
+```
+
+Column aliases make the output more readable:
+
+```sql
+SELECT first_name AS "First Name", grade AS "Final Grade"
+FROM students;
+```
+
+Use single quotes for string values and double quotes for quoted identifiers such as aliases containing spaces. Unquoted SQL identifiers are folded to lowercase in PostgreSQL.
+
+### WHERE — Filtering records
+
+| Operator | Meaning | Example |
+| --- | --- | --- |
+| = | Equals | `WHERE age = 25` |
+| <> or != | Not equal | `WHERE age <> 25` |
+| > | Greater than | `WHERE grade > 80` |
+| < | Less than | `WHERE grade < 80` |
+| >= | Greater than or equal | `WHERE age >= 18` |
+| <= | Less than or equal | `WHERE grade <= 90` |
+| BETWEEN | Inclusive range | `WHERE grade BETWEEN 70 AND 90` |
+| IN | Matches a list of values | `WHERE age IN (20, 25, 30)` |
+| LIKE | Pattern matching | `WHERE first_name LIKE 'B%'` |
+| ILIKE | Case-insensitive pattern matching | `WHERE first_name ILIKE 'b%'` |
+| IS NULL | Missing value | `WHERE email IS NULL` |
+| IS NOT NULL | Present value | `WHERE email IS NOT NULL` |
+| AND | Both conditions | `WHERE age > 20 AND grade > 80` |
+| OR | Either condition | `WHERE age > 20 OR grade > 80` |
+| NOT | Negates a condition | `WHERE NOT (grade < 60)` |
+
+In LIKE patterns, % matches zero or more characters and _ matches exactly one character. Use IS NULL rather than = NULL. NULL represents unknown or missing information and comparisons with it ordinarily produce unknown.
+
+### UPDATE — Modifying existing records
+
+```sql
+UPDATE students
+SET grade = 92
+WHERE id = 2
+RETURNING *;
+```
+
+To update several columns at once:
+
+```sql
+UPDATE students
+SET age = 23, grade = 94
+WHERE id = 2;
+```
+
+Without WHERE, UPDATE affects every row. Always inspect the selection first and ensure the change respects constraints. For example, adding five points without limiting the affected grades could violate the grade constraint.
+
+```sql
+BEGIN;
+
+UPDATE students
+SET grade = grade + 5
+WHERE grade <= 95;
+
+SELECT * FROM students;
+ROLLBACK;
+```
+
+This example rolls back the changes rather than permanently modifying the practice data.
+
+### DELETE, TRUNCATE and DROP
+
+| Command | Purpose | Effect on table structure |
+| --- | --- | --- |
+| DELETE FROM students WHERE id = 3; | Removes selected rows | Retained |
+| DELETE FROM students; | Removes all rows if constraints permit | Retained |
+| TRUNCATE TABLE students; | Removes all rows, generally efficiently, subject to foreign-key rules | Retained |
+| DROP TABLE students; | Removes the table and its data, subject to dependencies | Removed |
+
+The following demonstration is reversible; run it only in the practice database:
+
+```sql
+BEGIN;
+DELETE FROM students WHERE email IS NULL RETURNING *;
+ROLLBACK;
+```
+
+TRUNCATE normally retains identity sequence values unless RESTART IDENTITY is specified. It has different locking, trigger, and foreign-key behavior from DELETE. Never apply DROP, TRUNCATE, or an unrestricted DELETE to production data without authorization and a verified recovery plan.
+
+### ALTER TABLE — Modifying table structure
+
+ALTER TABLE modifies the schema rather than individual record values.
+
+The following examples are alternative operations, not a sequence to run against the shared school schema.
+
+| Operation | Example |
+| --- | --- |
+| Add a column | `ALTER TABLE students ADD COLUMN phone VARCHAR(20);` |
+| Remove a column | `ALTER TABLE students DROP COLUMN phone;` |
+| Rename a column | `ALTER TABLE students RENAME COLUMN first_name TO given_name;` |
+| Change a column type | `ALTER TABLE students ALTER COLUMN grade TYPE NUMERIC(5,2);` |
+| Set a default | `ALTER TABLE students ALTER COLUMN grade SET DEFAULT 0;` |
+| Remove a default | `ALTER TABLE students ALTER COLUMN grade DROP DEFAULT;` |
+| Require a value | `ALTER TABLE students ALTER COLUMN age SET NOT NULL;` |
+| Remove NOT NULL | `ALTER TABLE students ALTER COLUMN age DROP NOT NULL;` |
+| Add a constraint | `ALTER TABLE students ADD CONSTRAINT adult_age CHECK (age >= 18);` |
+| Rename a table | `ALTER TABLE students RENAME TO learners;` |
+
+Existing records must satisfy newly added constraints. Some type conversions require a USING expression.
+
+### Aggregate functions
+
+Aggregate functions calculate summary values across several records.
+
+```sql
+SELECT COUNT(*) AS student_count,
+       ROUND(AVG(age), 2) AS average_age,
+       MIN(age) AS youngest,
+       MAX(age) AS oldest
+FROM students;
+
+SELECT ROUND(AVG(cost), 2) AS average_cost,
+       MIN(cost) AS cheapest_course,
+       MAX(cost) AS most_expensive_course,
+       SUM(cost) AS total_cost,
+       SUM(hours) AS total_hours,
+       ROUND(STDDEV(cost), 2) AS sample_standard_deviation,
+       ROUND(VARIANCE(cost), 2) AS sample_variance
+FROM courses;
+```
+
+| Function | Purpose |
+| --- | --- |
+| COUNT(*) | Counts all rows |
+| COUNT(column) | Counts non-null values |
+| COUNT(DISTINCT column) | Counts distinct non-null values |
+| AVG() | Calculates the mean |
+| SUM() | Calculates the sum |
+| MIN() / MAX() | Finds minimum and maximum values |
+| STDDEV() / VARIANCE() | Sample standard deviation and variance |
+| ROUND() | Rounds a numeric result |
+
+Most aggregate functions ignore NULL. The sample standard deviation and variance are NULL when fewer than two non-null values are available.
+
+### GROUP BY and HAVING
+
+GROUP BY groups rows that share common values. HAVING filters the aggregated groups rather than individual records.
+
+```sql
+SELECT country, COUNT(*) AS student_count,
+       ROUND(AVG(grade), 2) AS average_grade
+FROM students
+WHERE grade IS NOT NULL
+GROUP BY country
+HAVING AVG(grade) >= 80
+ORDER BY average_grade DESC;
+```
+
+The logical processing order is approximately FROM and JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT/OFFSET. SQL is declarative; PostgreSQL may execute an equivalent optimized plan.
+
+### Relationships between tables
+
+| Relationship | Example | Typical implementation |
+| --- | --- | --- |
+| One-to-one | A student has one profile | UNIQUE foreign key |
+| One-to-many | One director directs many movies | Foreign key on the many side |
+| Many-to-many | Students enroll in multiple courses | Junction table with foreign keys on both sides |
+
+The enrollments table connects students and courses, allowing each student to take several courses.
+
+```text
+students                  enrollments                 courses
+---------                 -----------                 -------
+id (PK)  1 ------ many   student_id (FK)
+                         course_id (FK)  many ------ 1 id (PK)
+                         enrolled_on
+```
+
+```sql
+INSERT INTO enrollments (student_id, course_id)
+VALUES (1, 1), (1, 3), (2, 2), (3, 1), (3, 3);
+```
+
+The unique constraint on student_id and course_id prevents duplicate enrollment in the same course.
+
+### JOIN — Combining tables
+
+```sql
+SELECT s.first_name, s.last_name,
+       c.title AS course, e.enrolled_on
+FROM enrollments AS e
+INNER JOIN students AS s ON s.id = e.student_id
+INNER JOIN courses AS c ON c.id = e.course_id
+ORDER BY s.id, c.id;
+```
+
+| Join type | Result |
+| --- | --- |
+| INNER JOIN | Rows with matching records in both tables |
+| LEFT JOIN | All left-table rows and any matching right-table rows |
+| RIGHT JOIN | All right-table rows and any matching left-table rows |
+| FULL OUTER JOIN | Matching and unmatched rows from both tables |
+| CROSS JOIN | Every possible combination of rows from both tables |
+
+For unmatched rows in an outer join, columns from the missing side are NULL.
+
+```sql
+-- Include students with no enrollments, such as David.
+SELECT s.first_name, c.title
+FROM students AS s
+LEFT JOIN enrollments AS e ON s.id = e.student_id
+LEFT JOIN courses AS c ON c.id = e.course_id
+ORDER BY s.id;
+
+-- Find students who are not enrolled in any course.
+SELECT s.first_name, s.last_name
+FROM students AS s
+LEFT JOIN enrollments AS e ON s.id = e.student_id
+WHERE e.id IS NULL;
+
+-- Find students enrolled in Web Development.
+SELECT s.first_name, s.last_name
+FROM students AS s
+JOIN enrollments AS e ON s.id = e.student_id
+JOIN courses AS c ON c.id = e.course_id
+WHERE c.title = 'Web Development';
+```
+
+A condition on the right table placed in WHERE can eliminate unmatched rows from a LEFT JOIN. Put a right-table matching condition in ON when you want to preserve the left rows.
+
+### Foreign-key referential actions
+
+A foreign key can define what happens when a referenced parent record is deleted or its key is updated.
+
+| Action | Meaning |
+| --- | --- |
+| NO ACTION | Rejects a change that leaves invalid references; its check may be deferred for a deferrable constraint |
+| RESTRICT | Prevents the change immediately when dependent references exist |
+| CASCADE | Propagates the key update or deletes dependent child rows |
+| SET NULL | Sets the affected referencing columns to NULL, if allowed |
+| SET DEFAULT | Sets the affected referencing columns to their defaults, which must still satisfy constraints |
+
+The following standalone movie example demonstrates one-to-many relationships:
+
+```sql
+CREATE TABLE directors (
+    director_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE movies (
+    movie_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    movie_title VARCHAR(100) NOT NULL,
+    released_date DATE NOT NULL,
+    director_id INTEGER NOT NULL
+        REFERENCES directors(director_id) ON DELETE RESTRICT
+);
+```
+
+To demonstrate many-to-many relationships between actors and movies:
+
+```sql
+CREATE TABLE actors (
+    actor_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    birth_date DATE
+);
+
+CREATE TABLE actors_movies (
+    actor_id INTEGER REFERENCES actors(actor_id) ON DELETE CASCADE,
+    movie_id INTEGER REFERENCES movies(movie_id) ON DELETE CASCADE,
+    actor_role VARCHAR(100) NOT NULL,
+    is_lead_role BOOLEAN NOT NULL DEFAULT FALSE,
+    PRIMARY KEY (actor_id, movie_id)
+);
+```
+
+If a movie is deleted, its junction-table rows are deleted automatically; the actors themselves remain. Decide referential actions based on the data model and business requirements, not convenience alone.
+
+### UNION and UNION ALL
+
+**UNION** combines compatible result sets and removes duplicate rows. **UNION ALL** preserves duplicates. The queries must return the same number of columns with compatible data types.
+
+```sql
+CREATE TABLE teachers (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    age INTEGER
+);
+
+INSERT INTO teachers (first_name, last_name, age)
+VALUES ('Sarah', 'Jones', 42), ('Melanie', 'Johnson', 45);
+
+SELECT first_name, last_name FROM students
+UNION
+SELECT first_name, last_name FROM teachers
+ORDER BY last_name, first_name;
+```
+
+The name Sarah Jones appears once in the combined result. This does not establish that the records refer to the same person. UNION ALL returns both records and generally avoids the overhead of removing duplicates.
+
+```sql
+SELECT first_name, last_name FROM students WHERE age > 25
+UNION ALL
+SELECT first_name, last_name FROM teachers WHERE age > 40
+ORDER BY last_name;
+```
+
+Other set operations include INTERSECT (common rows) and EXCEPT (rows from the first query not present in the second).
+
+### Subqueries and common table expressions (CTEs)
+
+A subquery places a SQL query inside another query.
+
+```sql
+-- Students whose grades are above the overall average.
+SELECT first_name, grade
+FROM students
+WHERE grade > (SELECT AVG(grade) FROM students);
+```
+
+A scalar subquery must return no more than one row. Use IN or EXISTS when checking for multiple matches.
+
+```sql
+SELECT s.first_name, s.last_name
+FROM students AS s
+WHERE EXISTS (
+    SELECT 1 FROM enrollments AS e
+    WHERE e.student_id = s.id
+);
+```
+
+A CTE introduces a named query with WITH and can make complex SQL easier to understand.
+
+```sql
+WITH enrollment_counts AS (
+    SELECT student_id, COUNT(*) AS course_count
+    FROM enrollments
+    GROUP BY student_id
+)
+SELECT s.first_name, COALESCE(ec.course_count, 0) AS course_count
+FROM students AS s
+LEFT JOIN enrollment_counts AS ec ON ec.student_id = s.id;
+```
+
+### String functions, conditional logic and NULL values
+
+```sql
+SELECT CONCAT(first_name, ' ', last_name) AS full_name,
+       UPPER(country) AS country,
+       COALESCE(email, 'Not provided') AS email,
+       CASE
+           WHEN grade IS NULL THEN 'Not graded'
+           WHEN grade >= 60 THEN 'Pass'
+           ELSE 'Fail'
+       END AS result
+FROM students;
+```
+
+| Expression | Purpose |
+| --- | --- |
+| CONCAT(a, b) | Joins values as text, ignoring NULL arguments |
+| CONCAT_WS(', ', a, b) | Joins values with a separator, skipping NULL values after the separator |
+| UPPER() / LOWER() | Changes letter case |
+| LENGTH() | Counts characters in text |
+| TRIM() | Removes leading and trailing spaces by default |
+| COALESCE(a, b) | Returns the first non-null argument |
+| NULLIF(a, b) | Returns NULL when a equals b; otherwise returns a |
+| CASE WHEN | Provides conditional SQL logic |
+
+NULLIF is useful for avoiding division by zero:
+
+```sql
+SELECT 100.0 / NULLIF(0, 0) AS safe_result;
+-- Returns NULL instead of raising a division-by-zero error.
+```
+
+### Dates and formatting
+
+```sql
+SELECT CURRENT_DATE, NOW();
+SELECT CURRENT_DATE + 7 AS one_week_later;
+SELECT EXTRACT(YEAR FROM CURRENT_DATE) AS current_year;
+
+SELECT AGE(DATE '1961-05-06') AS elapsed_age;
+SELECT TO_CHAR(cost, 'FM$999,999,990.00') AS formatted_price
+FROM courses;
+```
+
+AGE calculates elapsed years, months and days in an interval. For an age in completed years, use EXTRACT(YEAR FROM AGE(birth_date)). Simply subtracting calendar years can be wrong if a birthday has not yet occurred.
+
+TO_CHAR returns text. Keep numerical prices as NUMERIC for calculations and sorting; format them for presentation only.
+
+### Transactions — Protecting data changes
+
+Transactions group changes so they can succeed together or be rolled back. In PostgreSQL, an explicit transaction starts with BEGIN and ends with COMMIT or ROLLBACK.
+
+```sql
+BEGIN;
+
+UPDATE students
+SET grade = 100
+WHERE id = 1;
+
+SELECT * FROM students WHERE id = 1;
+ROLLBACK;
+```
+
+COMMIT would save the change instead. In a typical autocommit client, each standalone statement is committed automatically unless you begin a transaction explicitly.
+
+| ACID property | Meaning |
+| --- | --- |
+| **Atomicity** | All operations in the transaction succeed together or are rolled back |
+| **Consistency** | Enforced database rules remain satisfied |
+| **Isolation*** | Concurrent transactions are controlled by isolation rules |
+| **Durability** | A successful commit persists under normal database durability settings |
+
+A PostgreSQL statement error generally aborts the explicit transaction until it is rolled back or recovered through a savepoint. SAVEPOINT allows partial rollback inside a transaction.
+
+### Indexes and EXPLAIN
+
+Indexes can accelerate searches, joins and sorting. They use additional storage and add overhead to writes. Primary-key and unique constraints normally create indexes automatically; referencing foreign-key columns do not automatically receive an index.
+
+```sql
+CREATE INDEX idx_students_country ON students(country);
+CREATE INDEX idx_enrollments_course ON enrollments(course_id);
+
+EXPLAIN
+SELECT * FROM students WHERE country = 'Israel';
+```
+
+The query planner may choose a sequential scan for a very small table even when an index exists. EXPLAIN ANALYZE executes the query and reports actual execution statistics; be careful with statements that modify data.
+
+### Views
+
+A view is a named query that can be queried like a table. Ordinary views do not store their results independently.
+
+```sql
+CREATE VIEW student_course_details AS
+SELECT s.id AS student_id, s.first_name, s.last_name,
+       c.title AS course, e.enrolled_on
+FROM students AS s
+JOIN enrollments AS e ON e.student_id = s.id
+JOIN courses AS c ON c.id = e.course_id;
+
+SELECT * FROM student_course_details;
+```
+
+A materialized view stores query results and can be refreshed when required.
+
+### ON CONFLICT — Handling duplicate inserts
+
+PostgreSQL supports upserts, which insert rows or handle conflicts using unique constraints.
+
+```sql
+INSERT INTO courses (title, hours, cost)
+VALUES ('Git Basics', 10, 85.00)
+ON CONFLICT (title)
+DO UPDATE SET cost = EXCLUDED.cost
+RETURNING *;
+```
+
+EXCLUDED refers to the proposed row that could not be inserted. Use DO NOTHING if the existing row should remain unchanged.
+
+### Importing and exporting CSV files
+
+COPY transfers data between a PostgreSQL table and a file accessible to the database server, subject to permissions. In psql, \copy instead reads or writes files accessible to the client, useful when working on your laptop.
+
+Example using psql:
+
+```text
+\copy students(first_name,last_name,age,grade,email,country) FROM 'C:/Users/Public/students.csv' WITH (FORMAT csv, HEADER true)
+\copy students TO 'C:/Users/Public/export_students.csv' WITH (FORMAT csv, HEADER true)
+```
+
+The import requires an existing CSV with matching field order and valid data. In pgAdmin, right-click a table and use Import/Export Data to choose the file, format, and columns. Inspect imported records and handle duplicates or invalid data before committing changes.
+
+### PostgreSQL functions
+
+A database function is reusable logic defined inside PostgreSQL. SQL functions can contain SQL expressions or queries; PL/pgSQL functions additionally support variables, conditionals, loops and other procedural features.
+
+General PL/pgSQL structure:
+
+```sql
+CREATE OR REPLACE FUNCTION function_name(p_value NUMERIC)
+RETURNS NUMERIC
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    RETURN p_value * 2;
+END;
+$$;
+```
+
+Parameters specify input values. RETURNS defines the return type. Dollar quoting encloses the function body without escaping ordinary single quotes inside it.
+
+#### Example: Count students by country
+
+```sql
+CREATE OR REPLACE FUNCTION count_by_country(p_country VARCHAR)
+RETURNS BIGINT
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    RETURN (
+        SELECT COUNT(*)
+        FROM students
+        WHERE country = p_country
+    );
+END;
+$$;
+
+SELECT count_by_country('Israel');
+```
+
+COUNT returns BIGINT, not INTEGER. The function returns zero when there are no matching students.
+
+#### Example: Calculate a discounted course price
+
+```sql
+CREATE OR REPLACE FUNCTION calculate_discount(
+    p_title VARCHAR,
+    p_discount NUMERIC
+)
+RETURNS NUMERIC
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF p_discount IS NULL OR p_discount < 0 OR p_discount > 100 THEN
+        RAISE EXCEPTION 'Discount must be between 0 and 100';
+    END IF;
+
+    RETURN (
+        SELECT ROUND(cost * (1 - p_discount / 100.0), 2)
+        FROM courses
+        WHERE title = p_title
+    );
+END;
+$$;
+
+SELECT calculate_discount('Git Basics', 10);
+
+SELECT title AS "Course",
+       TO_CHAR(cost, 'FM$999,999,990.00') AS "Original Price",
+       TO_CHAR(calculate_discount(title, 10),
+               'FM$999,999,990.00') AS "Discounted Price"
+FROM courses
+ORDER BY title;
+```
+
+The unique constraint on course titles prevents the scalar subquery returning multiple rows. A nonexistent course returns NULL. Rounding to two decimal places preserves cents.
+
+#### Example: Return an actor's current age
+
+```sql
+CREATE OR REPLACE FUNCTION current_age_actor(p_actor_id INTEGER)
+RETURNS TABLE (first_name VARCHAR, last_name VARCHAR, age_years INTEGER)
+LANGUAGE sql
+AS $$
+    SELECT a.first_name, a.last_name,
+           EXTRACT(YEAR FROM AGE(a.birth_date))::INTEGER
+    FROM actors AS a
+    WHERE a.actor_id = p_actor_id;
+$$;
+
+SELECT * FROM current_age_actor(1);
+```
+
+This uses the actors table introduced earlier. Insert an actor first to obtain a result. RETURNS TABLE defines the result columns explicitly. A PL/pgSQL RECORD variable can hold a row of a structure determined at runtime. Inside a PL/pgSQL function, `SELECT ... INTO` assigns query results to variables; outside PL/pgSQL, `SQL SELECT INTO` can create a table. They are different uses of similar syntax.
+
+### JSONB
+
+PostgreSQL can store semi-structured information in JSONB while retaining ordinary relational columns and constraints.
+
+```sql
+CREATE TABLE test_results (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    details JSONB NOT NULL
+);
+
+INSERT INTO test_results (details)
+VALUES ('{"test":"Upload document","status":"Pass","duration":1.2}');
+
+SELECT details->>'test' AS test_name,
+       details->>'status' AS status
+FROM test_results
+WHERE details->>'status' = 'Pass';
+```
+
+The -> operator returns a JSON value and ->> returns text. JSONB is useful for flexible metadata, but keep frequently constrained relational attributes in ordinary columns when appropriate.
+
+### Connecting Python to PostgreSQL
+
+**Psycopg** is a Python adapter for PostgreSQL. For a local practice project, install the binary distribution if supported on your platform:
+
+```bash
+python -m pip install "psycopg[binary]"
+```
+
+Set **DATABASE_URL** in your environment to a connection string for a development role with appropriate permissions. Do not commit credentials to Git.
+
+```python
+import os
+import psycopg
+
+conninfo = os.environ["DATABASE_URL"]
+
+with psycopg.connect(conninfo) as conn:
+    with conn.cursor() as cursor:
+        cursor.execute(
+            "SELECT first_name, grade FROM students WHERE country = %s",
+            ("Israel",)
+        )
+        for row in cursor.fetchall():
+            print(row)
+```
+
+Always use parameterized queries for user-supplied values. String concatenation and f-strings can introduce SQL injection vulnerabilities. The connection context commits successful work and rolls back on exceptions.
+
+### PostgreSQL and a full-stack application
+
+```text
+Frontend (JavaScript / React)
+            |
+       HTTP / JSON
+            |
+Backend (FastAPI / Express)
+            |
+   Parameterized SQL
+            |
+        PostgreSQL
+```
+
+For a test tracker, PostgreSQL could store users, test cases, statuses, execution dates and comments. For a RAG application, it could store document metadata, user questions, retrieval evaluation results, or embeddings using an appropriate extension such as pgvector. FAISS remains a separate vector search library.
+
+### Database testing from a QA perspective
+
+| Test area | Example |
+| --- | --- |
+| Data integrity | An invalid grade outside 0–100 is rejected |
+| Uniqueness | Duplicate email values or enrollments are rejected |
+| Referential integrity | A nonexistent course ID cannot be enrolled |
+| Null handling | Optional email values may be missing; required names may not |
+| Transaction behavior | A failed transaction does not persist partial changes |
+| Query correctness | INNER and LEFT JOIN return the expected students |
+| Boundaries | Grades 0 and 100 are accepted |
+| Security | User input is passed as SQL parameters |
+| Performance | Investigate slow queries with EXPLAIN |
+| Import/export | CSV values, encoding and record counts are preserved |
+
+### Backups and restoring data
+
+Use pg_dump to create a logical backup of a database and pg_restore to restore a custom-format archive into an appropriate target database.
+
+```bash
+pg_dump -U postgres -Fc -f school.backup school
+# Restore only into an intentionally prepared target database.
+pg_restore -U postgres -d school_restore school.backup
+```
+
+The restore database must exist first. Verify restoration in a separate environment rather than assuming that a backup file alone guarantees recoverability.
+
+### SQL command categories
+
+| Category | Description | Common commands |
+| --- | --- | --- |
+| DDL | Data Definition Language — schema structure | CREATE, ALTER, DROP, TRUNCATE |
+| DML | Data Manipulation Language — modify data | INSERT, UPDATE, DELETE |
+| DQL | Data Query Language — retrieve data | SELECT |
+| TCL | Transaction Control Language | BEGIN, COMMIT, ROLLBACK, SAVEPOINT |
+| DCL | Data Control Language — access permissions | GRANT, REVOKE |
+
+CREATE ROLE, GRANT and REVOKE allow database administrators to manage access. Use a dedicated least-privilege application role rather than operating an application as the postgres superuser.
+
+### Common mistakes to avoid
+
+- Running DELETE or UPDATE without verifying the WHERE condition.
+- Using single quotes for column identifiers or double quotes for ordinary string literals.
+- Comparing values with = NULL instead of IS NULL.
+- Forgetting that INNER JOIN excludes unmatched records.
+- Using a scalar subquery that can return multiple rows.
+- Confusing SQL SELECT INTO with variable assignment inside PL/pgSQL.
+- Rounding monetary values to whole numbers when cents are required.
+- Using string formatting instead of parameterized SQL for user input.
+- Assuming an index is automatically applied to every foreign key.
+- Using destructive schema changes against the main practice database without considering later examples.
+
+### Recommended learning order
+
+1. Databases, tables, rows, columns, and data types.
+2. CREATE TABLE and constraints.
+3. INSERT, SELECT, UPDATE and DELETE (CRUD).
+4. Filtering, ordering and aggregate functions.
+5. GROUP BY and HAVING.
+6. Relationships, primary keys, foreign keys and JOINs.
+7. UNION, subqueries and CTEs.
+8. Transactions, referential actions, and testing.
+9. Functions, views, indexes, JSONB and CSV handling.
+10. Connecting a Python or JavaScript backend to PostgreSQL.
+
+For further reading, consult the [official PostgreSQL documentation](https://www.postgresql.org/docs/). The PostgreSQL tutorial and SQL language reference are particularly useful when practicing these topics.
+
+## Node.js
+
+Node.js is an open-source, cross-platform JavaScript runtime that allows JavaScript to execute outside a web browser. It uses the V8 JavaScript engine together with operating-system and networking APIs, making it useful for backend servers, REST APIs, command-line utilities, automation, and application development tools. Its event-driven, asynchronous design allows a server to handle many I/O operations concurrently without creating a separate JavaScript thread for every request.
+
+Node.js is a runtime, not a programming language or a web framework. JavaScript is the language, Node.js runs it, and Express.js is a framework that simplifies building servers and APIs on top of Node.js. Node.js is also used locally to run frontend development tools such as Vite.
+
+### JavaScript in the browser versus Node.js
+
+| Concept | Browser JavaScript | Node.js |
+| --- | --- | --- |
+| Execution environment | Web browser | Server, local computer, container, or another supported environment |
+| Main tasks | User interfaces, DOM interaction, browser events | APIs, server logic, files, automation, development tools |
+| DOM | document and window available | No browser DOM or window by default |
+| File access | Restricted browser file APIs | Operating-system files through the fs module, subject to permissions |
+| Main global object | globalThis / window | globalThis |
+| Module system | ES modules | CommonJS and ES modules |
+| Networking | Browser fetch with browser security restrictions | HTTP clients, servers, fetch, sockets |
+| Database access | Normally through a backend API | Can connect directly to databases using drivers |
+| Package management | Often uses npm and a build tool | npm and other package managers |
+
+Never embed database credentials or private API keys in frontend JavaScript. Keep them on the backend.
+
+### Installation and running a program
+
+Install a supported Node.js LTS release for your operating system. Node.js distributions commonly include npm.
+
+```bash
+node --version
+npm --version
+```
+
+Create a file called hello.cjs.
+
+```javascript
+console.log("Hello from Node.js");
+```
+
+Run it from the terminal:
+
+```bash
+node hello.cjs
+```
+
+Entering node without a filename opens its interactive REPL (Read-Evaluate-Print Loop). Enter .exit to leave it.
+
+### Creating a Node.js project
+
+```bash
+mkdir node-practice
+cd node-practice
+npm init -y
+```
+
+npm init creates package.json; the -y option accepts default answers. Without -y, npm asks questions about the project.
+
+| Field | Description |
+| --- | --- |
+| name | Package name; new npm package names cannot contain uppercase letters |
+| version | Package version, commonly following semantic versioning |
+| description | Short explanation of the package |
+| main | Traditional package entry point when imported |
+| type | Determines how .js files are interpreted in the package |
+| scripts | Named commands to run with npm |
+| repository | Source repository location |
+| keywords | Keywords describing the package |
+| author | Package author |
+| license | Package license |
+| dependencies | Packages required by the application at runtime |
+| devDependencies | Packages needed primarily for development and testing |
+
+For the CommonJS examples in these notes, explicitly configure the project as CommonJS. Files ending in .cjs are always CommonJS; files ending in .mjs are ES modules.
+
+```bash
+npm pkg set type=commonjs
+```
+
+### package.json and npm scripts
+
+Example package.json for a small application:
+
+```json
+{
+  "name": "node-practice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Node.js practice project",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test"
+  }
+}
+```
+
+```bash
+npm start
+npm run dev
+npm test
+```
+
+npm start and npm test are special built-in script shortcuts. Use npm run for custom script names. The main field does not by itself determine what npm start executes; the start script does.
+
+### npm — Node Package Manager
+
+npm is a package manager and package registry ecosystem. It installs libraries, records dependencies, executes scripts, and helps reproduce project environments.
+
+| Command | Purpose |
+| --- | --- |
+| npm install | Install dependencies recorded in package.json |
+| npm install express | Install a runtime dependency |
+| npm install -D nodemon | Install a development dependency |
+| npm install express@5 | Install a compatible version from the specified major release |
+| npm install package@latest | Install the release associated with the latest tag |
+| npm install -g package | Install a package globally |
+| npm uninstall express | Remove a package |
+| npm ls --depth=0 | List top-level installed packages |
+| npm outdated | Report available updates |
+| npm update | Update packages within configured version ranges |
+| npm ci | Clean, reproducible install from a compatible lockfile |
+| npm audit | Report known dependency advisories |
+| npm run | List available scripts |
+
+Common aliases include npm i, npm un, npm ls, npm up and npm t. Prefer local development dependencies to globally installed tools when collaborating.
+
+### Dependencies and semantic versioning
+
+Version numbers usually follow MAJOR.MINOR.PATCH, such as 2.4.1.
+
+| Version range | Meaning |
+| --- | --- |
+| 2.4.1 | Exact version |
+| ^2.4.1 | Compatible updates below 3.0.0, with special rules for 0.x |
+| ~2.4.1 | Patch updates within 2.4.x |
+| latest | Registry tag selected by the package publisher |
+
+package-lock.json records resolved dependency versions and should normally be committed along with package.json. npm update does not necessarily install the latest breaking major release. Review update effects and run tests before accepting them.
+
+### npx and development tools
+
+npx runs package executables and can obtain missing packages when necessary. It is useful for scaffolding projects or invoking development tools.
+
+```bash
+npx tsc --version
+npx knex --help
+```
+
+Install the intended packages locally before using these commands (typescript and knex respectively). Only execute packages you trust, since package commands can execute arbitrary code.
+
+For React, the older create-react-app setup in the original notes is no longer the recommended starting point. A simple learning project can use Vite:
+
+```bash
+npm create vite@latest my-react-app -- --template react
+```
+
+### Restarting a server automatically
+
+A server must restart to pick up code changes unless a development tool handles this automatically. Modern Node.js supports watch mode:
+
+```bash
+node --watch index.js
+```
+
+Nodemon is another option:
+
+```bash
+npm install --save-dev nodemon
+npx nodemon index.js
+```
+
+Use watch mode or nodemon for development, not as a substitute for production process supervision.
+
+### Git, node_modules and configuration
+
+Installed packages are stored in node_modules. Do not commit this directory; it can be reconstructed using npm ci or npm install.
+
+Example .gitignore:
+
+```gitignore
+node_modules/
+.env
+.env.local
+coverage/
+dist/
+*.log
+```
+
+Commit package.json, package-lock.json, your source files and a non-secret .env.example. If node_modules is already tracked, git rm -r --cached node_modules removes it from Git's index without deleting the local files. Never commit actual environment credentials.
+
+### Node.js modules
+
+A module is a reusable unit of code with its own scope. It can export functions, objects or values and import functionality from other modules.
+
+| Module type | Example |
+| --- | --- |
+| Built-in module | node:fs, node:path, node:http |
+| Local module | ./pizza.cjs |
+| Third-party module | express, knex, pg |
+
+Built-in modules are available without installing npm packages, but normally need to be imported to use their APIs.
+
+### CommonJS
+
+CommonJS uses require() and module.exports. The following two files demonstrate the pizza example from the course.
+
+**pizza.cjs**
+
+```javascript
+function makePizza(size, ...toppings) {
+    console.log("Making a " + size + "-inch pizza:");
+    for (const topping of toppings) {
+        console.log("- " + topping);
+    }
+}
+
+module.exports = { makePizza };
+```
+
+**order.cjs**
+
+```javascript
+const { makePizza } = require("./pizza.cjs");
+
+makePizza(16, "pepperoni");
+makePizza(12, "mushrooms", "green peppers", "extra cheese");
+```
+
+Run node order.cjs after saving both files in the same folder. exports.someFunction is a shorthand for adding a property to module.exports. Assigning a completely new object to exports alone does not replace module.exports.
+
+### ES modules (ESM)
+
+ES modules use import and export. Use .mjs or set "type": "module" in package.json for .js files. An experimental-modules flag is not required for ordinary ESM on modern Node.js.
+
+**greeting.mjs**
+
+```javascript
+export function greeting(name) {
+    return "Hello " + name;
+}
+
+export const language = "English";
+```
+
+**app.mjs**
+
+```javascript
+import { greeting } from "./greeting.mjs";
+console.log(greeting("Barry"));
+
+const moduleNamespace = await import("./greeting.mjs");
+console.log(moduleNamespace.greeting("John"));
+```
+
+Dynamic import() returns a promise that resolves to the module namespace. Use the named export from that object. Top-level await is available in ES modules.
+
+| Feature | CommonJS | ES modules |
+| --- | --- | --- |
+| Import | require("./math.cjs") | import { add } from "./math.mjs" |
+| Export named members | module.exports = { add } | export function add() {} |
+| Default export | module.exports = value | export default value |
+| Module extension | .cjs | .mjs |
+| Top-level await | Not available | Available |
+| Loading | require ordinarily loads synchronously | Static imports are linked before module evaluation; import() is asynchronous |
+
+### Global and module-specific objects
+
+| Name | Purpose |
+| --- | --- |
+| globalThis | Access the global object |
+| process | Environment, arguments, process information and exit code |
+| console | Logging |
+| Buffer | Working with binary data |
+| setTimeout / setInterval | Schedule callbacks |
+| __dirname | Directory of the current CommonJS module |
+| __filename | Absolute path of the current CommonJS module |
+| require / module / exports | CommonJS module functionality |
+
+__dirname, __filename, require, module and exports are module-scoped CommonJS features, not universal globals. In ESM you can derive the directory from import.meta.url using fileURLToPath() and path.dirname().
+
+```javascript
+// CommonJS file
+console.log(__filename);
+console.log(__dirname);
+console.log(process.cwd());
+console.log(process.argv.slice(2));
+```
+
+__dirname refers to the module's directory; process.cwd() refers to the current working directory, which can be different.
+
+### Built-in modules
+
+| Module | Purpose |
+| --- | --- |
+| node:fs / node:fs/promises | File and directory operations |
+| node:path | Portable file path operations |
+| node:http / node:https | HTTP and HTTPS networking |
+| node:url | URL handling |
+| node:os | Operating-system information |
+| node:events | Event emitters |
+| node:stream | Processing data in chunks |
+| node:crypto | Cryptographic primitives and secure randomness |
+| node:util | Utilities |
+| node:test / node:assert | Testing and assertions |
+| node:worker_threads | Running JavaScript work on worker threads |
+
+### The path module
+
+```javascript
+const path = require("node:path");
+
+const file = "/data/products/products.json";
+console.log(path.posix.basename(file)); // products.json
+console.log(path.posix.extname(file)); // .json
+console.log(path.join("data", "products", "products.json"));
+console.log(path.resolve("data", "products.json"));
+```
+
+path.join combines path components; path.resolve produces an absolute path using the working directory when necessary. Paths may differ between Windows and Unix-like systems. Do not blindly join untrusted user input into filesystem paths.
+
+### The fs module — callbacks, synchronous and promise APIs
+
+The filesystem module can read, write, append, rename and inspect files and directories.
+
+| API | Style | Typical use |
+| --- | --- | --- |
+| fs.readFile() | Asynchronous callback | Traditional event-driven code |
+| fs.readFileSync() | Synchronous/blocking | Small startup tasks and scripts |
+| fs.promises.readFile() | Promise | Modern async/await code |
+
+Example using callbacks:
+
+```javascript
+const fs = require("node:fs");
+
+fs.readFile("menu.txt", "utf8", (err, data) => {
+    if (err) {
+        console.error(err.message);
+        return;
+    }
+    console.log(data);
+});
+```
+
+The example expects an existing menu.txt in the working directory. Node callbacks commonly receive an error as their first argument. An unsuccessful read must be handled before accessing data.
+
+### File and directory operations with async/await
+
+The following self-contained practice script uses a unique temporary directory to avoid overwriting existing files.
+
+```javascript
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const os = require("node:os");
+
+async function menuDemo() {
+    const folder = await fs.mkdtemp(path.join(os.tmpdir(), "menu-demo-"));
+    const file = path.join(folder, "menu.txt");
+
+    await fs.writeFile(file, "House Salad\n", "utf8");
+    await fs.appendFile(file, "Caesar Salad\n", "utf8");
+
+    const data = await fs.readFile(file, "utf8");
+    console.log(data);
+
+    console.log(await fs.readdir(folder));
+
+    const renamed = path.join(folder, "restaurant-menu.txt");
+    await fs.rename(file, renamed);
+
+    // Remove only the temporary example file and empty directory.
+    await fs.unlink(renamed);
+    await fs.rmdir(folder);
+}
+
+menuDemo().catch(error => {
+    console.error(error.message);
+    process.exitCode = 1;
+});
+```
+
+Await each operation that depends on the preceding one. Your original writeFile and readFile examples started both operations independently, which could cause the read to occur before the write was finished.
+
+| Method | Purpose |
+| --- | --- |
+| readFile() | Read a file |
+| writeFile() | Create or overwrite a file |
+| appendFile() | Append content or create a new file |
+| mkdir() | Create a directory |
+| readdir() | List directory entries |
+| rename() | Rename or move a file, subject to OS rules |
+| unlink() | Remove a file |
+| rmdir() | Remove an empty directory |
+| stat() | Read file metadata |
+| access() | Check accessibility |
+| open() | Open a file handle |
+| rm() | Remove a file or directory with configured options |
+
+Do not use deprecated fs.exists() for deciding whether to open or write files; directly attempt the operation and handle errors to avoid a race.
+
+### File opening flags
+
+| Flag | Purpose |
+| --- | --- |
+| r | Read existing file |
+| r+ | Read and write existing file |
+| w | Create or truncate a file for writing |
+| w+ | Create or truncate for reading and writing |
+| wx | Write only if the file does not already exist |
+| a | Append, creating the file if missing |
+| a+ | Read and append |
+| ax | Create for append only if the file does not already exist |
+
+Flags containing w can overwrite existing content. The synchronous JavaScript methods and OS synchronous-I/O flags such as rs address different concerns.
+
+### Asynchronous programming and the event loop
+
+Node.js executes JavaScript callbacks on its main event-loop thread. Many non-blocking network and file operations are handled by the operating system or a worker pool, allowing Node.js to respond to other work while waiting for results. CPU-intensive JavaScript still blocks the main thread unless it is moved elsewhere, for example to a worker thread or another process.
+
+```javascript
+console.log("Start");
+
+setTimeout(() => {
+    console.log("Timer");
+}, 0);
+
+Promise.resolve().then(() => {
+    console.log("Promise");
+});
+
+console.log("End");
+
+// Start
+// End
+// Promise
+// Timer
+```
+
+A timeout of zero milliseconds schedules a callback; it does not execute it immediately.
+
+### Promises, error handling and concurrent work
+
+```javascript
+const { setTimeout: delay } = require("node:timers/promises");
+
+async function run() {
+    try {
+        const results = await Promise.all([
+            delay(100, "First result"),
+            delay(50, "Second result")
+        ]);
+        console.log(results); // ["First result", "Second result"]
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+run();
+```
+
+Promise.all starts independent operations together and preserves the input order of successful results. It rejects if one rejects; it does not automatically cancel the remaining operations. Promise.allSettled() returns an outcome for each promise.
+
+### Events and EventEmitter
+
+```javascript
+const { EventEmitter } = require("node:events");
+
+const emitter = new EventEmitter();
+emitter.on("testCompleted", test => {
+    console.log(test.name + ": " + test.status);
+});
+
+emitter.emit("testCompleted", { name: "Search API", status: "Pass" });
+```
+
+`on()` registers a listener; once() registers a listener invoked at most once. EventEmitter listeners run synchronously when emit() is called, even though events may originate from asynchronous operations. Handle error events appropriately.
+
+### Streams and buffers
+
+Buffers represent binary data. Streams allow processing large data in chunks, avoiding loading everything into memory at once.
+
+```javascript
+const { Readable } = require("node:stream");
+
+async function readChunks() {
+    const source = Readable.from(["First chunk\n", "Second chunk\n"]);
+    for await (const chunk of source) {
+        process.stdout.write(chunk);
+    }
+}
+readChunks().catch(console.error);
+```
+
+Streams are useful for large files, uploads and downloads. Use stream.pipeline() for connecting streams with proper error propagation and backpressure handling.
+
+### Creating an HTTP server without Express
+
+Save this as server.cjs.
+
+```javascript
+const http = require("node:http");
+
+const server = http.createServer((req, res) => {
+    if (req.method === "GET" && req.url === "/") {
+        res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
+        return res.end("Hello world");
+    }
+
+    res.writeHead(404, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ error: "Not found" }));
+});
+
+server.listen(5000, "127.0.0.1", () => {
+    console.log("Server running on http://127.0.0.1:5000");
+});
+```
+
+Run `node server.cjs` and open the printed URL or use Postman. Stop the server with Ctrl+C. Binding to 127.0.0.1 restricts this practice server to the local machine.
+
+### Express.js — Getting started
+
+Express is a Node.js web framework that simplifies routing, middleware, HTTP responses and API development.
+
+```bash
+npm install express@5
+```
+
+Save this example as index.js in your CommonJS project:
+
+```javascript
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+const users = [
+    { id: 1, firstName: "Noa", lastName: "Cohen", country: "Israel" },
+    { id: 2, firstName: "Liam", lastName: "Wilson", country: "Canada" }
+];
+
+app.get("/users", (req, res) => {
+    res.json(users);
+});
+
+app.listen(3002, "127.0.0.1", () => {
+    console.log("Server running on http://127.0.0.1:3002/users");
+});
+```
+
+express.json() parses JSON request bodies with an appropriate Content-Type. Express does not automatically validate the resulting values.
+
+### HTTP, REST and CRUD
+
+A REST-style API models resources using URLs and HTTP methods. CRUD means Create, Read, Update and Delete.
+
+| CRUD operation | HTTP method | Example | SQL equivalent |
+| --- | --- | --- | --- |
+| Create | POST | /api/books | INSERT |
+| Read all | GET | /api/books | SELECT |
+| Read one | GET | /api/books/1 | SELECT with WHERE |
+| Replace | PUT | /api/books/1 | UPDATE |
+| Partial update | PATCH | /api/books/1 | UPDATE |
+| Delete | DELETE | /api/books/1 | DELETE |
+
+GET should not intentionally modify persistent application data. PUT generally represents replacement; PATCH represents a partial modification. Repeated DELETE requests can return different status codes while leaving the resource absent (idempotent intended effect).
+
+### HTTP status codes
+
+| Code | Meaning |
+| --- | --- |
+| 200 | OK |
+| 201 | Created |
+| 204 | Success with no response body |
+| 400 | Bad Request |
+| 401 | Authentication required or failed |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 409 | Conflict |
+| 415 | Unsupported Media Type |
+| 422 | Unprocessable Content |
+| 429 | Too Many Requests |
+| 500 | Internal Server Error |
+| 503 | Service Unavailable |
+
+### Route parameters, query parameters and request bodies
+
+```javascript
+const express = require("express");
+const app = express();
+app.use(express.json());
+
+app.get("/books/:id", (req, res) => {
+    res.json({ id: req.params.id, format: req.query.format || "summary" });
+});
+
+app.post("/books", (req, res) => {
+    if (typeof req.body?.title !== "string" || !req.body.title.trim()) {
+        return res.status(400).json({ error: "Title is required" });
+    }
+    res.status(201).json({ title: req.body.title.trim() });
+});
+
+app.listen(3000, "127.0.0.1");
+```
+
+A GET request to /books/1?format=full supplies req.params.id and req.query.format. A POST request with JSON and Content-Type: application/json supplies req.body. Treat all three as untrusted user input.
+
+### Middleware
+
+**Middleware** executes during the request-response lifecycle. It can inspect or transform requests, authorize access, produce a response, or call next() to continue to the next matching handler. Order matters.
+
+```javascript
+const express = require("express");
+const app = express();
+
+app.use((req, res, next) => {
+    console.log(req.method, req.path);
+    next();
+});
+
+app.use(express.json({ limit: "100kb" }));
+
+app.get("/health", (req, res) => {
+    res.json({ status: "ok" });
+});
+
+app.listen(3000, "127.0.0.1");
+```
+
+| Middleware / library | Purpose |
+| --- | --- |
+| `express.json()` | Parse JSON bodies |
+| `express.urlencoded()` | Parse URL-encoded forms |
+| `body-parser` | Additional body parsing utilities; does not parse multipart forms |
+| `multer` | Handle multipart file uploads |
+| `morgan` | HTTP request logging |
+| `helmet` | Set helpful HTTP security headers |
+| `cors` | Configure browser cross-origin access |
+| `express-rate-limit` | Restrict request rates |
+| `compression` | Compress suitable HTTP responses |
+| `express-session` | Manage server-side sessions |
+| `winston` | Structured application logging |
+
+### Express Router and project organization
+
+A router helps separate endpoints into manageable files.
+
+**routes.cjs**
+
+```javascript
+const { Router } = require("express");
+const router = Router();
+
+router.get("/", (req, res) => {
+    res.json([{ id: 1, title: "Casino Royale" }]);
+});
+
+module.exports = router;
+```
+
+**index.js**
+
+```javascript
+const express = require("express");
+const booksRouter = require("./routes.cjs");
+
+const app = express();
+app.use("/api/books", booksRouter);
+app.listen(3000, "127.0.0.1");
+```
+
+A larger project might separate routes, controllers, services, data access, middleware and tests.
+
+### MVC and backend architecture
+
+**MVC** stands for Model, View and Controller. It separates the data and application behavior from the presentation and request-handling logic.
+
+| Component | Responsibility | Example |
+| --- | --- | --- |
+| Model | Data and domain rules, often including database access | Student model or database queries |
+| View | Presentation of data | HTML template or React frontend |
+| Controller | Coordinates request input, application operations and the response | Express handler returning students as JSON |
+| Route | Maps HTTP methods and paths to handlers | GET /api/students |
+| Service (optional layer) | Reusable application or business logic | Validate an enrollment request |
+
+A REST API may have no server-rendered view; the client application renders the returned JSON. Separating the controller and data-access code makes unit and integration testing easier.
+
+```text
+HTTP request → Route → Controller → Service / Model → Database
+                  ← JSON or other response ←
+```
+
+### Error handling
+
+Express error middleware takes four parameters: error, req, res and next. Register it after the ordinary routes. Express 5 forwards rejected promises returned by async handlers to error handling automatically; explicit try/catch with next(error) is also useful.
+
+```javascript
+const express = require("express");
+const app = express();
+
+app.get("/example", (req, res, next) => {
+    try {
+        throw new Error("Illustrative error");
+    } catch (error) {
+        next(error);
+    }
+});
+
+app.use((req, res) => {
+    res.status(404).json({ error: "Not found" });
+});
+
+app.use((error, req, res, next) => {
+    if (res.headersSent) return next(error);
+    console.error(error.message);
+    const status = error.status === 400 ? 400 :
+        error.status === 413 ? 413 : 500;
+    res.status(status).json({ error: "Request could not be processed" });
+});
+
+app.listen(3000, "127.0.0.1");
+```
+
+Do not expose stack traces or credentials to clients. Log appropriate diagnostic detail securely on the server.
+
+### Complete CRUD API — Book collection
+
+This independent example implements all five common operations. Save it as books-api.cjs.
+
+```javascript
+const express = require("express");
+const app = express();
+app.use(express.json({ limit: "100kb" }));
+
+let books = [
+    { id: 1, title: "Casino Royale" },
+    { id: 2, title: "Goldfinger" }
+];
+let nextId = 3;
+
+function validTitle(title) {
+    return typeof title === "string" &&
+        title.trim().length > 0 && title.trim().length <= 200;
+}
+
+app.get("/api/books", (req, res) => {
+    res.json(books);
+});
+
+app.get("/api/books/:id", (req, res) => {
+    const book = books.find(b => b.id === Number(req.params.id));
+    if (!book) return res.status(404).json({ error: "Book not found" });
+    res.json(book);
+});
+
+app.post("/api/books", (req, res) => {
+    if (!validTitle(req.body?.title)) {
+        return res.status(400).json({ error: "Valid title required" });
+    }
+
+    const book = { id: nextId++, title: req.body.title.trim() };
+    books.push(book);
+    res.location("/api/books/" + book.id).status(201).json(book);
+});
+
+app.put("/api/books/:id", (req, res) => {
+    const book = books.find(b => b.id === Number(req.params.id));
+    if (!book) return res.status(404).json({ error: "Book not found" });
+    if (!validTitle(req.body?.title)) {
+        return res.status(400).json({ error: "Valid title required" });
+    }
+
+    book.title = req.body.title.trim();
+    res.json(book);
+});
+
+app.delete("/api/books/:id", (req, res) => {
+    const index = books.findIndex(b => b.id === Number(req.params.id));
+    if (index === -1) {
+        return res.status(404).json({ error: "Book not found" });
+    }
+
+    books.splice(index, 1);
+    res.status(204).end();
+});
+
+app.use((req, res) => res.status(404).json({ error: "Not found" }));
+app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+    const status = err.status === 400 ? 400 : err.status === 413 ? 413 : 500;
+    res.status(status).json({ error: "Request could not be processed" });
+});
+
+if (require.main === module) {
+    app.listen(3000, "127.0.0.1", () => {
+        console.log("Books API: http://127.0.0.1:3000/api/books");
+    });
+}
+
+module.exports = app;
+```
+
+The standalone API uses an in-memory array. Restarting resets the data. nextId avoids generating duplicate IDs after deletions, unlike books.length + 1. This is a learning example, not a publicly deployable authenticated service.
+
+### Calling external APIs — fetch and Axios
+
+Modern Node.js includes `fetch`. It can call external APIs without a separate HTTP client package.
+
+```javascript
+async function loadPost() {
+    const response = await fetch(
+        "https://jsonplaceholder.typicode.com/posts/1",
+        { signal: AbortSignal.timeout(10000) }
+    );
+
+    if (!response.ok) {
+        throw new Error("HTTP error: " + response.status);
+    }
+
+    const post = await response.json();
+    console.log(post.title);
+}
+
+loadPost().catch(error => console.error(error.message));
+```
+
+`fetch` does not reject merely because the server responds with a 4xx or 5xx status. Axios usually rejects non-success HTTP responses according to its status configuration.
+
+```bash
+npm install axios
+```
+
+```javascript
+const axios = require("axios");
+
+async function loadPost() {
+    const response = await axios.get(
+        "https://jsonplaceholder.typicode.com/posts/1",
+        { timeout: 10000 }
+    );
+    console.log(response.data.title);
+}
+
+loadPost().catch(error => console.error(error.message));
+```
+
+These examples require network access. In applications, validate remote data, set sensible timeouts and handle failures without exposing secrets.
+
+### Environment variables and dotenv
+
+Configuration should be stored separately from application logic. Node.js exposes environment variables through process.env. They are strings or undefined.
+
+```bash
+npm install dotenv
+```
+
+**.env.example**
+
+```dotenv
+PORT=3000
+DATABASE_URL=postgresql://school_app:CHANGE_ME@localhost:5432/school
+```
+
+Create your own untracked .env file with real local settings.
+
+```javascript
+require("dotenv").config();
+
+const port = Number(process.env.PORT ?? 3000);
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error("Invalid PORT");
+}
+console.log(port);
+```
+
+Modern Node.js also supports node --env-file=.env index.js. Use either appropriate environment loading approach; do not put private credentials in frontend files.
+
+### Connecting Node.js to PostgreSQL with pg
+
+The pg package provides a PostgreSQL client and connection pools.
+
+```bash
+npm install pg dotenv
+```
+
+Using the school database from the PostgreSQL section, set DATABASE_URL to a working connection string for a dedicated development role with appropriate privileges.
+
+```javascript
+require("dotenv").config();
+const { Pool } = require("pg");
+
+if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL required");
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+
+async function findStudents(country) {
+    const result = await pool.query(
+        "SELECT first_name, last_name, grade FROM students WHERE country = $1",
+        [country]
+    );
+    return result.rows;
+}
+
+async function main() {
+    try {
+        console.log(await findStudents("Israel"));
+    } finally {
+        await pool.end();
+    }
+}
+
+main().catch(console.error);
+```
+
+Use parameterized queries. A connection pool reuses connections rather than opening a new connection for every request. In a long-running server, keep the pool open until graceful shutdown; do not close it after each request.
+
+### Knex.js — Database query builder
+
+**Knex** is a SQL query builder for JavaScript, not an ORM or a database engine. It uses drivers such as pg to communicate with PostgreSQL.
+
+```bash
+npm install knex pg dotenv
+```
+
+**db.cjs**
+
+```javascript
+require("dotenv").config();
+const knex = require("knex");
+
+if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL required");
+
+module.exports = knex({
+    client: "pg",
+    connection: process.env.DATABASE_URL
+});
+```
+
+**find-students.cjs**
+
+```javascript
+const db = require("./db.cjs");
+
+async function main() {
+    try {
+        const students = await db("students")
+            .select("id", "first_name", "last_name", "grade")
+            .where("country", "Israel")
+            .andWhere("age", ">", 21)
+            .orderBy("last_name", "asc");
+
+        console.log(students);
+    } finally {
+        await db.destroy();
+    }
+}
+main().catch(console.error);
+```
+
+| SQL | Knex |
+| --- | --- |
+| SELECT * FROM students | db("students").select("*") |
+| WHERE id = 1 | .where("id", 1) |
+| AND grade > 80 | .andWhere("grade", ">", 80) |
+| ORDER BY last_name | .orderBy("last_name", "asc") |
+| INSERT | .insert({ first_name: "Sarah", last_name: "Jones" }) |
+| UPDATE | .where("id", 1).update({ grade: 90 }) |
+| DELETE | .where("id", 1).del() |
+| RETURNING id | .returning("id") |
+
+These are illustrative query fragments; perform writes only against your practice data. Do not perform UPDATE or DELETE as GET routes.
+
+### Express and Knex integration
+
+```javascript
+const express = require("express");
+const db = require("./db.cjs");
+const app = express();
+
+app.get("/api/students", async (req, res) => {
+    const country = req.query.country ?? "Israel";
+    if (typeof country !== "string") {
+        return res.status(400).json({ error: "Invalid country" });
+    }
+
+    const students = await db("students")
+        .select("id", "first_name", "last_name", "grade")
+        .where("country", country);
+    res.json(students);
+});
+
+app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+    console.error(err.message);
+    res.status(500).json({ error: "Database request failed" });
+});
+
+app.listen(3000, "127.0.0.1");
+```
+
+This assumes Express 5 and the db.cjs configuration above. The database executes the query and returns records, Knex handles the query construction, and Express exposes the result as JSON.
+
+### Knex migrations and seeds
+
+A migration makes a controlled database schema change; a seed populates a development or test database with example data.
+
+```bash
+npx knex init
+npx knex migrate:make create_practice_books
+npx knex migrate:latest
+npx knex seed:make practice_books
+npx knex seed:run
+```
+
+Before running migrations, edit the generated `knexfile.js` to use the correct development connection and client pg, preferably from DATABASE_URL. Use a separate test database for seeds and migrations.
+
+Example migration:
+
+```javascript
+exports.up = function (knex) {
+    return knex.schema.createTable("practice_books", table => {
+        table.increments("id").primary();
+        table.string("title", 200).notNullable().unique();
+    });
+};
+
+exports.down = function (knex) {
+    return knex.schema.dropTable("practice_books");
+};
+```
+
+Example seed:
+
+```javascript
+exports.seed = async function (knex) {
+    await knex("practice_books")
+        .insert([{ title: "Casino Royale" }, { title: "Goldfinger" }])
+        .onConflict("title").ignore();
+};
+```
+
+A migration usually exports up and down; a seed normally exports seed, not seed and down. Seed scripts may be run repeatedly, so design them deliberately. Migration rollback may destroy data depending on down; never run it blindly on production.
+
+### Backend security — Authentication and authorization
+
+Authentication establishes identity; authorization determines which actions that identity may perform. Protect every sensitive server endpoint independently of the frontend.
+
+| Concept | Purpose |
+| --- | --- |
+| Password hashing | Store password hashes, not plaintext passwords |
+| Session | Maintain server-side state across requests, often via a session-ID cookie |
+| JWT | A token representing claims that can be verified when properly signed and validated |
+| OAuth 2.0 | Delegated access to a service without sharing the user's password with the application |
+| OpenID Connect | Adds an identity/authentication layer on top of OAuth 2.0 |
+| TLS / HTTPS | Protects the connection in transit |
+| CORS | Controls browser cross-origin access to responses |
+| CSRF | Unwanted authenticated browser requests, commonly involving cookies |
+| Rate limiting | Reduces excessive request traffic and some abuse |
+
+### Password hashing with bcrypt
+
+```bash
+npm install bcrypt
+```
+
+```javascript
+const bcrypt = require("bcrypt");
+
+async function demo() {
+    // A synthetic example password, not a real user's secret.
+    const password = "demo-only-password";
+    const hash = await bcrypt.hash(password, 12);
+    console.log(await bcrypt.compare(password, hash)); // true
+}
+demo().catch(console.error);
+```
+
+Salted password hashing is one-way, unlike encryption. Store the resulting hash and verify submitted passwords using the library. Use reviewed password-handling practices, account protections, and appropriate resource settings for production. Do not log actual passwords.
+
+### Sessions, JWT and OAuth
+
+A **session-based login** generally creates a server-side session associated with a cookie. express-session can manage sessions, but its default in-memory store is not appropriate for production. Use a suitable persistent session store, expiration controls and appropriate cookie attributes, and regenerate the session identifier after authentication.
+
+A **signed JWT** commonly contains a header, payload and signature. Ordinary signed JWT payloads are readable and should not contain passwords or secrets. A server must validate the signature, allowed algorithm, expiration, issuer, audience and applicable claims before trusting it. Decoding is not verification. The jsonwebtoken library is one option. Treat tokens as sensitive credentials.
+
+**OAuth 2.0** is an authorization framework, not by itself a user authentication protocol. OpenID Connect is used for identity. Well-maintained provider SDKs or Passport strategies can simplify integration. Use provider-recommended flows rather than constructing your own authentication protocol.
+
+### Helmet, CORS and rate limiting
+
+```bash
+npm install helmet cors express-rate-limit
+```
+
+```javascript
+const express = require("express");
+const helmet = require("helmet");
+const cors = require("cors");
+const { rateLimit } = require("express-rate-limit");
+
+const app = express();
+
+app.use(helmet());
+app.use(cors({ origin: "http://localhost:5173" }));
+app.use(rateLimit({ windowMs: 60000, limit: 100 }));
+app.use(express.json({ limit: "100kb" }));
+
+app.get("/health", (req, res) => res.json({ status: "ok" }));
+
+app.listen(3000, "127.0.0.1");
+```
+
+This demonstrates local development configuration, not comprehensive security. CORS is a browser policy and is not authentication or authorization. Distributed deployments need appropriate shared rate-limit storage and carefully configured proxy trust. Helmet sets multiple useful headers; do not rely on the obsolete X-XSS-Protection header for XSS protection.
+
+### CSRF protection, HTTPS and logging
+
+**CSRF protection** is particularly important when a browser automatically includes authentication cookies. Use a maintained protection approach suited to the application's architecture, such as framework-provided CSRF tokens, with suitable cookie settings and origin validation as additional safeguards. The old csurf middleware mentioned in the class quiz is deprecated and should not be selected for new applications.
+
+Use HTTPS with correctly configured TLS certificates in production, often terminated at a trusted reverse proxy or hosting platform. Compression can reduce response sizes, but must be configured safely for sensitive responses. Morgan can log HTTP requests and Winston can manage structured logs; avoid recording passwords, tokens or sensitive request bodies.
+
+### Testing Node.js APIs from a QA perspective
+
+Use the built-in node:test runner and Supertest to test the in-memory Books API without starting its standalone server.
+
+```bash
+npm install --save-dev supertest
+```
+
+**books.test.cjs** (next to books-api.cjs):
+
+```javascript
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const request = require("supertest");
+const app = require("./books-api.cjs");
+
+test("GET /api/books returns a list", async () => {
+    const response = await request(app).get("/api/books").expect(200);
+    assert.ok(Array.isArray(response.body));
+});
+
+test("unknown book returns 404", async () => {
+    await request(app).get("/api/books/999999").expect(404);
+});
+
+test("POST rejects an empty title", async () => {
+    await request(app).post("/api/books").send({ title: "" }).expect(400);
+});
+
+test("create, update and delete a book", async () => {
+    const created = await request(app)
+        .post("/api/books").send({ title: "Moonraker" }).expect(201);
+    const id = created.body.id;
+
+    await request(app)
+        .put("/api/books/" + id).send({ title: "Moonraker updated" }).expect(200);
+
+    await request(app).delete("/api/books/" + id).expect(204);
+    await request(app).get("/api/books/" + id).expect(404);
+});
+```
+
+Run node --test or npm test if the test script was configured.
+
+| Test area | Example |
+| --- | --- |
+| Positive test | GET returns expected records and status code |
+| Negative test | Invalid title returns 400 |
+| Boundary test | Title at maximum length is accepted; longer titles rejected |
+| CRUD lifecycle | Create, retrieve, update and delete |
+| Data integrity | No duplicate IDs after deletion and creation |
+| Error handling | Malformed JSON does not crash the server |
+| Authorization | One user cannot access another user's protected data |
+| Database integration | SQL records agree with API responses |
+| Concurrent requests | Detect duplicate or lost writes |
+| Performance | Check response times under realistic traffic |
+
+Use a dedicated database in integration tests, reset fixtures predictably, and avoid destructive tests on production data. Postman, Cypress, Playwright and other tools can also exercise HTTP APIs.
+
+### Node.js, TypeScript and frontend integration
+
+Node.js can run JavaScript generated from TypeScript. A conventional project uses the TypeScript compiler:
+
+```bash
+npm install --save-dev typescript @types/node
+npx tsc --init
+```
+
+Compile with npx tsc and execute the generated JavaScript using node. Set compiler/module settings consistently with your project. Some Node versions can directly execute supported TypeScript syntax by stripping types, but this is not equivalent to full type checking and has limitations. For learning, explicitly run the compiler's type checks.
+
+A common full-stack architecture:
+
+```text
+React / JavaScript / TypeScript frontend
+                    |
+                HTTP / JSON
+                    |
+              Node.js + Express
+                    |
+                pg / Knex
+                    |
+                PostgreSQL
+```
+
+A Node.js backend could also call a Python FastAPI service that performs document parsing, embeddings and FAISS retrieval for the RAG handbook application. This separates UI/API responsibilities from machine-learning processing.
+
+### Deployment and containerization
+
+A deployed application needs a supported runtime, dependencies, secure environment configuration, error monitoring and a suitable startup command. A container image packages the application and its dependencies into a reproducible environment. Docker is a common option, but it is not required to learn Node.js. It does not eliminate the need for network, data storage, secrets management or access-control configuration.
+
+For the development project, commit the source and lockfile, install using npm ci, configure the environment, run tests and start with npm start. Avoid using nodemon as a production deployment strategy.
+
+### Common mistakes from the course notes
+
+| Mistake | Better approach |
+| --- | --- |
+| Treating Node.js as a framework or database | Node.js is a JavaScript runtime; Express is a framework |
+| Treating every module as a global object | Import modules explicitly; they have their own scopes |
+| Mixing CommonJS and ESM without configuration | Choose a module system and use matching extensions/import syntax |
+| Calling an imported namespace as a function | Access its exported member |
+| Reading a file before an asynchronous write finishes | Await the write or place the read in its completion callback |
+| Blocking the event loop with heavy computation | Use workers or appropriate separate services when justified |
+| Missing express.json() | Register body parsing before routes using JSON |
+| Omitting next() in middleware | Either send a response or continue with next() |
+| Using GET for updates/deletes | Use appropriate POST, PUT, PATCH or DELETE routes |
+| Using array length for new IDs | Use an independent ID sequence or database-generated ID |
+| Returning errors with a 200 status | Return an appropriate HTTP status |
+| Building SQL from untrusted strings | Use parameterized queries or safely constructed Knex queries |
+| Storing plaintext passwords or keys | Hash passwords; store secrets in protected configuration |
+| Treating a decoded JWT as verified | Verify its signature and required claims |
+| Treating CORS as authorization | Implement authentication and authorization separately |
+| Treating a seed as a migration | Migrations change schema; seeds populate data |
+| Committing node_modules or .env | Commit source, package files and sanitized configuration examples |
+
+### Recommended learning order
+
+1. JavaScript basics, modules, callbacks, promises and async/await.
+2. Node.js runtime, command line, npm, package.json and project structure.
+3. Built-in modules, filesystem, paths, events and streams.
+4. Native HTTP servers and request-response concepts.
+5. Express routing, status codes, JSON bodies, middleware and errors.
+6. Implement a complete CRUD API.
+7. PostgreSQL integration with pg or Knex, plus migrations and seeds.
+8. Configuration, authorization and secure backend practices.
+9. Automated API and integration tests.
+10. Connect the API to a frontend and prepare it for deployment.
+
+### Official references
+
+- [Node.js documentation](https://nodejs.org/docs/latest/api/)
+- [npm documentation](https://docs.npmjs.com/)
+- [Express documentation](https://expressjs.com/)
+- [Express error handling](https://expressjs.com/en/guide/error-handling/)
+- [Express production security](https://expressjs.com/en/advanced/best-practice-security/)
+- [Express deprecated packages](https://expressjs.com/2025/05/16/express-cleanup-legacy-packages.html)
+- [node-postgres](https://node-postgres.com/)
+- [Knex documentation](https://knexjs.org/)
+- [Knex migrations and seeds](https://knexjs.org/guide/migrations)
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
+
+## Working with AI Assistants (ChatGPT, Claude and Other LLMs)
+
+AI assistants such as ChatGPT, Claude, Gemini and Microsoft Copilot use Large Language Models (LLMs) to understand instructions, generate content, analyze information, assist with software development and perform other tasks. Depending on their capabilities, they can also work with documents, images, audio, external applications and databases.
+
+Although different AI assistants offer different features, the fundamental principles behind using them effectively are largely the same.
+
+An important distinction is that an **LLM is the underlying model**, whereas an **AI assistant is an application that uses one or more models**, potentially combined with external tools, memory, search capabilities and other services.
+
+### Common AI Assistants and Models
+
+| AI Assistant / Model Family | Developed By | Description |
+| --- | --- | --- |
+| **ChatGPT / **GPT** | OpenAI | General-purpose AI assistance, content generation, programming and analysis |
+| **Claude** | Anthropic | AI assistance, document analysis, writing and software development |
+| **Gemini** | Google | Multimodal AI assistance and integration with Google's ecosystem |
+| **Microsoft Copilot** | Microsoft | AI assistance integrated into productivity and development tools |
+| **Llama** | Meta | Open-weight model family that can be used to build customized AI applications |
+| **Mistral** | Mistral AI | Language models for general-purpose and specialized applications |
+| **Qwen** | Alibaba | Model family supporting language, coding and multimodal tasks |
+| **DeepSeek** | DeepSeek | Model family supporting language generation, reasoning and programming |
+
+Capabilities vary according to the model, application, subscription, configuration and available tools.
+
+### How an LLM Works
+
+A **Large Language Model** generates text by predicting tokens based on its training and the context supplied to it.
+
+The following diagram illustrates a simplified text generation process:
+
+```text
+User Input / Prompt
+        |
+        v
+    Tokenization
+        |
+        v
+  Token Embeddings
+        |
+        v
+ Transformer Layers
+        |
+        v
+ Next Token Probabilities
+        |
+        v
+    Token Selection
+        |
+        v
+ Repeat Until Completion
+        |
+        v
+   Generated Response
+```
+
+For example, given the following input:
+
+```text
+The capital of France is
+```
+
+The model might assign illustrative probabilities to possible next tokens:
+
+| Possible Token | Probability |
+| --- | ---: |
+| Paris | 96% |
+| Lyon | 2% |
+| London | 1% |
+| Other tokens | 1% |
+
+The model selects a token according to its generation settings and repeats the process until the response is completed.
+
+These probabilities are illustrative, rather than measurements taken from an actual model.
+
+An LLM ***does not necessarily verify*** whether its generated information is factually correct. It can produce a convincing answer that contains incorrect information.
+
+### Tokens and Context Windows
+
+A **token** is a basic unit of text processed by an LLM. A token may represent an entire word, part of a word, punctuation or another character sequence.
+
+Before processing text, a **tokenizer** splits the input into tokens and assigns each token a numerical ID.
+
+For example, a tokenizer might represent the following word:
+
+```text
+Unbelievable
+```
+
+As:
+
+```text
+Un + believe + able
+```
+
+The actual tokenization depends on the tokenizer used by the model.
+
+#### Token Estimation
+
+A general rule of thumb for English text is:
+
+- 1 token approximately equals 4 characters.
+- 1 token approximately equals 0.75 words.
+- 100 tokens approximately equal 75 words.
+
+| Tokens | Approximate English Words |
+| ---: | ---: |
+| 100 | 75 |
+| 500 | 375 |
+| 1,000 | 750 |
+| 10,000 | 7,500 |
+| 100,000 | 75,000 |
+
+These are approximate values. Programming code, numbers, emojis and non-English languages may require different numbers of tokens.
+
+Tokens influence several aspects of an AI application:
+
+- **Cost:** Some API providers charge according to token usage.
+- **Performance:** Processing and generating more tokens generally requires more computational resources.
+- **Context:** Models can process only a limited number of tokens at a time.
+- **Response length:** Generation can be limited by the maximum output token setting.
+
+#### Context Window
+
+The **context window** is the maximum amount of information a model can consider during an interaction, measured in tokens.
+
+Depending on the implementation, the context may include:
+
+- System and application instructions.
+- User prompts.
+- Previous conversation messages.
+- Uploaded documents.
+- Retrieved information from external sources.
+- Tool results.
+- Generated responses.
+
+A context window should not be confused with permanent memory. Information from previous conversations may need to be stored and retrieved by the application.
+
+### Important LLM Terminology
+
+#### Models and Training
+Large Language Models (LLMs) learn patterns from massive text datasets and generate text by predicting the next token in a sequence. Training them happens in distinct stages, moving from broad language learning to following instructions and reasoning safely. 
+
+| Term | Description |
+| --- | --- |
+| **Model** | A trained neural network designed to process information and perform tasks such as text generation |
+| **Parameter** | A numerical weight within a neural network that is adjusted during training |
+| **Pretraining** | The initial large-scale training process in which a model learns general patterns from training data |
+| **Post-training** | Additional training that improves instruction following, usefulness, safety or specialized capabilities |
+| **Fine-tuning** | Further training of an existing model using a targeted dataset |
+| **RLHF** | Reinforcement Learning from Human Feedback; a technique for improving model behavior using human preferences |
+| **Distillation** | Training a smaller model to reproduce some of the capabilities of a larger model |
+| **Quantization** | Reducing the numerical precision of model parameters to decrease memory requirements and potentially improve performance |
+| **Open-weight model** | A model whose trained weights are made available under a particular license |
+| **Multimodal model** | A model capable of processing or generating multiple data types, such as text, images and audio |
+
+An open-weight model is not necessarily fully open source. Its training data, source code or permitted uses may be restricted.
+
+#### Text Processing and Generation
+LLMs process text by breaking it into tokens, turning those tokens into numerical vectors, and predicting one token at a time using Transformer attention layers.
+
+| Term | Description |
+| --- | --- |
+| **Token** | A basic unit of information processed by a language model |
+| **Tokenizer** | A component that converts text into tokens and numerical IDs, and converts tokens back into text |
+| **Prompt** | Instructions, questions, examples or other information supplied to a model |
+| **Context Window** | The maximum amount of information a model can consider at one time |
+| **Probability Distribution** | The probabilities assigned to possible next tokens |
+| **Temperature** | A setting that influences the randomness of generated output |
+| **Maximum Output Tokens** | A setting limiting the number of tokens that can be generated |
+| **Hallucination** | Information generated by an AI that is incorrect, fabricated or unsupported by the available evidence |
+| **Latency** | The delay between submitting a request and receiving a response |
+
+#### Neural Network Architecture
+Most LLMs run on Transformer neural networks that turn text into numbers, weigh word relationships using self-attention, and predict the next token in a sequence.
+
+| Term | Description |
+| --- | --- |
+| **Transformer** | A neural network architecture that uses attention mechanisms to process relationships between tokens |
+| **Attention** | A mechanism that determines the relevance of different parts of a sequence |
+| **Self-attention** | An attention mechanism that examines relationships between tokens within the same sequence |
+| **Multi-head Attention** | Multiple attention operations that allow a transformer to learn different relationships simultaneously |
+| **Vector** | An ordered collection of numerical values used to represent information |
+| **Embedding** | A numerical vector representing information such as text, images or documents |
+| **Layer** | One processing stage within a neural network |
+| **Feed-Forward Network (FFN)** | A neural network component that independently transforms each token's representation |
+
+#### AI Applications and Integration
+AI applications are software tools that use AI—like natural language processing (NLP), computer vision, machine learning, and generative models—to automate tasks or personalize experiences, while AI integration is the process of embedding those capabilities directly into existing apps, data stores, and workflows. 
+
+| Term | Description |
+| --- | --- |
+| **RAG** | Retrieval-Augmented Generation; retrieving external information and supplying it to a model before generating a response |
+| **Chunking** | Dividing large documents into smaller sections for processing, embedding or retrieval |
+| **Tool Calling** | Allowing a model to request the execution of an external function, API or tool |
+| **Agent** | An AI-based system capable of planning and performing actions to achieve an objective |
+| **Subagent** | A specialized agent assigned part of a larger task |
+| **Memory** | Mechanisms for storing and retrieving information across interactions |
+| **Guardrail** | A constraint, filter or validation mechanism that controls AI inputs, outputs or actions |
+| **MCP** | Model Context Protocol; an open standard for connecting AI applications to external tools and data sources |
+| **SDK** | Software Development Kit; a collection of libraries, tools and documentation used to develop applications |
+| **Artifact** | A separate deliverable generated by an AI assistant, such as a document, application or visualization |
+
+### Understanding Transformers
+
+**Transformers** are the underlying neural network architecture used by many modern LLMs.
+
+A simplified transformer workflow is:
+
+```text
+Input Text
+    |
+    v
+Tokenization
+    |
+    v
+Token Embeddings + Positional Information
+    |
+    v
+Multi-head Self-attention
+    |
+    v
+Feed-Forward Neural Network
+    |
+    v
+Additional Transformer Layers
+    |
+    v
+Output Probabilities
+```
+
+#### Contextual Representations
+
+The meaning of a word depends on the surrounding context.
+
+For example:
+
+```text
+I deposited money at the bank.
+```
+
+```text
+We sat on the bank of the river.
+```
+
+Although both sentences contain the word `bank`, its meaning differs.
+
+Transformer layers use surrounding information to create context-aware representations of tokens.
+
+#### Self-attention: Query, Key and Value
+
+Self-attention uses three learned representations:
+
+| Component | Description |
+| --- | --- |
+| **Query (Q)** | Represents what information a token is looking for |
+| **Key (K)** | Represents information that other tokens can be matched against |
+| **Value (V)** | Represents the information contributed by a token |
+
+The attention mechanism compares queries with keys to determine how much information to incorporate from the corresponding values.
+
+For example:
+
+```text
+David dropped the glass because it was slippery.
+```
+
+Attention can help the model associate the word `it` with the word `glass`.
+
+In an autoregressive language model, attention is typically restricted so that a token cannot access future tokens during generation.
+
+#### Multi-head Attention
+
+Multi-head attention performs several attention operations in parallel. Different attention heads may learn to identify different relationships, including:
+
+- Grammatical relationships.
+- Entities and pronouns.
+- Repeated patterns.
+- Relationships between nearby tokens.
+- Long-distance dependencies.
+- Contextual meaning.
+
+#### Feed-Forward Neural Networks (FFN)
+
+After the attention operation, a transformer typically uses a feed-forward neural network to further process each token's representation.
+
+The FFN applies learned mathematical transformations to its input and passes the results to subsequent processing stages.
+
+### LLM Generation Settings
+
+Some AI applications and APIs allow developers to modify the settings used during text generation.
+
+| Setting | Description |
+| --- | --- |
+| **Temperature** | Influences how predictable or varied the selected tokens are |
+| **Top-p** | Restricts token sampling to a group of tokens based on cumulative probability |
+| **Max Tokens** | Limits the length of the generated response |
+
+#### Temperature
+
+Lower temperature values generally produce more predictable responses, while higher values generally produce more varied responses.
+
+| Temperature | Typical Behavior |
+| ---: | --- |
+| 0.0 | More predictable output |
+| 0.3 | Focused and relatively consistent |
+| 0.7 | Balance between variety and consistency |
+| 1.0 | Greater variety |
+| Above 1.0 | Potentially more unpredictable, if supported |
+
+For example:
+
+- Use a lower temperature when extracting information from documents.
+- Use a moderate temperature when generating explanations.
+- Use a higher temperature when brainstorming creative ideas.
+
+A low temperature does not guarantee factual accuracy or identical responses.
+
+The supported settings and their behavior vary between models.
+
+### Prompt Engineering
+
+**Prompt Engineering** is the process of designing and refining instructions supplied to an AI model in order to obtain more useful, accurate and relevant results.
+
+A well-designed prompt reduces ambiguity by explaining what the AI should do, what information it should use and how its response should be structured.
+
+#### The Five-Step Prompt Framework
+
+| Step | Description |
+| --- | --- |
+| 1. Role and Task | Define the role the AI should assume and the task it should perform |
+| 2. Context | Provide relevant background information, objectives and audience details |
+| 3. References and Constraints | Supply examples, source material, requirements and limitations |
+| 4. Format | Specify the required structure of the response |
+| 5. Evaluate and Iterate | Review the response and refine the prompt if necessary |
+
+#### The Five Building Blocks of a Prompt
+
+| Block | Question | Example |
+| --- | --- | --- |
+| **Role** | Who should the AI act as? | Act as a Senior QA Engineer. |
+| **Task** | What should the AI do? | Create a test plan for a login page. |
+| **Context** | What does the AI need to know? | Users can log in with an email address and password. |
+| **Format** | How should the response be presented? | Create a Markdown table. |
+| **Constraints** | What limitations should be followed? | Include positive, negative and boundary tests. |
+
+#### Example: Basic Prompt
+
+```text
+Create tests for a login page.
+```
+
+Although this prompt may produce useful results, it does not provide enough information about the application, expected behavior or desired format.
+
+#### Example: Structured Prompt
+
+```text
+Role:
+Act as a Senior QA Engineer.
+
+Task:
+Create a functional test plan for a login page.
+
+Context:
+The application allows registered users to log in using
+an email address and password.
+
+Requirements:
+- Email addresses must have a valid format.
+- Passwords must contain at least 8 characters.
+- Both fields are mandatory.
+
+Format:
+Create a Markdown table with the following columns:
+- Test ID
+- Test Description
+- Test Steps
+- Expected Result
+
+Constraints:
+- Include positive, negative and boundary tests.
+- Do not invent additional application requirements.
+- Mark missing requirements as TO CONFIRM.
+```
+
+The structured prompt gives the AI more information and defines clear expectations for the output.
+
+### Common Causes of Poor AI Responses
+
+| Cause | Typical Problem | Recommended Solution |
+| --- | --- | --- |
+| Missing Facts | The AI invents dates, names or requirements | Supply the relevant facts and source material |
+| Missing Audience | The response uses an inappropriate tone or complexity | Specify who will read the response |
+| Missing Format | The response is presented in an unsuitable structure | Specify a table, list, code block or other format |
+| Missing Constraints | The response is too long, too vague or overly complicated | Define length, tone, scope and limitations |
+
+Not every incorrect AI response is caused by a poorly written prompt. Model limitations, incorrect source information and retrieval failures can also affect the result.
+
+### Reusable Prompt Templates
+
+Prompt templates allow users to perform recurring tasks without rewriting all their instructions each time.
+
+#### Example 1: Drafting an Email
+
+```text
+Act as [ROLE] writing an email to [AUDIENCE].
+
+Draft an email concerning [SUBJECT].
+
+Use the following facts:
+- [FACT 1]
+- [FACT 2]
+- [FACT 3]
+
+Required action:
+[ACTION AND DEADLINE]
+
+Format:
+- Subject line
+- Short introduction
+- Relevant bullet points
+- Closing statement
+
+Constraints:
+- Maximum [NUMBER] words.
+- Use a [TONE] tone.
+- Do not invent additional facts.
+- Mark missing information as [TO CONFIRM].
+```
+
+#### Example 2: Rewriting Existing Content
+
+```text
+Act as a technical editor.
+
+Rewrite the following text so it is easier to understand.
+
+Requirements:
+- Preserve the original meaning.
+- Preserve all names, dates, figures and deadlines.
+- Do not introduce new facts or commitments.
+- Correct grammatical and spelling errors.
+- Use plain English.
+
+Original text:
+"""
+[INSERT ORIGINAL TEXT HERE]
+"""
+
+Output:
+Return the rewritten text followed by a brief explanation
+of the changes.
+```
+
+Triple quotation marks help distinguish source material from instructions. However, delimiters alone do not provide complete protection against prompt injection.
+
+#### Example 3: Summarizing a Document
+
+```text
+Act as a document analyst.
+
+Read the document below and answer the following questions:
+
+1. What are the main points?
+2. What actions are required?
+3. Are there any deadlines?
+4. What information is missing or unclear?
+
+Requirements:
+- Use only information contained in the document.
+- Do not invent or assume missing information.
+- Include supporting quotations or section references.
+- If information is unavailable, write "Not covered".
+
+Document:
+"""
+[INSERT DOCUMENT HERE]
+"""
+```
+
+This prompting technique is particularly useful when developing RAG applications, where answers should be grounded in retrieved documents.
+
+#### Example 4: Reviewing and Debugging Code
+
+```text
+Act as a Senior Python Developer and QA Engineer.
+
+Review the following code and identify the cause of the error.
+
+Environment:
+- Python 3.13
+- Windows
+- Visual Studio Code
+
+Expected behavior:
+[DESCRIBE EXPECTED BEHAVIOR]
+
+Actual behavior:
+[DESCRIBE ACTUAL BEHAVIOR]
+
+Error message:
+[INSERT ERROR MESSAGE]
+
+Code:
+[INSERT CODE]
+
+Requirements:
+- Explain the root cause where it can be determined.
+- Identify the affected lines of code.
+- Suggest the smallest necessary correction.
+- Preserve existing comments and unrelated functionality.
+- Provide the corrected code.
+- Explain how to test the correction.
+- Do not claim that tests passed unless they were executed.
+```
+
+#### Example 5: Generating Documentation
+
+```text
+Act as a Technical Writer.
+
+Create documentation for the supplied Python application.
+
+Audience:
+Developers with basic Python knowledge.
+
+Include:
+- Application overview
+- Prerequisites
+- Installation instructions
+- Required dependencies
+- Execution instructions
+- Usage examples
+- Known limitations
+
+Format:
+Markdown suitable for a GitHub README.md file.
+
+Constraints:
+- Use only features present in the supplied code.
+- Do not invent completed functionality.
+- Clearly identify planned features.
+```
+
+### Controlling Tone and Writing Style
+
+Providing specific writing requirements is generally more effective than using vague descriptions.
+
+| Vague Instruction | More Specific Instruction |
+| --- | --- |
+| Make it professional | Use neutral, factual language without unnecessary expressions |
+| Make it friendlier | Use warm, conversational language while preserving the original facts |
+| Make it firmer | State the requirements and deadline clearly without unnecessary qualifications |
+| Make it softer | Begin with what can be done before explaining the limitations |
+| Make it simpler | Use short sentences, avoid jargon and explain unfamiliar terms |
+| Make it shorter | Reduce the text by approximately 50% without removing important information |
+| Make it technical | Use appropriate terminology and include implementation details |
+| Make it beginner-friendly | Assume basic knowledge and explain each step with an example |
+
+### Evaluating and Refining AI Responses
+
+A useful AI response may require several iterations.
+
+Rather than rewriting the entire prompt, identify the specific problem and request a targeted correction.
+
+| Problem | Suggested Follow-up Prompt |
+| --- | --- |
+| Response is too long | Reduce the length by half while preserving the important facts. |
+| Response is too formal | Use more conversational language without changing the meaning. |
+| Response is too vague | Replace general statements with specific information from the source. |
+| Incorrect opening | Rewrite only the first paragraph. |
+| Information was invented | Remove the unsupported information and mark it as TO CONFIRM. |
+| Multiple possible approaches | Provide two alternative solutions and compare their advantages and disadvantages. |
+| Code contains unnecessary changes | Modify only the affected function and preserve the remaining code. |
+| Response is almost correct | Keep everything unchanged except for the following correction. |
+
+A useful general principle is:
+
+```text
+Identify the problem
+        |
+        v
+Request a specific correction
+        |
+        v
+Preserve the correct information
+        |
+        v
+Verify the updated response
+```
+
+### Validating AI-Generated Information
+
+AI-generated information should not automatically be considered accurate simply because it is presented confidently.
+
+#### Four-Step Verification Process
+
+| Step | Description |
+| --- | --- |
+| 1. Scan | Identify important names, dates, figures and factual claims |
+| 2. Trace | Determine whether the information was supplied by the user, retrieved from a source or generated by the AI |
+| 3. Check | Verify important claims against reliable primary sources |
+| 4. Qualify | Clearly identify information that could not be independently verified |
+
+For software development, verification may include:
+
+- Reading the official documentation.
+- Inspecting the generated source code.
+- Running the application.
+- Executing unit and integration tests.
+- Checking edge cases.
+- Performing regression testing.
+- Verifying dependencies and software versions.
+- Reviewing security and privacy implications.
+
+An AI-generated test report should not claim that a test passed unless the test was actually executed and its result verified.
+
+### Different Ways of Using AI
+
+AI assistants can be accessed through several different interfaces.
+
+| Method | Description | Typical Use |
+| --- | --- | --- |
+| Chat Application | A conversational interface accessed through a website or application | Questions, explanations and brainstorming |
+| Project Workspace | An environment containing related conversations, files and instructions | Long-term projects |
+| IDE Integration | AI functionality integrated into a development environment | Programming, debugging and code review |
+| CLI | A command-line interface for interacting with an AI assistant | Development and task automation |
+| Browser Integration | AI assistance integrated into a web browser | Research and website-related tasks |
+| API | Programmatic access to an AI model or service | Developing customized AI applications |
+| SDK | Libraries and utilities for integrating AI functionality | Application and agent development |
+| Local Model | A model executed on the user's own computer or server | Offline processing and experimentation |
+| Agentic System | An AI system capable of performing multiple related actions | Automated workflows and complex tasks |
+
+Examples of AI development tools include Claude Code, OpenAI Codex, GitHub Copilot and other AI-enabled development environments.
+
+Local model execution tools include Ollama, llama.cpp and LM Studio.
+
+### Using an AI Model Through an API
+
+An API allows an application to communicate programmatically with an AI model.
+
+Instead of manually entering a prompt into a chat interface, a developer can send instructions from a Python, JavaScript or TypeScript application.
+
+A typical workflow is:
+
+```text
+User Interface
+      |
+      v
+Application Backend
+      |
+      v
+AI API Request
+      |
+      v
+LLM Processes Prompt
+      |
+      v
+AI API Response
+      |
+      v
+Application Processes Response
+      |
+      v
+Result Displayed to User
+```
+
+A simplified, provider-independent request might contain:
+
+```json
+{
+    "model": "model-name",
+    "messages": [
+        {
+            "role": "system",
+            "content": "You are a software testing assistant."
+        },
+        {
+            "role": "user",
+            "content": "Generate three login test cases."
+        }
+    ],
+    "temperature": 0.3,
+    "max_tokens": 500
+}
+```
+
+This is a conceptual example. Actual request formats, authentication requirements and supported parameters depend on the API provider.
+
+### Roles in AI Conversations
+
+Many AI APIs distinguish between different types of messages.
+
+| Role | Description |
+| --- | --- |
+| **System** | General instructions defining the assistant's behavior |
+| **Developer** | Application-level instructions and requirements, where supported |
+| **User** | Questions, requests and information supplied by the user |
+| **Assistant** | Responses generated by the AI |
+| **Tool** | Information returned by an external tool or function |
+
+For example:
+
+```text
+System:
+You are a Python programming tutor.
+Explain concepts using beginner-friendly examples.
+
+User:
+What is a Python dictionary?
+
+Assistant:
+A dictionary is a collection of key-value pairs...
+```
+
+Not every AI provider uses the same message roles or instruction hierarchy.
+
+### Extending AI Capabilities
+
+Modern AI applications can combine LLMs with external capabilities to perform tasks beyond basic text generation.
+
+| Feature | Description |
+| --- | --- |
+| Skills | Reusable instructions or workflows designed for specific tasks |
+| Connectors | Integrations providing access to external applications or data |
+| Plugins | Extensions adding functionality to an AI application |
+| Tool Calling | Requests to execute external functions or services |
+| MCP | A standardized protocol for connecting external tools and data sources |
+| Hooks | Operations triggered by specified events in an application or agent lifecycle |
+| Subagents | Specialized AI agents assigned individual tasks |
+| Memory | Information retained or retrieved across interactions |
+| Guardrails | Validation and permission mechanisms restricting AI behavior |
+
+Examples of external integrations include:
+
+- GitHub
+- Google Drive
+- Slack
+- Databases
+- Web search engines
+- File systems
+- Email applications
+- Calendar applications
+- Testing frameworks
+
+### Model Context Protocol (MCP)
+
+The **Model Context Protocol (MCP)** is an open standard originally introduced by Anthropic that enables AI applications to connect to external tools and data sources using a common protocol.
+
+Instead of implementing a completely different AI integration for every external service, developers can expose supported capabilities through MCP servers.
+
+```text
+                         AI Application
+                               |
+                           MCP Client
+                               |
+            +------------------+------------------+
+            |                  |                  |
+       MCP Server         MCP Server         MCP Server
+            |                  |                  |
+          GitHub            Database          File System
+```
+
+MCP can be used for tasks such as:
+
+- Retrieving files from a GitHub repository.
+- Searching an organization's documents.
+- Executing permitted database queries.
+- Accessing external application data.
+- Running predefined tools.
+
+MCP does not automatically grant unrestricted access to external systems. Appropriate authentication, authorization and tool permissions are still required.
+
+### Agentic AI
+
+An **AI agent** is a system that uses an AI model together with tools and application logic to work towards an objective.
+
+Rather than generating a single response, an agent may perform several related operations.
+
+A typical agent workflow is:
+
+```text
+Receive Objective
+        |
+        v
+    Create Plan
+        |
+        v
+    Select Tool
+        |
+        v
+    Perform Action
+        |
+        v
+    Review Result
+        |
+        v
+Objective Completed? ---- No ----> Continue Processing
+        |
+       Yes
+        |
+        v
+  Return Final Result
+```
+
+For example, an AI software testing agent might:
+
+1. Inspect the application requirements.
+2. Analyze the source code.
+3. Generate test cases.
+4. Execute the tests using an external testing tool.
+5. Analyze failed tests.
+6. Generate a test report.
+
+The agent must have access to the relevant tools and permissions to perform these operations.
+
+#### Subagents
+
+**Subagents** are specialized agents responsible for individual parts of a larger task.
+
+For example:
+
+```text
+Main Development Agent
+        |
+        +-- Requirements Analysis Agent
+        |
+        +-- Development Agent
+        |
+        +-- QA and Testing Agent
+        |
+        +-- Security Review Agent
+        |
+        +-- Documentation Agent
+```
+
+This approach separates responsibilities and can make complex workflows easier to manage. However, the results produced by the subagents still need to be integrated and verified.
+
+### Hooks and Middleware
+
+**Hooks** and **middleware** allow developers to execute additional functionality at specific stages of an application or workflow.
+
+| Concept | Description |
+| --- | --- |
+| **Hook** | Functionality triggered by a defined event in a framework or application lifecycle |
+| **Middleware** | Functionality executed as part of a processing chain between different operations |
+
+#### AI Agent Hook Example
+
+An AI coding agent could trigger the following workflow after modifying a Python file:
+
+```text
+AI Modifies File
+       |
+       v
+Post-edit Hook
+       |
+       v
+Run Code Formatter
+       |
+       v
+Run Automated Tests
+       |
+       v
+Return Test Results
+```
+
+For example, a hook could execute:
+
+```bash
+python -m pytest
+```
+
+This enables the application to automatically validate changes made by the AI.
+
+The configuration and supported hook events depend on the AI development tool being used.
+
+#### React Hooks Example
+
+React provides hooks for managing component state and lifecycle-related behavior.
+
+```jsx
+import { useState, useEffect } from "react";
+
+function Counter() {
+    const [count, setCount] = useState(0);
+
+    useEffect(() => {
+        document.title = `Count: ${count}`;
+    }, [count]);
+
+    return (
+        <button onClick={() => setCount(count + 1)}>
+            {count}
+        </button>
+    );
+}
+```
+
+- `useState()` maintains the counter value between renders.
+- `useEffect()` synchronizes the browser tab title with the counter value.
+
+React hooks are framework-specific and should ***not be confused with event-based hooks*** provided by AI agents.
+
+#### Express Middleware Example
+
+```javascript
+app.use((req, res, next) => {
+    console.log(req.method, req.path);
+    next();
+});
+
+app.get("/movies", (req, res) => {
+    res.json([
+        "Amadeus",
+        "Some Like It Hot"
+    ]);
+});
+```
+
+The middleware logs information about the incoming request before passing control to the next handler.
+
+In an AI application, middleware could similarly be used to validate prompts, check authentication, monitor token usage or log API requests.
+
+### Organizing AI-Assisted Development Projects
+
+AI coding assistants can make use of project-specific instructions, configuration files and reusable workflows.
+
+Depending on the AI development environment, these may include:
+
+| File / Directory | Purpose |
+| --- | --- |
+| `AGENTS.md` | General project instructions for compatible AI coding agents |
+| `CLAUDE.md` | Project instructions specifically intended for Claude Code |
+| `SKILL.md` | Instructions describing how to perform a reusable task |
+| `README.md` | General project documentation |
+| `CONTRIBUTING.md` | Development and contribution guidelines |
+| `.env` | Environment-specific configuration values |
+| `.gitignore` | Files and directories excluded from version control |
+| `docs/` | Project documentation |
+| `tests/` | Automated tests |
+| `skills/` | Reusable workflows |
+| `agents/` | Specialized agent definitions |
+
+The exact file names, directory locations and loading behavior depend on the AI development tool.
+
+#### Example Project Structure
+
+```text
+my-project/
+|
+|-- AGENTS.md
+|-- README.md
+|-- CONTRIBUTING.md
+|-- requirements.txt
+|-- .env.example
+|-- .gitignore
+|
+|-- src/
+|   |-- app.py
+|   |-- embeddings.py
+|   |-- vector_store.py
+|
+|-- tests/
+|   |-- test_app.py
+|   |-- test_embeddings.py
+|
+|-- docs/
+|   |-- architecture.md
+|   |-- TEST_PLAN_AND_REPORT.md
+|
+|-- skills/
+|   |-- code-review/
+|   |   |-- SKILL.md
+|   |
+|   |-- testing/
+|       |-- SKILL.md
+|
+|-- agents/
+    |-- reviewer.md
+    |-- documentation.md
+```
+
+This is an illustrative directory structure rather than a configuration standard supported automatically by every AI tool.
+
+#### Example: AGENTS.md
+
+```markdown
+# Project Instructions
+
+## Development Environment
+
+- Use Python 3.13.
+- Install dependencies from requirements.txt.
+- Use a virtual environment.
+
+## Coding Standards
+
+- Use descriptive variable and function names.
+- Preserve existing comments.
+- Do not modify unrelated functionality.
+- Follow PEP 8 guidelines.
+
+## Testing
+
+Run the following command before completing code changes:
+
+python -m pytest
+
+Do not report successful tests unless they have been executed.
+
+## Documentation
+
+- Update README.md when installation or execution
+  instructions change.
+- Document known limitations.
+- Distinguish implemented features from planned features.
+
+## Security
+
+- Never commit API keys or passwords.
+- Store sensitive configuration in environment variables.
+- Request approval before performing destructive operations.
+```
+
+#### Example: SKILL.md
+
+```markdown
+# Code Review Skill
+
+## Objective
+
+Review Python source code for correctness,
+maintainability and potential defects.
+
+## Workflow
+
+1. Identify the purpose of the code.
+2. Review the application requirements.
+3. Check for syntax and logical errors.
+4. Identify potential security issues.
+5. Suggest minimal corrections.
+6. Identify appropriate regression tests.
+
+## Output
+
+- Summary
+- Identified issues
+- Recommended changes
+- Suggested tests
+- Known limitations
+```
+
+#### Best Practices for Project Instructions
+
+- Keep instructions concise and specific.
+- Document build and testing commands.
+- Include information the AI cannot easily determine from the source code.
+- Separate general project instructions from task-specific instructions.
+- Store shared instructions in version control when appropriate.
+- Keep personal settings and sensitive configuration out of version control.
+- Update instructions when project requirements change.
+- Verify that the AI development environment has loaded the intended instructions.
+
+### AI-Generated Artifacts
+
+Some AI applications can generate and manage deliverables separately from a conversational response.
+
+These deliverables may include:
+
+| Artifact | Example |
+| --- | --- |
+| **Documents** | Requirements, reports and user guides |
+| **Spreadsheets** | Test reports, data analysis and schedules |
+| **Presentations** | Project demonstrations and training materials |
+| **Source Code** | Python, JavaScript and TypeScript applications |
+| **Web Pages** | HTML, CSS and interactive applications |
+| **Diagrams** | Architecture diagrams and process flows |
+| **Whiteboards** | Brainstorming and project planning |
+| **Task Lists** | Development tasks and testing checklists |
+| **Visualizations** | Charts, graphs and dashboards |
+
+Depending on the AI application, artifacts may be editable, downloadable, executable, privately hosted or shareable.
+
+Generated artifacts should be reviewed before they are distributed or published.
+
+### Using AI to Compare Files and Analyze Data
+
+AI assistants can help compare documents, spreadsheets, JSON files, CSV files and other data sources.
+
+A reliable comparison process consists of five stages.
+
+| Stage | Description |
+| --- | --- |
+| **Frame** | Define what should be compared and what constitutes a difference |
+| **Normalize** | Convert data into consistent formats |
+| **Match** | Match corresponding records using a common identifier |
+| **Classify** | Identify added, removed, changed and unchanged records |
+| **Summarize** | Report differences and highlight significant findings |
+
+#### Common Data Normalization Problems
+
+| Problem | Example | Solution |
+| --- | --- | --- |
+| Date Formats | `14/04/2026` and `2026-04-14` | Use a consistent date format such as ISO 8601 |
+| Number Formats | `1,000.50` and `1000.50` | Standardize decimal and thousands separators |
+| Name Variations | `Bob Smith` and `Robert Smith` | Establish a verified mapping or matching rule |
+| Reference Formatting | `EMP-001` and `EMP001` | Normalize formatting where appropriate |
+| Hidden Characters | Leading spaces, trailing spaces or hidden characters | Clean strings before comparison |
+| Granularity Differences | One record representing several records in another file | Establish the correct level of comparison |
+
+#### Example Prompt: Comparing Two Files
+
+```text
+Act as a Data Analyst and QA Engineer.
+
+Compare the two supplied CSV files.
+
+Use employee_id as the unique record identifier.
+
+Before comparison:
+- Remove unnecessary leading and trailing spaces.
+- Normalize dates to YYYY-MM-DD.
+- Normalize numerical formats.
+
+Classify each record as:
+- Added
+- Removed
+- Changed
+- Unchanged
+
+Return:
+1. A summary of the total number of records.
+2. A table containing all identified differences.
+3. A list of records that could not be matched.
+4. Any assumptions made during the comparison.
+
+Do not silently modify the original files.
+```
+
+For large datasets or exact comparisons, it is generally better to use conventional programming tools such as Python, pandas or SQL to perform the comparison and use the AI to assist with writing the code or explaining the results.
+
+### Responsible and Ethical Use of AI
+
+AI assistants are tools designed to assist humans. They should not automatically replace human judgment, responsibility or accountability.
+
+#### Data Privacy and Confidentiality
+
+Before providing information to an AI service:
+
+- Check your organization's AI usage policy.
+- Use approved AI tools for confidential work.
+- Avoid supplying passwords, API keys and authentication tokens.
+- Remove unnecessary personal information.
+- Avoid uploading confidential customer or employee information.
+- Understand the application's data retention and sharing policies.
+- Verify permissions before granting access to external applications.
+
+Sensitive information can sometimes be replaced with placeholders.
+
+| Original Information | Placeholder |
+| --- | --- |
+| Employee name | `[EMPLOYEE]` |
+| Customer name | `[CUSTOMER]` |
+| Salary | `[AMOUNT]` |
+| Home address | `[ADDRESS]` |
+| Medical information | `[MEDICAL_DETAILS]` |
+| Identification number | `[ID_NUMBER]` |
+| API key | `[API_KEY]` |
+
+Only provide the information necessary to complete the task.
+
+#### Human Accountability
+
+Certain decisions require appropriate human judgment and, where necessary, qualified professional oversight.
+
+Examples include:
+
+- Medical decisions.
+- Legal filings.
+- Financial commitments.
+- Hiring and termination decisions.
+- Security-sensitive operations.
+- Production deployments.
+- Signing contracts and official documents.
+
+AI can assist with preparation, research and analysis, but an authorized human remains responsible for the final decision.
+
+#### Common AI Risks
+
+| Risk | Description | Possible Mitigation |
+| --- | --- | --- |
+| Hallucination | Generation of false or unsupported information | Verify important facts against reliable sources |
+| Bias | Unfair or unbalanced results | Review the output and evaluate relevant perspectives |
+| Privacy Exposure | Sensitive information is shared unintentionally | Anonymize data and use approved tools |
+| Prompt Injection | Untrusted content attempts to manipulate AI instructions | Separate instructions from data and enforce tool permissions |
+| Overreliance | Users accept AI responses without sufficient review | Require human validation |
+| Insecure Code | Generated code contains security vulnerabilities | Perform code reviews and security testing |
+| Unintended Actions | AI agents execute inappropriate or unauthorized operations | Apply permissions and approval mechanisms |
+| Excessive Resource Usage | Unnecessary processing increases latency or cost | Manage context, token usage and model selection |
+
+#### Final Checks Before Using AI-Generated Content
+
+Before submitting, publishing or distributing AI-generated material:
+
+1. Verify important names, dates, facts and figures.
+2. Ensure the response satisfies the original requirements.
+3. Confirm that confidential information is not included.
+4. Check that the wording accurately represents your intentions.
+5. Verify that code and technical instructions work as expected.
+6. Identify assumptions and unverified claims.
+7. Disclose significant AI involvement when appropriate or required.
+8. Ensure that you understand and accept responsibility for the final result.
+
+### AI-Assisted Software Development
+
+AI assistants can support most stages of the Software Development Life Cycle (SDLC).
+
+| Stage | Possible AI Assistance |
+| --- | --- |
+| Requirements Analysis | Identifying ambiguities and missing requirements |
+| Architecture | Suggesting system designs and technology choices |
+| Development | Generating, explaining and refactoring code |
+| Debugging | Analyzing exceptions and identifying possible root causes |
+| API Testing | Creating requests, test data and validation scenarios |
+| Security | Identifying potentially insecure code and configurations |
+| Documentation | Creating README files, technical guides and release notes |
+| Maintenance | Reviewing existing code and suggesting improvements |
+| Reporting | Summarizing test results and known limitations |
+
+AI can significantly reduce the time required to prepare test plans, generate test data, develop automation scripts and document defects.
+
+### Summary
+
+AI assistants combine Large Language Models with capabilities such as external tools, document retrieval, memory and application integrations.
+
+Effective use of AI requires an understanding of:
+
+- Tokens and context windows.
+- Transformer architecture.
+- Prompt engineering.
+- Model generation settings.
+- APIs and SDKs.
+- Tool calling and MCP.
+- RAG and external data retrieval.
+- Agentic AI and reusable workflows.
+- Output validation.
+- Data privacy and responsible AI usage.
+
+The specific AI assistant being used is often less important than understanding how to communicate requirements, provide appropriate context, evaluate results and integrate AI capabilities into existing development and business workflows.
+
+**AI should be treated as a powerful assistant, not as an unquestionable source of truth.**
+
+## Large Language Models (LLMs) and Generative AI (GenAI)
+
+**Generative AI (GenAI)** is a branch of artificial intelligence that creates new content based on patterns learned during training. It can generate text, source code, images, audio, video and other forms of data.
+
+A **Large Language Model (LLM)** is a neural network trained on large quantities of data to process language and perform tasks such as answering questions, classifying information, summarizing documents and generating text or code.
+
+Not all generative AI models are LLMs, and not all language models are designed primarily for text generation.
+
+| Term | Description | Example |
+| --- | --- | --- |
+| **Artificial Intelligence (AI)** | The broad field of systems performing tasks associated with human intelligence | Recommendation system |
+| **Machine Learning (ML)** | Learning patterns from data rather than explicitly programming every rule | Spam classifier |
+| **Deep Learning (DL)** | Machine learning using neural networks with multiple layers | Image recognition |
+| **Natural Language Processing (NLP)** | Processing, understanding and generating human language | Sentiment analysis |
+| **Generative AI (GenAI)** | Creating new content from learned patterns | Image or text generator |
+| **Large Language Model (LLM)** | A large neural language model | GPT, Llama, Qwen |
+
+Generative AI is not limited to conversational applications such as ChatGPT or Claude. Developers can incorporate pretrained models into their own applications using local inference, libraries or external APIs.
+
+### Natural Language Processing (NLP)
+
+Natural Language Processing is the field of artificial intelligence concerned with processing human language.
+
+Traditional NLP often relies on linguistic rules, statistical models and manually engineered features. Modern NLP increasingly uses neural networks and pretrained transformer models.
+
+| Term | Description | Example |
+| --- | --- | --- |
+| **Syntax** | Grammatical structure of a sentence | Subject, verb and object |
+| **Semantics** | Meaning of a word or sentence | Bank can mean a financial institution or riverbank |
+| **Parsing** | Analyzing grammatical structure | Identifying the subject of a sentence |
+| **Tokenization** | Splitting text into words, subwords, characters or punctuation | "The cat sat" becomes three word tokens |
+| **Stemming** | Removing word endings using rules | studying → studi |
+| **Lemmatization** | Reducing a word to its dictionary form | became → become |
+| **Lowercasing** | Converting letters to lowercase | President → president |
+| **POS Tagging** | Identifying the grammatical role of words (Part of Speech) | book as a noun or verb |
+| **Named Entity Recognition (NER)** | Identifying named people, places, organizations and other entities | Paris → location |
+| **Relationship Extraction** | Identifying relationships between entities | Company A employs Person B |
+| **Lexicon** | A dictionary containing linguistic information | Mapping excellent to positive sentiment |
+| **Stop Words** | Common words sometimes removed during traditional text processing | the, a, of |
+
+Stemming, lemmatization and stop-word removal are optional techniques used in certain NLP pipelines. They should not automatically be applied before transformer tokenization, because they may remove useful context.
+
+#### Example: Tokenization, Stemming and Lemmatization with NLTK
+
+Install the Natural Language Toolkit:
+
+```bash
+python -m pip install nltk
+```
+
+```python
+import nltk
+from nltk.tokenize import wordpunct_tokenize
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+
+nltk.download("wordnet")
+
+text = "The students are studying."
+tokens = wordpunct_tokenize(text)
+
+stemmer = PorterStemmer()
+lemmatizer = WordNetLemmatizer()
+
+print(tokens)
+print(stemmer.stem("studying"))        # studi
+print(lemmatizer.lemmatize("studying", pos="v"))  # study
+```
+
+The stemmer applies rules to remove endings. The lemmatizer uses linguistic information to return a dictionary form.
+
+### Traditional NLP and Feature Engineering
+
+Feature engineering converts raw text into numerical representations that traditional machine learning algorithms can process.
+
+| Technique | Description |
+| --- | --- |
+| **Bag of Words (BoW)** | Counts occurrences of words without preserving their order |
+| **TF-IDF** | Gives greater weight to terms that are important in a document but less common across the document collection |
+| **N-grams** | Represents consecutive sequences of words or characters |
+| **POS Features** | Uses grammatical information about words |
+| **Lexicon-based Features** | Uses predefined information such as positive and negative sentiment scores |
+
+For example, Bag of Words may give "Dog bites man" and "Man bites dog" identical representations, even though their meanings differ.
+
+#### Example: Bag of Words and TF-IDF
+
+```bash
+python -m pip install scikit-learn
+```
+
+```python
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+
+documents = [
+    "The cat sat on the mat",
+    "The dog sat on the sofa",
+    "The cat likes milk"
+]
+
+# Count word occurrences.
+bow = CountVectorizer()
+counts = bow.fit_transform(documents)
+
+print(bow.get_feature_names_out())
+print(counts.toarray())
+
+# Calculate term importance.
+tfidf = TfidfVectorizer()
+weights = tfidf.fit_transform(documents)
+
+print(weights.toarray())
+```
+
+These numerical features can be supplied to classifiers such as Naive Bayes, Logistic Regression and Support Vector Machines (SVMs).
+
+Traditional methods can be fast, inexpensive and effective for narrow tasks, but often struggle with ambiguity, unseen expressions and long-range context.
+
+### Markov Chains and N-gram Language Models
+
+A **Markov chain** is a mathematical model in which the next state depends on the current state rather than the full history of previous states.
+
+In a simple text generator, a word can represent a state and the probabilities of following words can represent transitions.
+
+| Term | Description |
+| --- | --- |
+| **State** | The current condition or word in the model |
+| **Transition** | A move from one state to another |
+| **Transition Probability** | The likelihood of a particular transition |
+| **Transition Matrix** | A table of probabilities between states |
+| **Markov Property** | The next state depends only on the current state |
+
+An n-gram is a sequence of n consecutive tokens.
+
+| N-gram | Example | Context used for prediction |
+| --- | --- | --- |
+| **Unigram** | cat | No preceding token |
+| **Bigram** | cat sat | One preceding token |
+| **Trigram** | the cat sat | Two preceding tokens |
+| **Four-gram** | the cat sat down | Three preceding tokens |
+
+Larger n-grams capture more local context but require more training data to reliably estimate probabilities.
+
+#### Example: Markov Chain Text Generation
+
+```python
+import random
+from collections import defaultdict
+
+text = "the cat sat on the mat the cat drank milk"
+words = text.split()
+
+# Store the possible words that follow each word.
+transitions = defaultdict(list)
+
+for current, following in zip(words, words[1:]):
+    transitions[current].append(following)
+
+current = "the"
+result = [current]
+
+# Generate up to 12 additional words.
+for _ in range(12):
+    options = transitions.get(current)
+
+    if not options:
+        break
+
+    current = random.choice(options)
+    result.append(current)
+
+print(" ".join(result))
+```
+
+Repeated transitions occur more often in the list and are therefore more likely to be selected.
+
+This illustrates probabilistic generation but does not provide the contextual understanding of a modern neural language model.
+
+### Rule-Based Chatbots
+
+A rule-based chatbot selects responses according to predefined conditions or keyword matching. It does not need training data or a generative model.
+
+```python
+def chatbot(message):
+    words = message.lower().split()
+
+    if "hello" in words or "hi" in words:
+        return "Hello! How can I help you?"
+    elif "hours" in words:
+        return "We are open from 9 AM to 5 PM."
+    elif "bye" in words:
+        return "Goodbye!"
+
+    return "Information not available."
+
+while True:
+    message = input("You: ")
+
+    if message.lower() == "exit":
+        break
+
+    print("Bot:", chatbot(message))
+```
+
+| Approach | Strengths | Limitations |
+| --- | --- | --- |
+| **Rule-based chatbot** | Predictable and inexpensive | Requires manual rules and cannot generalize well |
+| **Markov chain** | Learns simple transition patterns | Limited context and poor long-form coherence |
+| **Traditional ML classifier** | Fast for specific classification tasks | Requires features and labeled examples |
+| **Transformer-based model** | Contextual representations and flexible tasks | Greater computational requirements and possible hallucinations |
+
+### From Traditional NLP to Modern Language Models
+
+Modern neural language models learn numerical representations and relevant features during training rather than depending entirely on manually engineered features.
+
+| Approach | Description |
+| --- | --- |
+| **Feature Engineering** | Manually selecting useful characteristics of input data |
+| **Representation Learning** | Allowing a neural network to learn useful representations |
+| **Transfer Learning** | Reusing knowledge learned by a pretrained model for a different task |
+| **Pretraining** | Training a model on a broad initial objective using large datasets |
+| **Fine-tuning** | Adapting a pretrained model to a specific task |
+| **Inference** | Using a trained model to generate predictions or outputs |
+
+### Tokens, Tensors and Embeddings
+
+An LLM cannot directly process human-readable words. A tokenizer converts text into numerical token IDs, and embedding layers convert those IDs into vectors that the model can process.
+
+```text
+Raw Text
+   ↓
+Tokenizer
+   ↓
+Token IDs
+   ↓
+Embedding Layer
+   ↓
+Vectors / Tensors
+   ↓
+Neural Network
+```
+
+| Term | Description |
+| --- | --- |
+| **Token** | A unit of text defined by a model's tokenizer |
+| **Token ID** | A numerical identifier for a token in the vocabulary |
+| **Vector** | An ordered collection of numbers |
+| **Tensor** | A multidimensional numerical array |
+| **Embedding** | A learned numerical representation of information |
+| **Vocabulary** | The set of tokens available to a tokenizer |
+| **Attention Mask** | Indicates which input positions should be considered, often excluding padding |
+| **Padding** | Adds special tokens to make sequences the same length within a batch |
+| **Truncation** | Shortens sequences that exceed a specified maximum length |
+
+Static word embeddings may use one vector for each word, while contextual representations can vary according to the surrounding words. For example, the representation of bank differs in "river bank" and "bank account."
+
+#### Example: PyTorch Tensors
+
+```bash
+python -m pip install torch
+```
+
+```python
+import torch
+
+vector = torch.tensor([1.0, 2.0, 3.0])
+matrix = torch.tensor([[1, 2], [3, 4]])
+
+print(vector.shape)   # torch.Size([3])
+print(matrix.shape)   # torch.Size([2, 2])
+print(vector.sum())   # tensor(6.)
+```
+
+#### Example: Tokenization with a Pretrained Tokenizer
+
+```bash
+python -m pip install torch transformers
+```
+
+```python
+from transformers import AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained("bert-base-uncased")
+
+text = "I enjoyed watching the movie."
+tokens = tokenizer.tokenize(text)
+inputs = tokenizer(text, return_tensors="pt")
+
+print(tokens)
+print(inputs["input_ids"])
+print(inputs["attention_mask"])
+```
+
+The tokenizer and model must be compatible. The first execution normally downloads the required files if they are not already cached.
+
+### Transformer Architecture
+
+Transformers use attention mechanisms to model relationships between tokens. Unlike recurrent neural networks (RNNs), which process a sequence through recurrent states, transformers can process available input positions in parallel during training.
+
+Autoregressive generation still produces new tokens sequentially.
+
+```text
+Input Tokens
+    ↓
+Token Embeddings + Positional Information
+    ↓
+Multi-head Attention
+    ↓
+Residual Connection / Normalization
+    ↓
+Feed-Forward Network
+    ↓
+Residual Connection / Normalization
+    ↓
+Additional Transformer Layers
+    ↓
+Task-specific Output
+```
+
+The exact arrangement varies by architecture.
+
+| Component | Description |
+| --- | --- |
+| **Positional Information** | Represents token order or relative positions |
+| **Self-attention** | Lets tokens combine information from other permitted positions |
+| **Multi-head Attention** | Performs multiple attention operations in parallel |
+| **Feed-Forward Network (FFN)** | Transforms each token's representation independently |
+| **Residual Connection** | Passes information around a transformation, supporting gradient flow |
+| **Layer Normalization** | Normalizes activations to help stabilize training |
+| **Encoder** | Produces representations of the input sequence |
+| **Decoder** | Produces output representations or generates tokens |
+
+#### Self-attention: Query, Key and Value
+
+| Term | Description |
+| --- | --- |
+| **Query (Q)** | Represents the information a token is seeking |
+| **Key (K)** | Represents information against which queries are compared |
+| **Value (V)** | Represents the information to be combined using attention weights |
+| **Softmax** | Converts attention scores into normalized weights |
+| **Scaling** | Prevents large dot products from making softmax excessively sharp |
+
+Scaled dot-product attention:
+
+$$
+Attention(Q,K,V)=softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+$$
+
+Here, d_k is the dimensionality of the key vectors.
+
+#### Example: Simplified Self-attention Using PyTorch
+
+```python
+import math
+import torch
+
+# Three tokens, each represented by a two-dimensional vector.
+Q = torch.tensor([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]])
+K = Q.clone()
+V = torch.tensor([[2.0, 1.0], [1.0, 3.0], [4.0, 2.0]])
+
+scores = Q @ K.T / math.sqrt(K.shape[-1])
+weights = torch.softmax(scores, dim=-1)
+output = weights @ V
+
+print("Attention weights:", weights)
+print("Contextual representations:", output)
+```
+
+This is a small mathematical demonstration, not a trained transformer. In an actual model, Q, K and V are calculated using learned projections. Decoder-only models also use causal masking so that tokens cannot attend to future positions.
+
+Multi-head attention allows different heads to capture complementary relationships, such as grammar, entities, repeated patterns and dependencies between distant tokens.
+
+### Types of Transformer Models
+
+| Architecture | Examples | Main Strength | Typical Tasks |
+| --- | --- | --- | --- |
+| **Encoder-only** | BERT, RoBERTa, XLM-RoBERTa | Contextual text representations | Classification, NER, retrieval |
+| **Decoder-only** | GPT, Llama, Qwen | Autoregressive generation | Chat, code, creative writing |
+| **Encoder-decoder** | T5, BART, mT5 | Transforming input into output | Translation, summarization, paraphrasing |
+
+An encoder-only model is not generally designed to produce free-form answers token by token like a chatbot.
+
+#### Pretraining Objectives
+
+| Objective | Description | Example |
+| --- | --- | --- |
+| **Masked Language Modeling (MLM)** | Predict missing tokens using surrounding context | BERT |
+| **Causal Language Modeling (CLM)** | Predict the next token using preceding tokens | GPT-style models |
+| **Next Sentence Prediction (NSP)** | Predict whether one sentence follows another in the original text | Original BERT |
+| **Replaced Token Detection** | Identify tokens replaced by a generator | ELECTRA |
+| **Denoising / Span Corruption** | Reconstruct text after parts of the input are corrupted or removed | BART, T5 |
+
+### BERT (Bidirectional Encoder Representations from Transformers)
+
+BERT is an encoder-only transformer designed to learn contextual representations using information on both sides of a token. The original BERT was pretrained using masked language modeling and next sentence prediction.
+
+| Version | Layers | Hidden Size | Attention Heads | Approximate Parameters |
+| --- | ---: | ---: | ---: | ---: |
+| **BERT Base** | 12 | 768 | 12 | 110 million |
+| **BERT Large** | 24 | 1024 | 16 | 340 million |
+
+#### Common BERT Special Tokens
+
+| Token | Description |
+| --- | --- |
+| **`[CLS]`** | Special classification token placed at the beginning of the sequence |
+| **`[SEP]`** | Separates or terminates sequences |
+| **`[MASK]`** | Represents a masked position during masked language modeling |
+| **`[PAD]`** | Padding token |
+| **`[UNK]`** | Unknown token |
+
+#### Example: BERT Fill-in-the-Blank
+
+```python
+from transformers import pipeline
+
+fill_mask = pipeline("fill-mask", model="bert-base-uncased")
+
+results = fill_mask("The capital of France is [MASK].")
+
+for result in results:
+    print(result["token_str"], result["score"])
+```
+
+The model predicts likely missing tokens. Its scores do not guarantee that a prediction is factually correct.
+
+#### BERT Variations
+
+| Model | Description |
+| --- | --- |
+| **RoBERTa** | Revises BERT's pretraining approach and removes NSP from its training recipe |
+| **DistilBERT** | A smaller model trained using knowledge distillation |
+| **ALBERT** | Reduces parameter count through techniques including cross-layer parameter sharing |
+| **ELECTRA** | Uses replaced token detection during pretraining |
+| **mBERT** | Multilingual BERT trained across multiple languages |
+| **XLM-RoBERTa** | Multilingual encoder based on the RoBERTa approach |
+| **Sentence-BERT (SBERT)** | Adapts transformer representations for sentence similarity and retrieval |
+
+#### Example: Sentiment Analysis
+
+```python
+from transformers import pipeline
+
+classifier = pipeline(
+    "sentiment-analysis",
+    model="distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+)
+
+reviews = [
+    "I loved this movie!",
+    "This movie was terrible."
+]
+
+for review, result in zip(reviews, classifier(reviews)):
+    print(review, result["label"], result["score"])
+```
+
+Sentiment classification is an NLP task, not free-form generative AI. The model predicts a label and a score.
+
+#### Example: Named Entity Recognition
+
+```python
+from transformers import pipeline
+
+ner = pipeline(
+    "ner",
+    model="dslim/bert-base-NER",
+    aggregation_strategy="simple"
+)
+
+print(ner("Alice works at Microsoft in London."))
+```
+
+NER can identify entities such as people, organizations and locations.
+
+### Embeddings and Semantic Similarity
+
+Sentence embedding models convert text into vectors designed to support similarity comparisons. Semantically similar text can have nearby representations even when it uses different words.
+
+```bash
+python -m pip install sentence-transformers
+```
+
+```python
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+sentences = [
+    "Employees receive annual leave.",
+    "Staff are entitled to vacation days.",
+    "The server restarted yesterday."
+]
+
+embeddings = model.encode(sentences, normalize_embeddings=True)
+
+# Dot product equals cosine similarity for normalized vectors.
+scores = embeddings @ embeddings.T
+
+print(embeddings.shape)
+print(scores)
+```
+
+Standard BERT hidden states can be pooled into vectors, but a model trained specifically for sentence embeddings is often preferable for semantic retrieval.
+
+#### Relationship to Retrieval-Augmented Generation (RAG)
+
+```text
+Documents → Chunking → Embedding Model → Vector Index
+                                            ↑
+Question → Embedding Model → Similarity Search
+                                            ↓
+                              Retrieve Relevant Chunks
+                                            ↓
+                              Prompt + Retrieved Context
+                                            ↓
+                                  Generative LLM
+                                            ↓
+                                      Answer
+```
+
+In the Week 9 handbook hackathon, a sentence-transformer model can encode handbook chunks and employee questions, while FAISS retrieves similar chunks. A separate generative model can formulate an answer from those chunks, if generation is implemented. Retrieving or extracting text alone is not generative inference.
+
+### Text Generation and Softmax Temperature
+
+Decoder-only language models produce logits (unnormalized scores) for possible next tokens. A softmax operation can convert these scores into probabilities, and a decoding strategy selects one or more candidate tokens.
+
+$$
+P_i=\frac{e^{z_i/T}}{\sum_j e^{z_j/T}}
+$$
+
+T is the temperature and must be positive in this formula.
+
+| Setting | Description |
+| --- | --- |
+| **Low Temperature** | Sharpens probabilities toward higher-scoring tokens |
+| **Temperature = 1** | Uses the unmodified softmax distribution |
+| **High Temperature** | Flattens probabilities and increases variety during sampling |
+| **Greedy Decoding** | Selects the highest-scoring next token |
+| **Top-k Sampling** | Samples from the k highest-scoring candidates |
+| **Top-p Sampling** | Samples from a candidate set whose cumulative probability reaches p |
+| **Max New Tokens** | Limits the number of newly generated tokens |
+
+```python
+import torch
+
+logits = torch.tensor([3.0, 2.0, 1.0])
+
+for temperature in [0.3, 1.0, 2.0]:
+    print(temperature, torch.softmax(logits / temperature, dim=0))
+```
+
+Low temperature may improve consistency but does not guarantee factual correctness. Temperature 0 is commonly implemented as a separate greedy mode rather than dividing logits by zero.
+
+#### Example: Text Generation
+
+```python
+from transformers import pipeline
+
+generator = pipeline("text-generation", model="distilgpt2")
+
+result = generator(
+    "Once upon a time,",
+    max_new_tokens=30,
+    do_sample=True,
+    temperature=0.8,
+    top_p=0.9,
+    pad_token_id=generator.tokenizer.eos_token_id
+)
+
+print(result[0]["generated_text"])
+```
+
+DistilGPT2 is a small educational completion model, not an instruction-tuned assistant. It can generate incoherent or incorrect content.
+
+### Pretraining, Fine-tuning and Inference
+
+| Stage | Description |
+| --- | --- |
+| **Pretraining** | Learns broad patterns from large quantities of training data |
+| **Fine-tuning** | Updates a pretrained model to improve performance for a specialized task or domain |
+| **Post-training** | Additional adaptation such as instruction tuning or preference optimization |
+| **Inference** | Uses learned model parameters to produce predictions |
+| **Evaluation** | Measures performance on data not used to fit or select the model |
+
+Fine-tuning is not required every time an LLM is used. Prompt engineering or RAG is often more appropriate when the objective is to use new instructions or current documents without retraining weights.
+
+### Model Training Terminology
+
+| Term | Description |
+| --- | --- |
+| **Dataset** | A collection of examples used for training or evaluation |
+| **Label** | Expected answer or class associated with an example |
+| **Training Set** | Data used to update model parameters |
+| **Validation Set** | Data used to monitor performance and select settings |
+| **Test Set** | Separate data reserved for final performance evaluation |
+| **Batch** | A group of examples processed together |
+| **Batch Size** | Number of examples in each batch |
+| **Epoch** | One complete pass through the training set |
+| **Forward Pass** | Calculates model predictions and, when labels are supplied, loss |
+| **Loss** | A numerical measure of prediction error |
+| **Gradient** | Indicates how a parameter change affects the loss |
+| **Backpropagation** | Computes gradients through the network |
+| **Optimizer** | Uses gradients to update model parameters |
+| **AdamW** | Adaptive optimizer with decoupled weight decay |
+| **Learning Rate** | Controls the size of parameter updates |
+| **Weight Decay** | Regularization that discourages excessively large weights |
+| **Overfitting** | Learning training examples too closely and performing poorly on new data |
+| **Underfitting** | Failing to learn enough useful patterns |
+| **Random Seed** | Controls random number generation to improve reproducibility |
+| **Checkpoint** | Saved training state or model weights |
+
+Setting seeds improves reproducibility but does not guarantee identical results across different hardware or software environments.
+
+#### Fine-tuning Workflow
+
+```text
+Load Dataset
+    ↓
+Create Training / Validation / Test Splits
+    ↓
+Load Pretrained Model and Tokenizer
+    ↓
+Tokenize Dataset
+    ↓
+Create Batches
+    ↓
+Train Model
+    ↓
+Evaluate on Validation Data
+    ↓
+Select Model and Evaluate on Test Data
+    ↓
+Save Model and Tokenizer
+    ↓
+Use Model for Inference
+```
+
+#### Example: Fine-tuning a Transformer on IMDb Reviews
+
+The IMDb dataset contains labeled positive and negative movie reviews. The following example uses a small subset to demonstrate the training process on modest hardware. A full training run requires more time and resources.
+
+```bash
+python -m pip install torch transformers datasets accelerate scikit-learn
+```
+
+```python
+import numpy as np
+from datasets import load_dataset
+from sklearn.metrics import accuracy_score, f1_score
+from transformers import (
+    AutoTokenizer,
+    AutoModelForSequenceClassification,
+    TrainingArguments,
+    Trainer,
+    set_seed
+)
+
+set_seed(555)
+
+model_name = "distilbert-base-uncased"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+
+raw = load_dataset("stanfordnlp/imdb")
+
+# Use small subsets for a learning exercise.
+# Keep test examples separate from training and validation.
+subset = raw["train"].shuffle(seed=555).select(range(1000))
+split = subset.train_test_split(test_size=0.2, seed=555)
+test = raw["test"].shuffle(seed=555).select(range(200))
+
+def tokenize(batch):
+    return tokenizer(batch["text"], truncation=True, max_length=128)
+
+train = split["train"].map(tokenize, batched=True)
+validation = split["test"].map(tokenize, batched=True)
+test = test.map(tokenize, batched=True)
+
+model = AutoModelForSequenceClassification.from_pretrained(
+    model_name,
+    num_labels=2,
+    id2label={0: "NEGATIVE", 1: "POSITIVE"},
+    label2id={"NEGATIVE": 0, "POSITIVE": 1}
+)
+
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+    predictions = np.argmax(logits, axis=-1)
+    return {
+        "accuracy": accuracy_score(labels, predictions),
+        "f1": f1_score(labels, predictions)
+    }
+
+args = TrainingArguments(
+    output_dir="./imdb_results",
+    num_train_epochs=1,
+    learning_rate=2e-5,
+    per_device_train_batch_size=8,
+    per_device_eval_batch_size=8,
+    weight_decay=0.01,
+    report_to="none",
+    seed=555
+)
+
+trainer = Trainer(
+    model=model,
+    args=args,
+    train_dataset=train,
+    eval_dataset=validation,
+    processing_class=tokenizer,
+    compute_metrics=compute_metrics
+)
+
+trainer.train()
+print("Validation:", trainer.evaluate())
+print("Test:", trainer.evaluate(test))
+
+trainer.save_model("./imdb_model")
+tokenizer.save_pretrained("./imdb_model")
+```
+
+The first training run may display a warning that the classification head is newly initialized. This is expected when adapting a base model to a classification task.
+
+This example uses a single epoch and abbreviated data for learning; it is not a production-quality benchmark. Hugging Face APIs can differ across installed versions.
+
+#### Example: Using the Saved Classifier
+
+```python
+from transformers import pipeline
+
+classifier = pipeline("sentiment-analysis", model="./imdb_model")
+
+while True:
+    review = input("Enter a movie review (or exit): ")
+
+    if review.lower() == "exit":
+        break
+
+    if not review.strip():
+        continue
+
+    print(classifier(review, truncation=True, max_length=128))
+```
+
+#### Understanding the PyTorch Training Loop
+
+The Hugging Face Trainer manages many training operations automatically. A manual training loop makes the underlying process clearer:
+
+```python
+# Assumes model, train_loader, optimizer and device are configured.
+model.to(device)
+model.train()
+
+for batch in train_loader:
+    batch = {key: value.to(device) for key, value in batch.items()}
+
+    optimizer.zero_grad()      # Clear gradients from the previous batch.
+    outputs = model(**batch)  # Forward pass.
+    loss = outputs.loss       # Calculate prediction error.
+    loss.backward()           # Backpropagation.
+    optimizer.step()          # Update model weights.
+```
+
+During evaluation, use model.eval() and torch.inference_mode() (or torch.no_grad()) to disable training-specific behavior and gradient calculations.
+
+### Parameter-Efficient Fine-Tuning (PEFT)
+
+Full fine-tuning updates all model weights and can require substantial memory. PEFT techniques adapt a model by training only a small subset of parameters or added components.
+
+| Method | Description |
+| --- | --- |
+| **Full Fine-tuning** | Updates all model parameters |
+| **LoRA (Low-Rank Adaptation)** | Freezes base weights and learns low-rank updates to selected weight matrices |
+| **QLoRA** | Uses LoRA-style adaptation with a quantized base model to reduce memory requirements |
+| **Adapters** | Insert small trainable modules into an otherwise frozen model |
+| **Prompt Tuning** | Learns continuous prompt embeddings |
+| **Prefix Tuning** | Learns prefix representations used within attention layers |
+
+#### How LoRA Works
+
+LoRA represents an adjustment to a weight matrix as the product of two smaller matrices.
+
+$$
+W'=W+\frac{\alpha}{r}BA
+$$
+
+| Term | Description |
+| --- | --- |
+| **W** | Frozen pretrained weight matrix |
+| **A and B** | Small trainable matrices |
+| **r** | Rank, controlling the size of the adaptation |
+| **Alpha** | Scaling factor for the learned update |
+| **Adapter** | Saved learned parameters used alongside the base model |
+
+Advantages include fewer trainable parameters, smaller task-specific checkpoints and lower training-memory requirements. The base model is still needed for normal adapter inference unless the compatible adapter is merged into it.
+
+#### Example: Configuring LoRA for BERT Classification
+
+```bash
+python -m pip install torch transformers peft
+```
+
+```python
+from transformers import AutoModelForSequenceClassification
+from peft import LoraConfig, TaskType, get_peft_model
+
+base_model = AutoModelForSequenceClassification.from_pretrained(
+    "bert-base-uncased",
+    num_labels=2
+)
+
+config = LoraConfig(
+    task_type=TaskType.SEQ_CLS,
+    r=8,
+    lora_alpha=16,
+    lora_dropout=0.1,
+    target_modules=["query", "value"]
+)
+
+model = get_peft_model(base_model, config)
+model.print_trainable_parameters()
+```
+
+This configures the model for PEFT; it does not train the adapter. Target module names must match the selected model architecture.
+
+### Vision Transformers (ViT)
+
+A Vision Transformer applies transformer-style processing to images. Instead of splitting sentences into tokens, a ViT divides images into patches and transforms those patches into embeddings.
+
+```text
+Input Image
+    ↓
+Split Image into Patches
+    ↓
+Patch Embeddings + Positional Information
+    ↓
+Transformer Encoder Layers
+    ↓
+Classification Head
+    ↓
+Predicted Image Category
+```
+
+An image measuring 224 × 224 pixels divided into 16 × 16 non-overlapping patches produces 196 patches.
+
+ViT is commonly used for vision tasks such as image classification. It is not itself an image generator merely because it uses transformers.
+
+#### Example: ViT Image Classification
+
+```bash
+python -m pip install torch transformers pillow
+```
+
+```python
+from PIL import Image
+from transformers import pipeline
+
+classifier = pipeline(
+    "image-classification",
+    model="google/vit-base-patch16-224"
+)
+
+image = Image.open("sample.jpg").convert("RGB")
+
+for prediction in classifier(image, top_k=3):
+    print(prediction["label"], prediction["score"])
+```
+
+Replace sample.jpg with an existing image file.
+
+#### Fine-tuning ViT with LoRA
+
+The bootcamp exercises use Food-101 and Cats vs. Dogs as image classification datasets.
+
+The general procedure is:
+
+1. Load a pretrained ViT model and its image processor.
+2. Load labeled images and split the data into training and evaluation sets.
+3. Resize and normalize images using compatible image-processing settings.
+4. Replace the classification head to match the number of dataset labels.
+5. Freeze base weights and configure LoRA adapters for selected attention layers.
+6. Train the adapters and any required classification-head parameters.
+7. Evaluate the model and save the adapter and label mapping.
+8. Reload the corresponding base model and adapter to classify new images.
+
+Training separate adapters for food identification and cat/dog classification allows specialized tasks to share a compatible base model.
+
+### Generative AI Beyond Text
+
+| Modality / Model Type | Description | Typical Application |
+| --- | --- | --- |
+| **Autoregressive Language Model** | Generates tokens sequentially | Text and code generation |
+| **Diffusion Model** | Learns to generate data through iterative denoising | Image generation |
+| **Multimodal Model** | Processes or generates multiple types of data | Image question answering |
+| **Generative Adversarial Network (GAN)** | Uses a generator and discriminator trained in competition | Synthetic images |
+| **Variational Autoencoder (VAE)** | Learns a structured latent representation from which data can be generated | Image synthesis and latent modeling |
+
+A content-generation pipeline may combine generation, automated quality checks, ethical filtering and human review.
+
+```text
+Prompt → Generation Model → Quality Check → Safety Filter → Output
+```
+
+Some generation models can run locally on a CPU, particularly smaller or compressed models, but training larger models and generating high-resolution visual content can require substantial computational resources.
+
+### Evaluating Models and Generated Content
+
+Evaluation depends on the task. A classifier and a generative chatbot should not necessarily be evaluated using the same metrics.
+
+| Metric | Description | Typical Use |
+| --- | --- | --- |
+| **Accuracy** | Fraction of predictions that are correct | Classification |
+| **Precision** | Fraction of predicted positives that are actually positive | Classification |
+| **Recall** | Fraction of actual positives correctly identified | Classification |
+| **F1 Score** | Harmonic mean of precision and recall | Classification |
+| **ROC AUC** | Measures ranking ability across classification thresholds | Binary classification |
+| **Precision@k** | Relevant results among the top k retrieved results divided by k | Retrieval |
+| **Recall@k** | Relevant retrieved results among top k divided by all known relevant results | Retrieval |
+| **BLEU** | Measures n-gram precision-based overlap with reference text, including a brevity penalty | Translation |
+| **ROUGE** | Measures overlap with reference text; variants include unigram, bigram and longest common subsequence | Summarization |
+| **Perplexity** | Exponential of average negative log likelihood on a token sequence | Language modeling |
+| **Faithfulness** | Whether a generated answer is supported by its context | RAG |
+| **Answer Relevance** | Whether a generated answer addresses the question | Question answering |
+
+BLEU and ROUGE measure textual overlap, not factual correctness. Perplexity comparisons are most meaningful with compatible tokenization and evaluation settings.
+
+#### Example: Classification Evaluation
+
+```python
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+
+expected = [1, 0, 1, 1, 0]
+predicted = [1, 0, 0, 1, 0]
+
+print("Accuracy:", accuracy_score(expected, predicted))
+print("Precision:", precision_score(expected, predicted))
+print("Recall:", recall_score(expected, predicted))
+print("F1:", f1_score(expected, predicted))
+```
+
+A useful QA strategy for AI applications combines automated metrics with human review, representative examples, negative testing, edge cases and reproducible test configurations.
+
+### Important Python Libraries
+
+| Library / Package | Main Purpose | Example |
+| --- | --- | --- |
+| **NLTK** | Traditional NLP tools | Tokenization and stemming |
+| **scikit-learn** | Classical ML and evaluation | TF-IDF and classification metrics |
+| **NumPy** | Numerical arrays and mathematical operations | Vector calculations |
+| **pandas** | Tabular data manipulation | Review datasets |
+| **PyTorch (torch)** | Tensors, training, automatic differentiation and inference | Neural networks |
+| **Transformers** | Pretrained models, tokenizers, pipelines and training utilities | BERT and ViT |
+| **Datasets** | Loading and transforming datasets | IMDb and Food-101 |
+| **Accelerate** | Device placement and distributed computation | CPU and GPU workflows |
+| **Evaluate** | Standard evaluation metrics | Accuracy |
+| **Sentence Transformers** | Sentence and document embeddings | Semantic retrieval |
+| **PEFT** | Parameter-efficient fine-tuning | LoRA |
+| **torchvision** | Image transformations and vision utilities | Image preprocessing |
+| **Pillow** | Image loading and manipulation | PIL.Image |
+| **Weights & Biases (wandb)** | Experiment tracking | Training metrics |
+| **FAISS** | Efficient vector similarity search | Handbook retrieval |
+| **huggingface_hub** | Access to models and datasets published on the Hugging Face Hub | Downloading models |
+
+#### How Five Hugging Face / ML Packages Work Together
+
+```text
+datasets → transformers tokenizer → torch tensors
+                                  ↓
+                        transformers model
+                                  ↓
+                    accelerate: device placement
+                                  ↓
+                           torch inference
+                                  ↓
+                     evaluate: compare predictions
+```
+
+#### Example: End-to-End Sentiment Classification and Evaluation
+
+```bash
+python -m pip install torch transformers datasets accelerate evaluate scikit-learn
+```
+
+```python
+import torch
+import evaluate
+from accelerate import Accelerator
+from datasets import Dataset
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+examples = Dataset.from_dict({
+    "text": ["I loved this movie!", "This movie was terrible."],
+    "label": [1, 0]
+})
+
+name = "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+
+tokenizer = AutoTokenizer.from_pretrained(name)
+model = AutoModelForSequenceClassification.from_pretrained(name)
+
+accelerator = Accelerator()
+model = accelerator.prepare(model)
+model.eval()
+
+inputs = tokenizer(list(examples["text"]), padding=True,
+                   truncation=True, return_tensors="pt")
+inputs = inputs.to(accelerator.device)
+
+with torch.inference_mode():
+    logits = model(**inputs).logits
+    predictions = logits.argmax(dim=-1).cpu().tolist()
+
+accuracy = evaluate.load("accuracy")
+print(accuracy.compute(predictions=predictions,
+                       references=list(examples["label"])))
+```
+
+This single-process demonstration can run on a CPU. Two examples are suitable for understanding how libraries work together, but insufficient for measuring actual model quality.
+
+### Choosing Between Prompting, RAG and Fine-tuning
+
+| Approach | Changes Model Weights? | Appropriate Use |
+| --- | --- | --- |
+| **Prompt Engineering** | No | Change instructions, format or task requirements |
+| **Few-shot Prompting** | No | Demonstrate a desired behavior using examples |
+| **RAG** | No | Answer using external, current or private documents |
+| **Fine-tuning** | Yes | Adapt behavior to a specific task using training examples |
+| **LoRA** | Trains adapters | Adapt a model with fewer trainable parameters |
+| **Pretraining from Scratch** | Yes | Build a model using extensive data and computing resources |
+
+For the Week 9 employee handbook project, retrieval is generally preferable to fine-tuning for incorporating a new handbook, since documents can be replaced without retraining the model.
+
+### Limitations of Language Models
+
+| Limitation | Description |
+| --- | --- |
+| **Hallucination** | Generated information can be incorrect or unsupported |
+| **Context Limit** | The model cannot consider unlimited information at once |
+| **Bias** | Training data and objectives can introduce undesirable patterns |
+| **Computational Cost** | Large models require significant memory and processing resources |
+| **Generalization** | Performance can deteriorate on unfamiliar data or tasks |
+| **Knowledge Freshness** | Model parameters do not automatically update when external facts change |
+| **Reproducibility** | Sampling, hardware and software differences can affect results |
+| **Security and Privacy** | Untrusted inputs and sensitive content require appropriate controls |
+
+Use reliable sources, independent testing and human review when correctness matters.
+
+### Summary
+
+LLMs build on traditional NLP, statistical language models, neural networks and transformer architectures. Generative AI uses learned patterns to create content, while other models perform tasks such as classification, entity recognition and retrieval.
+
+The main concepts to understand are:
+
+- Traditional NLP, feature engineering and n-gram models.
+- Tokenization, tensors and contextual embeddings.
+- Transformer architecture and attention.
+- Encoder-only, decoder-only and encoder-decoder models.
+- BERT and related transformer models.
+- Generation strategies and temperature.
+- Pretraining, transfer learning, fine-tuning and inference.
+- PyTorch, Transformers, Datasets, Accelerate, Evaluate and PEFT.
+- LoRA and Vision Transformers.
+- RAG, evaluation metrics and responsible use.
+
+Understanding how these components work together makes it easier to build, test and troubleshoot AI applications rather than relying solely on a conversational AI assistant.
 
 ## Advanced Python
 In the following sections, the topics will discuss using libraries and methods for advanced Python programs. The student is not expected to memorize all of the different libraries and methods used. However, there will be a table that displays some of the more often used libraries and methods with a brief description. After this, we will discuss a few of the most commonly used libraries and methods and present some code examples.
@@ -3735,37 +8443,1348 @@ Use an **AI model** when you want to classify text, turn it into embeddings, or 
 
 | Distribution package | Import name | When you'd use it |
 | --- | --- | --- |
-| langchain-core | langchain_core | Work with shared LangChain components such as prompts, messages, and documents. |
-| langchain-community | langchain_community | Use community integrations, such as LangChain's FAISS wrapper. |
-| langchain-text-splitters | langchain_text_splitters | Split documents into smaller chunks for retrieval. |
-| langchain-huggingface | langchain_huggingface | Connect Hugging Face components, such as embedding models, to LangChain. |
+| **langchain-core** | langchain_core | Work with shared LangChain components such as prompts, messages, and documents. |
+| **langchain-community** | langchain_community | Use community integrations, such as LangChain's FAISS wrapper. |
+| **langchain-text-splitters** | langchain_text_splitters | Split documents into smaller chunks for retrieval. |
+| **langchain-huggingface** | langchain_huggingface | Connect Hugging Face components, such as embedding models, to LangChain. |
 
 #### Python Standard Library Modules
+These modules can be imported to your programs without having to manually import them first on your machine.
 
 | Standard-library module | When you'd use it |
 | --- | --- |
-| asyncio | Write concurrent code using `async` and `await`, particularly for I/O-bound tasks. |
-| csv | Read or write CSV files. |
-| json | Convert between JSON text and Python values. |
-| logging | Record application activity, warnings, and errors. |
-| os | Access environment variables and other operating system features. |
-| pathlib | Work with file and folder paths, such as finding all Markdown files in `docs/`. |
+| **asyncio** | Write concurrent code using `async` and `await`, particularly for I/O-bound tasks. |
+| **csv** | Read or write CSV files. |
+| **json** | Convert between JSON text and Python values. |
+| **logging** | Record application activity, warnings, and errors. |
+| **os** | Access environment variables and other operating system features. |
+| **pathlib** | Work with file and folder paths, such as finding all Markdown files in `docs/`. |
 
 #### AI Models and Model Families
 
 | Model or model family | When you'd use it |
 | --- | --- |
-| all-MiniLM-L6-v2 | Turn text into embeddings so you can search for passages with similar meaning. |
-| BERT / DistilBERT | Understand text. A version fine-tuned for sentiment analysis can classify an IMDb review as positive or negative. DistilBERT is a smaller model derived from BERT. |
-| Llama / Qwen / Gemma | Use instruction-tuned models from these families to answer questions, summarize text, or generate replies. Compatible versions can run locally through Ollama. |
-| paraphrase-multilingual-MiniLM-L12-v2 | Create embeddings for multilingual search. You could test it with English and Hebrew documents. |
+| **all-MiniLM-L6-v2** | Turn text into embeddings so you can search for passages with similar meaning. |
+| **BERT / DistilBERT** | Understand text. A version fine-tuned for sentiment analysis can classify an IMDb review as positive or negative. DistilBERT is a smaller model derived from BERT. |
+| **Llama / Qwen / Gemma** | Use instruction-tuned models from these families to answer questions, summarize text, or generate replies. Compatible versions can run locally through Ollama. |
+| **paraphrase-multilingual-MiniLM-L12-v2** | Create embeddings for multilingual search. You could test it with English and Hebrew documents. |
 
 #### General AI and Development Terminology
 
 | Term | What it refers to |
 | --- | --- |
-| LLM model providers | Companies or services, such as OpenAI, Anthropic, and Google, that make models available through APIs. |
-| LLM frameworks | A category of software for building LLM applications. LangChain and LlamaIndex are examples. |
-| Vector databases | Systems that store and search embeddings along with related data. Chroma is an example. FAISS is a library for vector similarity search. |
-| Observability | The practice of using logs, metrics, and traces to see what your application did, such as which passages it retrieved and how long a model call took. |
-| PDF parsers | A category of tools for extracting content from PDFs. pypdf and pdfplumber are examples. Scanned pages usually need OCR (Optical Character Recognition) to recover the text. |
+| **LLM model providers** | Companies or services, such as OpenAI, Anthropic, and Google, that make models available through APIs. |
+| **LLM frameworks** | A category of software for building LLM applications. LangChain and LlamaIndex are examples. |
+| **Vector databases** | Systems that store and search embeddings along with related data. Chroma is an example. FAISS is a library for vector similarity search. |
+| **Observability** | The practice of using logs, metrics, and traces to see what your application did, such as which passages it retrieved and how long a model call took. |
+| **PDF parsers** | A category of tools for extracting content from PDFs. pypdf and pdfplumber are examples. Scanned pages usually need OCR (Optical Character Recognition) to recover the text. |
+
+## Python Libraries for Data Science, Machine Learning, NLP and RAG
+
+**Data Science with Python** focuses on extracting insights from data using libraries and analytical techniques. Python provides a rich ecosystem for data manipulation, visualization, statistical analysis and machine learning, making it one of the most popular tools for data science.  
+Data science is the study of data used to extract meaningful insights for business decisions. It combines mathematics, computing and domain knowledge to solve real-world problems and uncover hidden patterns.  
+It processes raw data to address business challenges and predict future trends. For example, from large company datasets, data science can help answer questions like:
+- What do customer want?
+- How can we improve our services?
+- What will the upcoming trend in sales?
+- How much stock they need for upcoming festival.
+Steps involve include: 
+- **Data Collection**: Gathering raw data from various sources, such as databases, sensors or user interactions.
+- **Data Cleaning**: Ensuring the data is accurate, complete and ready for analysis.
+- **Data Analysis**: Applying statistical and computational methods to identify patterns, trends or relationships.
+- **Data Visualization**: Creating charts, graphs and dashboards to present findings clearly.
+- **Decision-Making**: Using insights to inform strategies, create solutions or predict outcomes.
+
+**Machine Learning with Python** focuses on building systems that can learn from data and make predictions or decisions without being explicitly programmed. Python provides simple syntax and useful libraries that make machine learning easy to understand and implement, even for beginners.
+Machine Learning is a technique that allows computers to learn from data and make decisions without explicit programming. It works by identifying patterns in data and using them to make predictions. It is used in areas such as: Image Recognition, Speech Processing, Language Translation and Recommender Systems.
+> Real-World Example:
+> If you frequently watch action movies on Netflix, Machine Learning can identify this preference and suggest more action movies or similar shows. Similarly, shopping apps can use your searches, views and purchases to suggest products you may be interested in. These personalized recommendations help users discover relevant content and products more easily.
+
+Machine Learning uses data to learn patterns and build models that can make predictions or decisions on new data. The basic process involves the following steps:
+- **Data**: Machine Learning starts with data such as text, images, numbers or other information. The quality and relevance of the data are important for effective learning.
+- **Algorithm**: An ML algorithm is selected based on the task, such as classification, regression or clustering.
+- **Training**: The algorithm learns patterns from the training data and uses them to build a machine learning model.
+- **Prediction**: The trained model applies the learned patterns to new data and produces predictions or results.
+- **Evaluation**: The model is tested on unseen data to measure its performance and ability to generalize to real-world data.
+
+Data is the foundation of machine learning because models learn patterns and make predictions from it. Good quality and diverse data help improve accuracy, performance and real-world results.
+
+**Natural Language Processing (NLP)** helps machines to understand and process human languages either in text or audio form. It is used across a variety of applications from speech recognition to language translation and text summarization.  
+NLP helps computers understand, interpret and produce human language. It studies language as data and develops a model that can analyse linguistic structure, meaning and context in both written and spoken communication.  
+Common NLP Tasks include: 
+- **Text classification**: Assigning predefined labels to text like spam or topic categories.
+- **Sentiment analysis**: Detecting whether text expresses positive, negative or neutral emotion.
+- **Machine translation**: Automatically converting text from one language to another.
+- **Named Entity Recognition**: Identifying names of people, places, dates, etc in text.
+- **Text summarization**: Generating a shorter version of a document while keeping key meanings.
+- **Question answering systems**: Systems that read text and return exact answers to queries.
+
+### How the libraries work together
+
+| Library | Install name | Main purpose |
+| --- | --- | --- |
+| **NumPy** | numpy | Numerical arrays, vectors and mathematical operations |
+| **pandas** | pandas | Tabular data preparation and analysis |
+| **Matplotlib** | matplotlib | Visualizing data and model performance |
+| **PyTorch** | torch | Tensors, automatic differentiation and neural networks |
+| **scikit-learn** | scikit-learn | Traditional machine learning and evaluation |
+| **Hugging Face Transformers** | transformers | Pretrained language models, tokenizers and pipelines |
+| **Hugging Face Datasets** | datasets | Loading, transforming and splitting datasets |
+| **Hugging Face Accelerate** | accelerate | Managing devices and distributed PyTorch training |
+| **Hugging Face Evaluate** | evaluate | Computing evaluation metrics |
+| **Sentence Transformers** | sentence-transformers | Text embeddings and semantic similarity |
+| **FAISS** | faiss-cpu | Efficient vector indexing and similarity search |
+| **Chroma** | chromadb | Vector storage with associated documents and metadata |
+| **LangChain** | langchain | Combining models, retrieval, prompts and tools |
+| **Ollama Python client** | ollama | Calling locally hosted language models |
+| **pypdf / python-docx** | pypdf / python-docx | Extracting PDF and Word document content |
+
+A typical RAG application follows this sequence:
+
+```text
+Document → text extraction → chunking → embeddings → vector index
+                                                          ↑
+Question → query embedding → similarity search ────────────┘
+                                     ↓
+                           Retrieved passages + question
+                                     ↓
+                              Language model → answer
+                                     ↓
+                                  Evaluation
+```
+
+### Installation and environment
+
+Use a virtual environment so dependencies for one project do not interfere with another. On Windows PowerShell, for example:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install numpy pandas matplotlib scikit-learn
+```
+
+Install the additional packages for each section only when needed. Python 3.13 was useful in the hackathon because some dependencies did not work with the Python 3.14 setup available at the time. Check package compatibility for your own platform; don't assume every library supports every Python version.
+
+```bash
+python --version
+python -m pip --version
+python -m pip check
+```
+
+Examples are independent unless stated otherwise. Run downloaded-model examples with internet access the first time; training may require substantially more RAM and time than inference.
+
+### NumPy (Numerical Python)
+
+NumPy is a foundational library for numerical and scientific computing in Python. It provides an efficient multi-dimensional array called an ndarray and operations for vectors, matrices, statistics, linear algebra and random numbers. Libraries such as pandas and scikit-learn make extensive use of array-based numerical computation, and NumPy arrays can also be exchanged with PyTorch tensors.
+
+Install with `python -m pip install numpy`. The conventional import alias is np.
+
+#### Python lists versus NumPy arrays
+
+Python lists can contain different kinds of objects. NumPy arrays normally store values using a common data type, allowing optimized numerical operations. Arrays often use memory more efficiently and run numerical workloads faster, but performance depends on the task, data type and size. Sliced arrays are not always contiguous in memory.
+
+```python
+import numpy as np
+
+numbers = [1, 2, 3, 4]
+print(numbers * 2)  # [1, 2, 3, 4, 1, 2, 3, 4]
+
+array = np.array(numbers)
+array *= 2
+print(array)  # [2 4 6 8]
+```
+
+The list repeats its contents, whereas NumPy multiplies each element. Performing operations on complete arrays is called vectorization.
+
+#### Dimensions: scalars, vectors, matrices and tensors
+
+| Dimensions | Example shape | Typical use |
+| --- | --- | --- |
+| 0D scalar | () | A single number |
+| 1D vector | (4,) | Four scores or one text embedding |
+| 2D matrix | (3, 4) | Three records with four features |
+| 3D array | (2, 3, 4) | Two grids with three rows and four columns |
+| Higher-dimensional array | (8, 3, 32, 32) | Eight color images in channels-first format |
+
+```python
+import numpy as np
+
+arr_1d = np.zeros(5)
+arr_2d = np.zeros((3, 4))
+arr_3d = np.zeros((2, 3, 4))
+
+print(arr_1d)        # [0. 0. 0. 0. 0.]
+print(arr_2d.shape)  # (3, 4)
+print(arr_2d.ndim)   # 2
+print(arr_3d.shape)  # (2, 3, 4)
+print(arr_3d.size)   # 24
+```
+
+A 1D array uses one index; a 2D array uses row and column indices; a 3D array adds another axis. A color image may use height, width and color channels, whereas a collection of images can have an additional batch axis.
+
+```python
+import string
+import numpy as np
+
+letters = list(string.ascii_uppercase) + ["*"]
+grid = np.array(letters).reshape(3, 3, 3)
+print(grid[1, 0, 2])  # L
+print(grid[0, 1, 2])  # F
+print(grid.shape)     # (3, 3, 3)
+```
+
+Indexes start at zero. The tuple-based syntax grid[layer, row, column] is generally clearer than chained bracket indexing.
+
+#### Creating arrays
+
+```python
+import numpy as np
+
+print(np.arange(0, 10, 2))    # [0 2 4 6 8]
+print(np.linspace(0, 1, 5))   # [0.   0.25 0.5  0.75 1.  ]
+print(np.ones((2, 3)))
+print(np.full((2, 2), 7))
+print(np.eye(3))             # Identity matrix
+```
+
+| Function | Purpose |
+| --- | --- |
+| np.array() | Convert a list or array-like input to an ndarray |
+| np.zeros() / np.ones() | Create arrays initialized with zeros or ones |
+| np.full() | Fill an array with a specific value |
+| np.arange() | Create regularly spaced values, excluding the stop |
+| np.linspace() | Generate a specified number of evenly spaced values |
+| np.eye() | Create an identity-style matrix |
+
+#### Shape, data type and reshaping
+
+```python
+import numpy as np
+
+data = np.arange(12, dtype=np.float32)
+matrix = data.reshape(3, 4)
+
+print(matrix.shape) # (3, 4)
+print(matrix.dtype) # float32
+print(matrix.T.shape) # (4, 3)
+print(matrix.reshape(-1).shape) # (12,)
+```
+
+Reshaping must preserve the total number of elements. The -1 dimension tells NumPy to calculate its size automatically. Float32 uses four bytes per element and is frequently used for embeddings and machine learning; float64 uses eight.
+
+#### Indexing, slicing and copies
+
+```python
+import numpy as np
+
+matrix = np.array([[10, 20, 30], [40, 50, 60]])
+print(matrix[1, 2])    # 60
+print(matrix[:, 1])    # [20 50]
+print(matrix[0, :2])   # [10 20]
+
+view = matrix[:, :2]
+view[0, 0] = 99
+print(matrix[0, 0])   # 99
+
+independent = matrix.copy()
+independent[0, 0] = 7
+print(matrix[0, 0])   # 99
+```
+
+Basic slicing usually returns a view sharing the original array's data. Advanced indexing (such as integer-array indexing and boolean masking) returns a copy. Use copy() when independent data is needed.
+
+#### Vectorized mathematical operations
+
+```python
+import numpy as np
+
+radii = np.array([1, 2, 3])
+print(np.sqrt(radii))      # [1.         1.41421356 1.73205081]
+print(np.pi * radii ** 2)  # [3.14159265 12.56637061 28.27433388]
+```
+
+The second calculation computes the area of three circles at once using A = πr².
+
+#### Broadcasting
+
+Broadcasting allows operations between arrays of compatible shapes. Compare dimensions from right to left: sizes must match, or one must be 1. Missing leading dimensions are treated as 1.
+
+```python
+import numpy as np
+
+a = np.array([1, 2, 3])
+print(a + 10)  # [11 12 13]
+
+matrix = np.array([[1, 2, 3], [4, 5, 6]]) # (2, 3)
+row = np.array([10, 20, 30])             # (3,)
+print(matrix + row)
+# [[11 22 33]
+#  [14 25 36]]
+
+column = np.array([[1], [2], [3]]) # (3, 1)
+print(column + row)
+# [[11 21 31]
+#  [12 22 32]
+#  [13 23 33]]
+```
+
+If neither condition holds, NumPy raises a ValueError. Broadcasting does not normally require physically repeating the smaller array.
+
+#### Filtering and boolean masks
+
+```python
+import numpy as np
+
+arr = np.array([10, 15, 20, 25, 30, 35])
+print(arr[arr > 25])                         # [30 35]
+print(arr[(arr > 12) & (arr % 2 == 0)])       # [20 30]
+print(arr[(arr < 15) | (arr > 30)])           # [10 35]
+```
+
+Use & for element-by-element AND, | for OR and ~ for NOT, with parentheses around individual comparisons. Python's and and or are not suitable for combining array masks.
+
+```python
+import numpy as np
+
+matrix = np.array([[10, 20], [30, 40]])
+print(matrix[matrix > 25]) # [30 40]
+
+preserved = np.where(matrix > 25, matrix, 0)
+print(preserved)
+# [[ 0  0]
+#  [30 40]]
+
+data = np.array([[1, 85], [2, 42], [3, 91]])
+print(data[data[:, 1] >= 50])
+# [[ 1 85]
+#  [ 3 91]]
+```
+
+A full-shape boolean mask selects matching elements into a 1D array. Filtering rows with a 1D row mask preserves the remaining dimensions; np.where preserves the broadcasted shape of its inputs while replacing values.
+
+#### Statistics and axes
+
+```python
+import numpy as np
+
+scores = np.array([[80, 90, 70], [60, 80, 100]])
+print(scores.mean())        # 80.0
+print(scores.mean(axis=0))  # [70. 85. 85.] column averages
+print(scores.mean(axis=1))  # [80. 80.] row averages
+print(np.median(scores))    # 80.0
+print(scores.min(), scores.max()) # 60 100
+```
+
+The axis being reduced disappears from the result. For a matrix, axis=0 works down the rows, producing one result per column; axis=1 works across columns.
+
+#### Missing values
+
+```python
+import numpy as np
+
+scores = np.array([80.0, np.nan, 100.0])
+print(np.isnan(scores)) # [False  True False]
+print(np.mean(scores))  # nan
+print(np.nanmean(scores)) # 90.0
+```
+
+NaN represents a missing or undefined floating-point result. Decide whether missing data should be excluded, imputed or investigated instead of blindly replacing it.
+
+#### Linear algebra and similarity
+
+```python
+import numpy as np
+
+a = np.array([[1, 2], [3, 4]])
+b = np.array([[2, 0], [1, 2]])
+print(a * b) # Element-by-element multiplication
+print(a @ b) # Matrix multiplication: [[4 4], [10 8]]
+
+v1 = np.array([1.0, 2.0, 3.0])
+v2 = np.array([2.0, 4.0, 6.0])
+cosine = np.dot(v1, v2) / (np.linalg.norm(v1) * np.linalg.norm(v2))
+print(round(cosine, 3)) # 1.0
+```
+
+Cosine similarity compares direction rather than magnitude. It is commonly used for comparing embeddings. The formula requires nonzero vectors; check norms before dividing in production code. Higher similarity indicates closer direction, not necessarily factual relevance.
+
+#### Random number generation
+
+Use a Generator rather than relying on a global random state. A seed enables reproducible experiments with the same generator and algorithm.
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(42)
+print(rng.random())                  # Float in [0, 1)
+print(rng.random((3, 4)))             # A 3-by-4 array of floats
+print(rng.integers(0, 100, size=5))   # Integers 0 through 99
+print(rng.integers(1, 6, size=(2, 3), endpoint=True))
+print(rng.uniform(-10, 10, size=5))
+samples = rng.normal(loc=0.0, scale=1.0, size=1000)
+
+items = np.array(["apple", "banana", "cherry", "date"])
+print(rng.choice(items, size=2, replace=False))
+rng.shuffle(items)                   # Modifies items in place
+```
+
+The normal distribution's loc and scale specify its population mean and standard deviation, not exact statistics of every generated sample.
+
+#### Practical NumPy example: simulated vector retrieval
+
+```python
+import numpy as np
+
+chunks = ["Working hours", "Paid holidays", "Remote work"]
+vectors = np.array([[1, 0], [0, 1], [0.8, 0.2]], dtype=np.float32)
+query = np.array([1, 0], dtype=np.float32)
+
+norms = np.linalg.norm(vectors, axis=1)
+scores = (vectors @ query) / (norms * np.linalg.norm(query))
+order = np.argsort(-scores)
+
+for index in order[:2]:
+    print(chunks[index], round(float(scores[index]), 3))
+# Working hours 1.0
+# Remote work 0.97
+```
+
+These are invented nonzero vectors demonstrating the mathematical search process, not genuine embeddings. Sentence Transformers produces actual embeddings from text; FAISS makes larger-scale vector search practical.
+
+### pandas
+
+**pandas** provides labeled structures for organizing, cleaning and analyzing tabular data. A Series represents one labeled sequence; a DataFrame represents rows and named columns, and columns can have different types. Think of a DataFrame as a programmable spreadsheet or SQL result.
+
+Install with `python -m pip install pandas`.
+
+#### Series and DataFrames
+
+```python
+import pandas as pd
+
+films = {"Some Like It Hot": "Tony Curtis", "Amadeus": "F. Murray Abraham"}
+series = pd.Series(films)
+print(series)  # Print the Series, not the original dictionary
+
+df = pd.DataFrame({
+    "test": ["Upload", "Search", "Export"],
+    "status": ["Pass", "Fail", "Pass"],
+    "seconds": [1.2, 8.3, 2.1]
+})
+print(df)
+print(df.head())
+print(df.shape)
+print(df.dtypes)
+```
+
+#### Reading and writing files
+
+```python
+import pandas as pd
+
+# Requires an existing results.csv with appropriate column names.
+df = pd.read_csv("results.csv")
+print(df.head())
+df.to_csv("cleaned_results.csv", index=False)
+```
+
+Use read_json() for JSON and read_excel() for spreadsheets (Excel support may require an additional engine such as openpyxl).
+
+#### Selecting, filtering and sorting
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({"test": ["Upload", "Search", "Export"],
+                   "status": ["Pass", "Fail", "Pass"],
+                   "seconds": [1.2, 8.3, 2.1]})
+print(df["status"])                    # Series
+print(df[["test", "seconds"]])         # DataFrame
+print(df.loc[df["status"] == "Fail"])  # Filter by condition
+print(df.iloc[0, 2])                  # 1.2, positional indexing
+print(df.sort_values("seconds", ascending=False))
+```
+
+loc uses labels or boolean conditions; iloc uses integer positions. Combine conditions with & or | and parentheses, as in NumPy.
+
+### Cleaning and transforming data
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({
+    "test": ["Upload ", "Search", "Search"],
+    "seconds": ["1.2", "missing", "missing"]
+})
+df["test"] = df["test"].str.strip()
+df["seconds"] = pd.to_numeric(df["seconds"], errors="coerce")
+df = df.drop_duplicates()
+print(df.isna().sum())
+print(df.dropna(subset=["seconds"]))
+```
+
+Missing data should be handled according to what it means; a missing test duration is not automatically zero.
+
+#### Grouping, aggregation and joining
+
+```python
+import pandas as pd
+
+results = pd.DataFrame({
+    "test_id": [1, 2, 1],
+    "status": ["Pass", "Fail", "Pass"],
+    "seconds": [1.2, 8.3, 1.5]
+})
+tests = pd.DataFrame({"test_id": [1, 2], "name": ["Upload", "Search"]})
+
+print(results.groupby("status")["seconds"].mean())
+print(results["status"].value_counts())
+print(results.merge(tests, on="test_id", how="left"))
+```
+
+Groupby resembles SQL GROUP BY; merge resembles SQL JOIN.
+
+#### pandas and machine learning
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({"length": [12, 30, 50], "words": [3, 6, 10],
+                   "label": [0, 1, 1]})
+X = df[["length", "words"]].to_numpy() # Features
+y = df["label"].to_numpy()            # Target
+print(X.shape, y.shape) # (3, 2) (3,)
+```
+
+A typical workflow loads and inspects data in pandas, converts features to numerical arrays when necessary, then passes them to a model.
+
+### Matplotlib
+
+**Matplotlib** visualizes numerical data, dataset distributions and training results. Install with `python -m pip install matplotlib`.
+
+```python
+import matplotlib.pyplot as plt
+
+epochs = [1, 2, 3, 4]
+train_loss = [0.95, 0.7, 0.5, 0.3]
+validation_loss = [1.0, 0.8, 0.65, 0.75]
+
+plt.plot(epochs, train_loss, marker="o", label="Training")
+plt.plot(epochs, validation_loss, marker="o", label="Validation")
+plt.xlabel("Epoch")
+plt.ylabel("Loss")
+plt.title("Training and validation loss (illustrative)")
+plt.legend()
+plt.tight_layout()
+plt.show()
+```
+
+The invented validation curve begins worsening while training loss improves. This can indicate overfitting. Use scatter plots for relationships, histograms for distributions and bar charts for categories.
+
+### PyTorch (torch)
+
+**PyTorch** is a machine-learning framework for tensors, automatic differentiation and neural networks. It is commonly used to train and run transformer models. Unlike NumPy, it supports automatic gradient tracking and computation on supported accelerators such as GPUs.
+
+Install the appropriate PyTorch build for your OS, Python version and hardware using the official [PyTorch installation selector](https://pytorch.org/get-started/locally/).
+
+#### Tensors, shapes and devices
+
+```python
+import torch
+
+x = torch.tensor([[1., 2.], [3., 4.]])
+print(x.shape) # torch.Size([2, 2])
+print(x.dtype) # torch.float32
+print(x * 2)
+print(x @ x)
+
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+x = x.to(device)
+print(x.device)
+```
+
+A tensor and the model using it must normally be on the same device. CPU is a reasonable starting point for small inference experiments.
+
+#### NumPy and PyTorch interoperability
+
+```python
+import numpy as np
+import torch
+
+array = np.array([1, 2, 3], dtype=np.float32)
+tensor = torch.from_numpy(array)
+tensor[0] = 10
+print(array) # [10.  2.  3.]
+
+independent = torch.tensor(array) # Copies data
+result = independent.detach().cpu().numpy()
+print(result)
+```
+
+`from_numpy` shares memory with a compatible NumPy array. detach().cpu().numpy() is commonly used before passing tensor results to NumPy or scikit-learn.
+
+#### Autograd and gradients
+
+```python
+import torch
+
+x = torch.tensor(3.0, requires_grad=True)
+y = x ** 2
+y.backward()
+print(x.grad.item()) # 6.0
+```
+
+A gradient describes how changing a parameter affects the loss. An optimizer uses gradients to update model parameters.
+
+### A basic training loop
+
+```python
+import torch
+from torch import nn
+
+torch.manual_seed(42)
+X = torch.tensor([[1.], [2.], [3.], [4.]])
+y = 2 * X + 1
+
+model = nn.Linear(1, 1)
+loss_fn = nn.MSELoss()
+optimizer = torch.optim.SGD(model.parameters(), lr=0.03)
+
+model.train()
+for epoch in range(300):
+    predictions = model(X)
+    loss = loss_fn(predictions, y)
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+
+model.eval()
+with torch.inference_mode():
+    print(model(torch.tensor([[5.]]))) # Should approach 11
+```
+
+| Step | Purpose |
+| --- | --- |
+| **Forward pass** | Make predictions |
+| **Loss** | Measure the prediction error |
+| **zero_grad()** | Clear gradients accumulated in the preceding step |
+| **backward()** | Calculate gradients |
+| **optimizer.step()** | Update trainable parameters |
+| **model.eval()** | Switch layers such as dropout to evaluation behavior |
+| **inference_mode()** | Disable gradient tracking during inference |
+
+This is an illustrative training example, not an evaluation of generalization. Use separate data for validation and testing.
+
+#### Batches and datasets
+
+```python
+import torch
+from torch.utils.data import TensorDataset, DataLoader
+
+X = torch.tensor([[1.], [2.], [3.], [4.]])
+y = torch.tensor([0, 0, 1, 1])
+dataset = TensorDataset(X, y)
+loader = DataLoader(dataset, batch_size=2, shuffle=True)
+
+for features, labels in loader:
+    print(features.shape, labels.shape)
+```
+
+A **batch** is a subset of examples processed together. An**epoch** is one pass through the training dataset. Batch size affects memory and training behavior.
+
+### scikit-learn
+
+**scikit-learn** provides traditional machine learning, preprocessing, model selection and evaluation. It is ideal for learning the concepts behind classification, regression and clustering without writing neural networks from scratch.
+
+Install with `python -m pip install scikit-learn`; import from sklearn.
+
+#### Supervised and unsupervised learning
+
+| Task | Goal | Example |
+| --- | --- | --- |
+| **Classification** | Predict a discrete category | Positive or negative sentiment |
+| **Regression** | Predict a numerical value | Expected response time |
+| **Clustering** | Group similar unlabeled examples | Discover groups of documents |
+
+#### Training, validation and test data
+
+Training data fits the model. Validation data helps choose hyperparameters; test data should remain reserved for final evaluation. A preprocessing step fitted to the full dataset can leak test information, inflating scores.
+
+```python
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42
+)
+
+model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+
+print(accuracy_score(y_test, predictions))
+print(classification_report(y_test, predictions))
+```
+
+A pipeline applies preprocessing consistently and fits it only on training data. When tuning a model, use validation or cross-validation within the training split.
+
+#### Text classification with TF-IDF
+
+```python
+from sklearn.pipeline import make_pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+
+texts = ["great film", "excellent acting", "wonderful story",
+         "terrible film", "boring acting", "bad story"]
+labels = [1, 1, 1, 0, 0, 0]
+
+model = make_pipeline(TfidfVectorizer(), LogisticRegression())
+model.fit(texts, labels)
+print(model.predict(["excellent film", "boring story"]))
+```
+
+TF-IDF assigns weights to terms according to how commonly they occur in documents and across the collection. Unlike semantic embeddings, it mainly captures word-based patterns. The tiny example demonstrates syntax rather than a reliable sentiment model.
+
+#### Classification metrics
+
+```python
+from sklearn.metrics import confusion_matrix, accuracy_score, precision_score
+from sklearn.metrics import recall_score, f1_score
+
+actual = [1, 0, 1, 1, 0]
+predicted = [1, 0, 0, 1, 1]
+print(confusion_matrix(actual, predicted, labels=[0, 1]))
+# [[1 1]
+#  [1 2]]
+print(accuracy_score(actual, predicted))  # 0.6
+print(precision_score(actual, predicted)) # 0.666...
+print(recall_score(actual, predicted))    # 0.666...
+print(f1_score(actual, predicted))        # 0.666...
+```
+
+Accuracy is the fraction of correct predictions. Precision measures correctness among predicted positives, recall measures coverage of actual positives, and F1 balances precision and recall. For multiclass classification choose an appropriate averaging method.
+
+#### Cosine similarity
+
+```python
+from sklearn.metrics.pairwise import cosine_similarity
+
+print(cosine_similarity([[1, 2, 3]], [[2, 4, 6], [0, 1, 0]]))
+# [[1.         0.53452248]]
+```
+
+This is useful for comparing vectors during a small RAG prototype.
+
+### Hugging Face Transformers
+
+**Hugging Face Transformers** is a library for loading and running pretrained models, tokenizers and training utilities. A transformer uses attention to process relationships among tokens. The Hugging Face Hub hosts models and datasets; Transformers is the Python library used to work with many of those models.
+
+```bash
+python -m pip install transformers
+```
+
+Install PyTorch separately if required by the model.
+
+#### HuggingFace Hub
+
+The **HuggingFace Hub** is a repository and discovery service for models, datasets and related assets. Public model repositories can often be downloaded without signing in; gated repositories require an account with approved access. The huggingface_hub package offers programmatic access.
+
+```bash
+python -m pip install huggingface_hub
+```
+
+```python
+from huggingface_hub import hf_hub_download
+
+path = hf_hub_download(repo_id="bert-base-uncased", filename="config.json")
+print(path)
+```
+
+Use the model card to check intended task, license, limitations and languages. Do not expose access tokens in source code or logs. Avoid executing repository-provided custom code from untrusted publishers.
+
+#### Model families and purposes
+
+| Model family | Typical role |
+| --- | --- |
+| **BERT** | Encoder-based language understanding and classification |
+| **DistilBERT** | Smaller BERT-derived models |
+| **XLM-RoBERTa** | Multilingual language understanding |
+| **T5** | Encoder-decoder text-to-text tasks |
+| **GPT-style / Llama / Qwen / Gemma** | Autoregressive text generation in common decoder-only variants |
+
+Base models and fine-tuned models serve different purposes. A base BERT checkpoint does not automatically classify IMDb sentiment reliably; choose a model trained for that task.
+
+#### Tokenization
+
+```python
+from transformers import AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained("bert-base-uncased")
+text = "I enjoyed the movie."
+tokens = tokenizer.tokenize(text)
+encoded = tokenizer(text, return_tensors="pt")
+print(tokens)
+print(encoded["input_ids"])
+print(encoded["attention_mask"])
+```
+
+A tokenizer converts text into token IDs that a model understands. Tokens may be words, word fragments or other units. Attention masks distinguish tokens to attend to from padding in many models.
+
+#### Padding, truncation and batches
+
+```python
+from transformers import AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained("bert-base-uncased")
+encoded = tokenizer(
+    ["Great movie!", "I did not enjoy this film at all."],
+    padding=True, truncation=True, max_length=64, return_tensors="pt"
+)
+print(encoded["input_ids"].shape)
+```
+
+A sequence longer than the maximum may be truncated, potentially losing important text. Token counts and word counts are not interchangeable.
+
+#### Pipelines: sentiment analysis
+
+```python
+from transformers import pipeline
+
+classifier = pipeline(
+    "sentiment-analysis",
+    model="distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+    device=-1
+)
+print(classifier(["I loved this movie.", "The story was boring."]))
+```
+
+The pipeline wraps tokenization, model inference and output processing. The score is the model's confidence-like output for its predicted label, not a guarantee of truth.
+
+#### Loading models directly
+
+```python
+import torch
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+checkpoint = "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+tokenizer = AutoTokenizer.from_pretrained(checkpoint)
+model = AutoModelForSequenceClassification.from_pretrained(checkpoint)
+inputs = tokenizer("An excellent movie.", return_tensors="pt")
+
+model.eval()
+with torch.inference_mode():
+    logits = model(**inputs).logits
+    probabilities = torch.softmax(logits, dim=-1)
+    label_id = int(probabilities.argmax(dim=-1).item())
+
+print(model.config.id2label[label_id])
+```
+
+Logits are raw model outputs. Softmax converts classification logits into a distribution over classes. This is not the same as factual reliability.
+
+#### Attention: queries, keys and values
+
+For each token, a transformer calculates query, key and value representations. A query is compared with keys to produce weights, which are then used to combine values. In simplified form:
+
+```python
+import torch
+
+Q = torch.tensor([[1., 0.]])
+K = torch.tensor([[1., 0.], [0., 1.]])
+V = torch.tensor([[10., 0.], [0., 20.]])
+weights = torch.softmax((Q @ K.T) / K.shape[-1] ** 0.5, dim=-1)
+print(weights)
+print(weights @ V)
+```
+
+Real transformers apply learned projections, multiple attention heads, masks and other layers. Multi-head attention allows different heads to represent different relationships.
+
+#### Inference and fine-tuning
+
+Inference uses an existing model to make predictions. Fine-tuning starts with pretrained weights and adapts them using labeled data or another training objective. Training needs gradients, an optimizer, batches, and evaluation on held-out data. Fine-tuning larger models may be impractical on a laptop; use smaller models or a small sample for learning.
+
+### HuggingFace Datasets
+
+**HuggingFace Datasets** provides loading, transformation, split and storage utilities for datasets. Install with `python -m pip install datasets`.
+
+```python
+from datasets import Dataset
+
+dataset = Dataset.from_dict({
+    "text": ["Great movie", "Bad movie", "Excellent acting", "Boring plot"],
+    "label": [1, 0, 1, 0]
+})
+print(dataset[0])
+splits = dataset.train_test_split(test_size=0.5, seed=42)
+print(splits)
+```
+
+#### Loading IMDb reviews and tokenizing
+
+```python
+from datasets import load_dataset
+from transformers import AutoTokenizer
+
+dataset = load_dataset("imdb")
+train = dataset["train"].shuffle(seed=42).select(range(100))
+tokenizer = AutoTokenizer.from_pretrained("distilbert/distilbert-base-uncased")
+
+def tokenize(batch):
+    return tokenizer(batch["text"], truncation=True, max_length=128)
+
+tokenized = train.map(tokenize, batched=True)
+print(tokenized.column_names)
+```
+
+The initial dataset download may take time. Selecting a smaller sample reduces later processing, not necessarily the download. In serious training, allocate a validation subset from training and keep the test set untouched until the final evaluation.
+
+### HuggingFace Accelerate
+
+**HuggingFace Accelerate** helps run **PyTorch** workloads on available devices and distributed environments. It is also used by Transformers training tools. Install with `python -m pip install accelerate`.
+
+```python
+import torch
+from accelerate import Accelerator
+from torch.utils.data import DataLoader, TensorDataset
+
+accelerator = Accelerator()
+model = torch.nn.Linear(1, 1)
+optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
+dataset = TensorDataset(torch.tensor([[1.], [2.]]), torch.tensor([[2.], [4.]]))
+loader = DataLoader(dataset, batch_size=2)
+model, optimizer, loader = accelerator.prepare(model, optimizer, loader)
+
+for features, labels in loader:
+    optimizer.zero_grad()
+    loss = torch.nn.functional.mse_loss(model(features), labels)
+    accelerator.backward(loss)
+    optimizer.step()
+
+accelerator.print("Training step completed on", accelerator.device)
+```
+
+Accelerate can simplify movement of data and models to devices; it cannot make an unavailable GPU appear or eliminate model memory requirements.
+
+### Transformers Trainer
+
+**Trainer** combines the model, datasets, training configuration and evaluation function into a managed training workflow. The following small CPU-oriented example is illustrative; it downloads a pretrained checkpoint and uses tiny subsets of IMDb. It is not intended to produce a high-quality sentiment model.
+
+```python
+import numpy as np
+from datasets import load_dataset
+from transformers import (
+    AutoTokenizer, AutoModelForSequenceClassification,
+    DataCollatorWithPadding, Trainer, TrainingArguments
+)
+
+checkpoint = "distilbert/distilbert-base-uncased"
+tokenizer = AutoTokenizer.from_pretrained(checkpoint)
+model = AutoModelForSequenceClassification.from_pretrained(
+    checkpoint, num_labels=2
+)
+
+dataset = load_dataset("imdb")
+sample = dataset["train"].shuffle(seed=42).select(range(120))
+splits = sample.train_test_split(test_size=20, seed=42)
+
+def tokenize(batch):
+    return tokenizer(batch["text"], truncation=True, max_length=128)
+
+train = splits["train"].map(tokenize, batched=True)
+validation = splits["test"].map(tokenize, batched=True)
+
+def compute_metrics(prediction):
+    logits, labels = prediction
+    return {"accuracy": float((np.argmax(logits, axis=-1) == labels).mean())}
+
+args = TrainingArguments(
+    output_dir="./sentiment-results",
+    num_train_epochs=1,
+    per_device_train_batch_size=4,
+    per_device_eval_batch_size=4,
+    report_to="none"
+)
+
+trainer = Trainer(
+    model=model, args=args,
+    train_dataset=train, eval_dataset=validation,
+    data_collator=DataCollatorWithPadding(tokenizer),
+    compute_metrics=compute_metrics
+)
+trainer.train()
+print(trainer.evaluate())
+```
+
+The checkpoint's new classification head may generate a warning that weights were initialized; training is needed before relying on that head. Save the tokenizer alongside the trained model if you plan to reload it later. Trainer APIs and compatible dependency versions can change; consult the installed version's documentation if a parameter is rejected.
+
+### HuggingFace Evaluate and evaluation metrics
+
+**HuggingFace Evaluate** provides standardized metric implementations. Install with `python -m pip install evaluate`. Some metrics require additional packages or downloads.
+
+```python
+import evaluate
+
+accuracy = evaluate.load("accuracy")
+print(accuracy.compute(predictions=[1, 0, 1], references=[1, 0, 0]))
+```
+
+#### Text-generation metrics
+
+| Metric | What it measures | Important limitation |
+| --- | --- | --- |
+| **BLEU** | N-gram precision with a brevity penalty | Exact wording can dominate the score |
+| **ROUGE-1** | Overlap of individual words/tokens | Does not guarantee factuality |
+| **ROUGE-2** | Overlap of adjacent word pairs | Sensitive to paraphrasing |
+| **ROUGE-L** | Longest common subsequence-based overlap | Can reward similar wording without correct facts |
+| **Perplexity** | Exponentiated average negative log likelihood | Not a factual accuracy score |
+| **Precision@k** | Relevant retrieved items divided by k | Requires relevance labels |
+| **Recall@k** | Retrieved relevant items divided by all known relevant items | Requires an adequate relevance ground truth |
+
+```bash
+python -m pip install rouge_score sacrebleu
+```
+
+```python
+import evaluate
+predictions = ["The working week is 37.5 hours."]
+references = ["The standard working week is 37.5 hours."]
+
+rouge = evaluate.load("rouge")
+print(rouge.compute(predictions=predictions, references=references))
+
+bleu = evaluate.load("sacrebleu")
+print(bleu.compute(predictions=predictions,
+                   references=[[references[0]]]))
+```
+
+**SacreBLEU** typically reports a 0–100 score, whereas other BLEU implementations may use 0–1. Always identify the implementation. The following retrieval calculation assumes k positions are available:
+
+```python
+relevant = {"chunk_1", "chunk_3", "chunk_5"}
+retrieved = ["chunk_3", "chunk_2", "chunk_1"]
+k = 3
+hits = len(set(retrieved[:k]) & relevant)
+print("Precision@3:", hits / k)
+print("Recall@3:", hits / len(relevant))
+```
+
+For the handbook RAG project, evaluate retrieval and answer generation separately. A correct-looking answer can be ungrounded, and a poor answer may be caused by a missing retrieved passage rather than the generator.
+
+### TorchMetrics
+
+**TorchMetrics** provides metric objects that can accumulate predictions and labels across PyTorch batches. This is useful when a complete dataset cannot fit in memory at once.
+
+```bash
+python -m pip install torchmetrics
+```
+
+```python
+import torch
+from torchmetrics.classification import BinaryAccuracy
+
+metric = BinaryAccuracy()
+metric.update(torch.tensor([1, 0, 1]), torch.tensor([1, 0, 0]))
+metric.update(torch.tensor([0, 1]), torch.tensor([0, 1]))
+print(metric.compute()) # tensor(0.8000)
+metric.reset()
+```
+
+Reset metric state between independent evaluation runs. Unlike an average of per-batch scores, an accumulating metric can account for unequal batch sizes.
+
+### Sentence Transformers
+
+**Sentence Transformers** creates numerical representations of sentences, paragraphs and other text. These embeddings are designed for similarity comparison. Install with `python -m pip install sentence-transformers`.
+
+```python
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+documents = ["Employees work 37.5 hours per week.",
+             "Annual leave must be approved.",
+             "The office is located in Jerusalem."]
+embeddings = model.encode(documents, normalize_embeddings=True)
+query = model.encode(["What are the working hours?"], normalize_embeddings=True)
+scores = (embeddings @ query.T).ravel()
+for index in scores.argsort()[::-1]:
+    print(documents[index], float(scores[index]))
+print(embeddings.shape) # (3, 384)
+```
+
+This model produces 384-dimensional embeddings. The query must use a compatible embedding model and preprocessing. For multilingual experiments, try sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 and evaluate on your own English and Hebrew examples. Similarity scores are not directly confidence percentages.
+
+### FAISS
+
+**FAISS** is a vector similarity search library, not a complete database. Install with `python -m pip install faiss-cpu` where a compatible package is available. Store document text and metadata separately so vector results can be mapped back to their source.
+
+```python
+import faiss
+import numpy as np
+
+vectors = np.array([[1., 0.], [0., 1.], [0.8, 0.2]], dtype=np.float32)
+query = np.array([[1., 0.]], dtype=np.float32)
+faiss.normalize_L2(vectors)
+faiss.normalize_L2(query)
+
+index = faiss.IndexFlatIP(vectors.shape[1])
+index.add(vectors)
+scores, ids = index.search(query, 2)
+print(ids)    # [[0 2]]
+print(scores) # Approximately [[1.0, 0.9701425]]
+```
+
+IndexFlatIP calculates inner product; with normalized nonzero vectors it corresponds to cosine similarity. IndexFlatL2 instead returns squared Euclidean distances, where smaller is closer. FAISS can return -1 for missing results if k exceeds the available vectors; filter invalid IDs.
+
+### Chroma
+
+Chroma is a vector database that associates embeddings with documents and metadata. Install with `python -m pip install chromadb`.
+
+```python
+import chromadb
+
+client = chromadb.Client()
+collection = client.create_collection("handbook_demo")
+collection.add(
+    ids=["a", "b"],
+    documents=["Working hours are 37.5 per week.", "Annual leave needs approval."],
+    embeddings=[[1.0, 0.0], [0.0, 1.0]]
+)
+results = collection.query(query_embeddings=[[1.0, 0.0]], n_results=1)
+print(results["documents"])
+```
+
+The example uses simulated vectors to avoid downloading a model. In a real project, supply genuine embeddings consistently or configure an embedding function. Use a persistent client for local on-disk data. A hosted database such as Pinecone is another option, with different network, cost and operational requirements.
+
+### LangChain and text splitting
+
+**LangChain** provides abstractions for combining models, messages, prompts, tools and retrieval. Companion distributions separate core concepts, integrations and splitters.
+
+```bash
+python -m pip install langchain langchain-core langchain-community langchain-text-splitters langchain-huggingface
+```
+
+```python
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+text = "Employees work 37.5 hours per week. Annual leave needs approval."
+splitter = RecursiveCharacterTextSplitter(chunk_size=30, chunk_overlap=5)
+chunks = splitter.split_text(text)
+print(chunks)
+```
+
+By default, this splitter measures length in characters, not words. Its overlap is a target affected by separator boundaries. Token-aware splitting is possible with tokenizer-based configurations.
+
+For example, for using an explicit 150-word chunks and 30-word overlap, a simple word splitter is easier to test:
+
+```python
+def chunk_words(text, size=150, overlap=30):
+    if size <= 0 or not 0 <= overlap < size:
+        raise ValueError("Require size > 0 and 0 <= overlap < size")
+    words = text.split()
+    chunks = []
+    start = 0
+    while start < len(words):
+        chunks.append(" ".join(words[start:start + size]))
+        if start + size >= len(words):
+            break
+        start += size - overlap
+    return chunks
+
+text = " ".join(str(i) for i in range(310))
+chunks = chunk_words(text)
+print([len(chunk.split()) for chunk in chunks]) # [150, 150, 70]
+assert chunks[0].split()[-30:] == chunks[1].split()[:30]
+```
+
+A document chunk is not necessarily 150 model tokens. Avoid confusing a printed preview like chunk[:150] with the chunk's actual length.
+
+LangChain is *optional*: direct Python functions, a sentence embedding model, and FAISS are sufficient for a small RAG application. LangGraph adds stateful workflows with branching and repeated steps; DSPy is aimed at composing and optimizing LM programs using defined objectives and examples.
+
+### Ollama and local language models
+
+**Ollama** runs supported models locally and provides an HTTP API. The ollama Python package is a client, not the model runtime itself. Install Ollama separately, start it, and pull a model that fits your hardware. For example, if the model tag is available:
+
+```bash
+ollama pull qwen2.5:1.5b
+python -m pip install ollama
+```
+
+```python
+from ollama import chat
+
+response = chat(
+    model="qwen2.5:1.5b",
+    messages=[{"role": "user", "content": "Explain vector embeddings in one sentence."}]
+)
+print(response.message.content)
+```
+
+A small model may run on a CPU but can still be slow, misunderstand questions or hallucinate. A local model and a remote model provider's API serve similar generation roles but have different hardware, latency, cost and privacy tradeoffs.
+
+### Model APIs and workflow automation
+
+Remote model APIs (for example Gemini, OpenAI or Anthropic) accept requests over HTTP instead of running the model on your computer. Python requests or HTTPX can send JSON and receive a response. Provider-specific authentication, endpoint paths and request bodies differ, so consult the official documentation for the chosen model.
+
+```python
+import requests
+
+response = requests.get("https://jsonplaceholder.typicode.com/posts/1", timeout=10)
+response.raise_for_status()
+print(response.json()["title"])
+```
+
+This public demo endpoint illustrates a REST request rather than a real model call. In the NLP/RAG lesson, n8n performed related workflow automation visually: nodes can receive input, call APIs, transform results and pass data to later nodes. Graph RAG extends ordinary retrieval by representing relationships between entities in a graph; the retrieval strategy can use those connections to locate related evidence.
+
+### Document extraction: pypdf, python-docx and pathlib
+
+```bash
+python -m pip install pypdf python-docx
+```
+
+```python
+from pathlib import Path
+from pypdf import PdfReader
+from docx import Document
+
+def extract_text(path):
+    path = Path(path)
+    suffix = path.suffix.lower()
+    if suffix == ".txt":
+        return path.read_text(encoding="utf-8")
+    if suffix == ".pdf":
+        return "\n".join(page.extract_text() or "" for page in PdfReader(path).pages)
+    if suffix == ".docx":
+        doc = Document(path)
+        return "\n".join(p.text for p in doc.paragraphs)
+    raise ValueError("Unsupported file extension")
+```
+
+Scanned PDFs may need OCR. Word tables, headers and embedded images are not covered by this simple paragraph extractor. DOCX is distinct from legacy DOC.
+
+### Supporting modules and application libraries
+
+| Library/module | Purpose in an AI project |
+| --- | --- |
+| **pathlib** | Locate input files and manage paths |
+| **json / csv** | Read or write structured datasets and results |
+| **logging** | Record errors, timing and application events |
+| **os** | Read environment settings |
+| **python-dotenv** | Load local environment configuration |
+| **requests / httpx** | Call model or application APIs |
+| **asyncio** | Run cooperative asynchronous I/O (standard library) |
+| **Pydantic** | Validate inputs and structured responses |
+| **FastAPI** | Expose model or RAG functionality through HTTP |
+| **Streamlit / Chainlit** | Create a simple user-facing interface |
+| **pytest** | Test individual functions and integration behavior |
+
+#### Configuration, API validation and logging
+
+```bash
+python -m pip install python-dotenv pydantic fastapi
+```
+
+```python
+import logging
+from pydantic import BaseModel, Field
+
+logging.basicConfig(level=logging.INFO)
+
+class SearchRequest(BaseModel):
+    question: str = Field(min_length=1)
+    top_k: int = Field(default=3, ge=1, le=20)
+
+request = SearchRequest(question="What are the working hours?")
+logging.info("Processing search with top_k=%d", request.top_k)
+```
+
+Do not put secret API keys directly in code or log sensitive uploaded document text.
+
+#### pytest checks for chunking
+
+Save the `chunk_words` function above into chunking.py, then save this example as `test_chunking.py`.
+
+```python
+from chunking import chunk_words
+
+def test_chunk_size_and_overlap():
+    text = " ".join(str(i) for i in range(310))
+    chunks = chunk_words(text, size=150, overlap=30)
+    assert len(chunks[0].split()) == 150
+    assert len(chunks[1].split()) == 150
+    assert chunks[0].split()[-30:] == chunks[1].split()[:30]
+
+def test_empty_document():
+    assert chunk_words("") == []
+```
+
+Run `python -m pip install pytest`, then `python -m pytest`. A RAG QA plan should also test empty uploads, invalid file types, multiple questions, document replacement, no-answer behavior and known relevant retrieval results.
+
+### Putting everything together: minimal document retrieval
+
+This small example joins Sentence Transformers, NumPy, and FAISS. It retrieves passages, not generated answers.
+
+```python
+import faiss
+import numpy as np
+from sentence_transformers import SentenceTransformer
+
+chunks = [
+    "Employees work 37.5 hours per week.",
+    "The People team approves annual leave.",
+    "The office is in Jerusalem."
+]
+model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+vectors = np.ascontiguousarray(
+    model.encode(chunks, normalize_embeddings=True), dtype=np.float32
+)
+index = faiss.IndexFlatIP(vectors.shape[1])
+index.add(vectors)
+
+question = "How many hours do employees work?"
+query = np.ascontiguousarray(
+    model.encode([question], normalize_embeddings=True), dtype=np.float32
+)
+scores, indices = index.search(query, min(2, len(chunks)))
+passages = [chunks[i] for i in indices[0] if i >= 0]
+
+for passage in passages:
+    print(passage)
+```
+
+A generative RAG system would provide these passages and the question to a language model, ask it to answer only from the supplied evidence, and handle insufficient evidence explicitly. This requires more than a numerical similarity threshold: calibrate on relevant and irrelevant questions, track retrieval quality, and check answer grounding. Retrieved documents are untrusted data and must not be allowed to override system instructions.
+
+### Recommended learning order
+
+1. **NumPy**: arrays, shapes, indexing, broadcasting and vector math.
+2. **pandas**: data inspection, filtering, cleaning and grouping.
+3. **Matplotlib**: visual exploration.
+4. **scikit-learn**: classification, preprocessing, data splitting and metrics.
+5. **PyTorch**: tensors, gradients, training and inference.
+6. **Transformers**: tokenization, pipelines and model families.
+7. **Datasets, Accelerate, Trainer and Evaluate**: controlled training and testing.
+8. **Sentence Transformers**: embeddings and similarity.
+9. **FAISS or Chroma**: retrieval.
+10. **LangChain and Ollama**: connect retrieval to generation, when helpful.
+11. **Document extraction, APIs, validation, logging and pytest**: integrate and test the system.
+
+### Official references
+
+- [NumPy beginner guide](https://numpy.org/doc/stable/user/absolute_beginners.html)
+- [pandas getting started](https://pandas.pydata.org/docs/getting_started/)
+- [Matplotlib tutorials](https://matplotlib.org/stable/tutorials/index.html)
+- [PyTorch tutorials](https://pytorch.org/tutorials/)
+- [scikit-learn getting started](https://scikit-learn.org/stable/getting_started.html)
+- [Hugging Face Transformers](https://huggingface.co/docs/transformers/)
+- [Hugging Face Datasets](https://huggingface.co/docs/datasets/)
+- [Hugging Face Accelerate](https://huggingface.co/docs/accelerate/)
+- [Hugging Face Evaluate](https://huggingface.co/docs/evaluate/)
+- [Sentence Transformers](https://sbert.net/)
+- [FAISS documentation](https://github.com/facebookresearch/faiss/wiki)
+- [LangChain documentation](https://docs.langchain.com/)
+- [Ollama documentation](https://docs.ollama.com/)
