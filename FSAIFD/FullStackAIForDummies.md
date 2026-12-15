@@ -1765,3 +1765,2007 @@ console.log(startsWithThreeDigits.test('123 Main Street'))  // true
 console.log(startsWithThreeDigits.test('Main Street 123'))  // false
 ```
 The `/` characters surround the pattern. `^` means the beginning of the string, `\d` means a digit, and `{3}` means three of the preceding item.
+
+## TypeScript
+TypeScript is an open-source programming language developed by Microsoft that builds on JavaScript by adding a static type system. It supports familiar JavaScript features such as variables, arrays, functions, classes, DOM events, and asynchronous operations, but it also helps developers detect mistakes before their programs run. A TypeScript compiler checks the types and translates TypeScript code into JavaScript, which can then run in a browser or in a runtime such as Node.js. Type annotations are removed during compilation, so they do not validate incoming data at runtime.
+
+For example, JavaScript allows the following call, even though it may produce an unexpected result:
+
+```javascript
+function add(a, b) {
+  return a + b;
+}
+
+console.log(add(5, "10")); // "510"
+```
+
+With TypeScript, you can specify that both arguments must be numbers:
+
+```typescript
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+console.log(add(5, 10)); // 15
+// add(5, "10"); // Type error
+```
+
+The usual development workflow is **TypeScript source (.ts) → type checking and compilation → JavaScript (.js) → execution**. If you already know JavaScript, you do not need to learn a completely new language to get started.
+
+### Getting started
+TypeScript files normally use the `.ts` extension. If you have **Node.js** and `npm` installed, you can install the compiler in your project. Run `npm init -y` first if you're starting in a new folder without a `package.json`.
+```bash
+npm install --save-dev typescript
+npx tsc --strict --target es2020 --noEmitOnError app.ts
+node app.js
+```
+The second command checks `app.ts` and generates the file `app.js`. For a project with several files, run `npx tsc --init` to create a `tsconfig.json` file. Set `"strict": true` under `compilerOptions` and use `npx tsc --noEmit` to check the project without generating JavaScript. When you pass a filename directly to **tsc**, it does not use the project settings in `tsconfig.json`.
+
+The snippets below are separate examples. The DOM examples must run in a browser with the corresponding HTML elements present. If you paste several into one file, names such as *Product* and *Employee* may overlap.
+
+### Types, annotations, and inference
+A **type** annotation goes after the variable name. If the type is clear from the starting value, TypeScript can usually work it out. This is called *type inference*.
+```typescript
+let city = "Jerusalem";          // Inferred as string
+let population = 1000;          // Inferred as number
+const price: number = 99.99;    // Explicit annotation
+const product = "Laptop";
+console.log(`${product} costs ${price}`);
+// city = 42; // Type error
+```
+
+| Type | What it means | Example |
+| --- | --- | --- |
+| `number` | Whole numbers and decimals | `const price: number = 99.99` |
+| `string` | Text | `const city: string = "Jerusalem"` |
+| `boolean` | true or false | `const active: boolean = true` |
+| `object` | A non-primitive value. Use an interface or an object type if you need named properties. | `const user: object = { name: "John" }` |
+| `number[]` | An array of numbers. You can also write `Array<number>`. | `const nums: number[] = [1, 2, 3]` |
+| `[string, number]` | A tuple with a type for each position | `const person: [string, number] = ["John", 30]` |
+| `any` | Lets you use the value without the usual type checks | `let data: any = 100` |
+| `unknown` | Accepts any value and requires a check before most uses | `const data: unknown = "Hi"` |
+| `void` | A function provides no useful return value | `function log(): void { console.log("Hi"); }` |
+| `never` | A value that cannot occur, such as the result of a function that always throws an error. | `function fail(): never { throw new Error("Failed"); }` |
+| `null, undefined` | Two values that can represent missing data | `const missing: null = null` |
+
+Use `unknown` when you receive a value and still need to find out what it is. The `typeof` check below is an example of *narrowing*. Inside the block, TypeScript knows the value is a string.
+```typescript
+function showMessage(data: unknown): void {
+  if (typeof data === "string") {
+    console.log(data.toUpperCase());
+  }
+}
+
+showMessage("Hello"); // HELLO
+```
+
+### Object types and structural typing
+
+TypeScript checks whether an object has the properties required by its type, rather than requiring it to come from a particular class. This is called **structural typing**.
+
+```typescript
+type Movie = {
+  title: string;
+  year: number;
+  rating?: number;
+};
+
+const movie: Movie = {
+  title: "Amadeus",
+  year: 1984,
+};
+
+function displayMovie(movie: Movie): string {
+  return movie.title + " (" + movie.year + ")";
+}
+
+const detailedMovie = {
+  title: "Amadeus",
+  year: 1984,
+  director: "Milos Forman",
+};
+
+console.log(displayMovie(detailedMovie)); // Amadeus (1984)
+```
+
+The additional director property does not prevent the existing object from satisfying the Movie type. However, TypeScript can report unexpected properties when an object literal is assigned directly to a declared type.
+
+### Arrays and tuples
+The array methods from JavaScript still work here. TypeScript checks the types as you use them. For example, `push("four")` is a type error on a `number[]`.
+```typescript
+const numbers: number[] = [1, 2, 3];
+const doubled = numbers.map(number => number * 2);
+console.log(doubled); // [2, 4, 6]
+```
+
+Use a tuple when each position has a specific meaning. Here, the three numbers are coordinates. The function destructures them into x, y, and z.
+```typescript
+type Point3D = [number, number, number];
+
+function calculateDistance([x, y, z]: Point3D): number {
+  return Math.hypot(x, y, z);
+}
+
+const point: Point3D = [3, 8, 12];
+console.log(calculateDistance(point).toFixed(2)); // 14.73
+```
+
+A TypeScript tuple is still an array in JavaScript. If you want TypeScript to prevent changes to its elements, declare it as `readonly [number, number, number]`.
+
+### Unions, literal types, and intersections
+Use the pipe - `|` - when a value can have one of several types. Use `type` to give that combination a name. A type name is used in a type annotation, as in `let customerId: ID`.
+
+```typescript
+type ID = string | number;
+let customerId: ID = 123;
+customerId = "ABC123";
+
+function formatId(id: ID): string {
+  if (typeof id === "string") {
+    return id.toUpperCase();
+  }
+  return id.toString();
+}
+
+const mixed: (string | number)[] = [1, "Hello", 3];
+console.log(formatId(customerId)); // ABC123
+```
+
+The parentheses in `(string | number)[]` mean that each array item can be either a string type or a number type. `string | number[]` means the whole value can be a string or an array of numbers.
+
+A literal type limits the value to a specific number, string, or boolean. Joining string literals is useful for commands and status values.
+
+```typescript
+type Command = "start" | "stop" | "pause";
+const command: Command = "stop";
+// const invalid: Command = "restart"; // Type error
+```
+
+Use `&` to make a type that must satisfy both sets of requirements. This is called an intersection.
+
+```typescript
+type HasName = { name: string };
+type HasDepartment = { department: string };
+type StaffMember = HasName & HasDepartment;
+
+const tester: StaffMember = { name: "Sarah", department: "QA" };
+```
+
+### Type narrowing and type guards
+
+When a variable has several possible types, TypeScript uses checks such as `typeof`, `instanceof`, and `in` to determine which type is safe to use. A discriminated union is especially useful when modeling success and failure.
+
+```typescript
+type SearchResult =
+  | { status: "success"; answer: string }
+  | { status: "error"; message: string };
+
+function displayResult(result: SearchResult): string {
+  if (result.status === "success") {
+    return result.answer;
+  }
+
+  return result.message;
+}
+
+console.log(displayResult({ status: "success", answer: "Document found" }));
+```
+
+### Null, undefined, and optional chaining
+
+With strict null checking, you must handle values that may be missing. Optional chaining (`?.`) stops when a value is null or undefined. Nullish coalescing (`??`) provides a fallback only when the value is null or undefined.
+
+```typescript
+interface User {
+  name: string;
+  address?: { city: string };
+}
+
+const user: User = { name: "Barry" };
+console.log(user.address?.city ?? "City not available");
+```
+
+Unlike `||`, `??` does not replace valid values such as 0, false, or an empty string.
+
+### Functions
+You can put types on the parameters and after the closing parenthesis for the return value. TypeScript can often infer the return type from the function body.
+```typescript
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+type MathOperation = (a: number, b: number) => number;
+const multiply: MathOperation = (a, b) => a * b;
+
+console.log(add(5, 10));      // 15
+console.log(multiply(4, 5)); // 20
+```
+
+| Parameter | What it means | Example |
+| --- | --- | --- |
+| Optional	| The caller can leave it out. Inside the function it may be undefined. |	`title?: string` |
+| Default	| The function supplies a value if the caller omits it or passes undefined.	| `name: string = "Guest"` |
+| Rest|	The remaining arguments are collected in an array. The rest parameter goes last.	| `...numbers: number[]`|
+
+```typescript
+function greet(name = "Guest", title?: string): string {
+  return title ? `Hello ${title} ${name}` : `Hello ${name}`;
+}
+
+function sum(...numbers: number[]): number {
+  return numbers.reduce((total, number) => total + number, 0);
+}
+
+console.log(greet());              // Hello Guest
+console.log(greet("John", "Dr.")); // Hello Dr. John
+console.log(sum(1, 2, 3));         // 6
+```
+
+### Function and method overloading
+Function and method overloading lets you write several valid ways of calling a function and one implementation that handles them. The caller sees the overload signatures above the implementation.
+
+```typescript
+function combine(a: number, b: number): number;
+function combine(a: string, b: string): string;
+function combine(a: number | string, b: number | string): number | string {
+  if (typeof a === "number" && typeof b === "number") {
+    return a + b;
+  }
+  return String(a) + String(b);
+}
+
+console.log(combine(5, 10));            // 15
+console.log(combine("Hello ", "John")); // Hello John
+// combine(5, "10"); // Type error. Neither overload accepts mixed arguments.
+```
+
+Class methods can use overloads too. For the calculator class below, a default parameter is enough because the two calls have the same return type and differ only in whether the last argument is supplied.
+```typescript
+class Calculator {
+  multiply(a: number, b: number, c = 1): number {
+    return a * b * c;
+  }
+}
+
+const calculator = new Calculator();
+console.log(calculator.multiply(2, 3));    // 6
+console.log(calculator.multiply(2, 3, 4)); // 24
+```
+
+### Interfaces and type aliases
+An interface describes the *properties and methods an object should have*. Use `?` for an optional property and `readonly` for a property that cannot be reassigned through that type.
+```typescript
+interface Person {
+  readonly id: number;
+  name: string;
+  age?: number;
+}
+
+interface Employee extends Person {
+  department: string;
+}
+
+const employee: Employee = {
+  id: 101,
+  name: "David",
+  department: "QA",
+};
+
+employee.name = "Dave";
+// employee.id = 102; // Type error
+console.log(employee.age ?? "Age unavailable");
+```
+
+You can use either **interface** or **type** to describe most plain objects. An interface can extend another interface. A type alias can also give a name to a *union, tuple, or function signature*. For example, `type StringFormat = (text: string, uppercase: boolean) => string` describes a function you could pass around.
+A **class** uses implements to check that its instances have the required members. The class still provides the code for those methods.
+```typescript
+interface Vehicle {
+  brand: string;
+  start(): void;
+  getSpeed(): number;
+}
+
+class Car implements Vehicle {
+  constructor(public brand: string, private speed: number) {}
+
+  start(): void {
+    console.log(`${this.brand} is starting.`);
+  }
+
+  getSpeed(): number {
+    return this.speed;
+  }
+}
+
+const car = new Car("Toyota", 120);
+car.start();                 // Toyota is starting.
+console.log(car.getSpeed()); // 120
+```
+
+### Classes
+#### Constructors and this
+In `this.firstName = firstName`, the name on the right is a parameter passed to the constructor. The name on the left is a property on the object being created. It works much like assigning `self.first_name` in a Python constructor when using ordinary method calls.
+```typescript
+class Person {
+  firstName: string;
+  lastName: string;
+
+  constructor(firstName: string, lastName: string) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+  }
+
+  introduce(): string {
+    return `My name is ${this.firstName} ${this.lastName}`;
+  }
+}
+
+const firstPerson = new Person("Barry", "Hammer");
+const secondPerson = new Person("John", "Smith");
+
+console.log(firstPerson.introduce());  // My name is Barry Hammer
+console.log(secondPerson.introduce()); // My name is John Smith
+```
+
+A constructor parameter with `public`, `private`, `protected`, or `readonly` can declare and initialize a property in one step. That is the shorter format used in the **Car** example.
+
+#### Access modifiers and readonly properties
+| Modifier | Inside the class | In a subclass | Outside the class |
+| --- | --- | --- | --- |
+| `public`	| Yes	| Yes	| Yes |
+| `protected`	| Yes	| Yes	| No |
+| `private`	| Yes	| No	| No |
+
+Class members are `public` by default. Use `protected` when a *child class* needs access and use `private` when the member should be used only inside its own class. TypeScript checks these modifiers during type checking. JavaScript `#privateField` syntax also enforces privacy at runtime.
+
+`readonly` controls reassignment. For example, `constructor(public readonly studentId: number)` lets other code read the ID while TypeScript prevents reassigning it. If a readonly property holds an object, its nested properties can still be mutable.
+
+### Inheritance and overriding
+Use `extends` when a *child class* should reuse behavior from a parent class. If the child has its own constructor, call `super()` with the arguments the parent expects before using this. Use `override` when replacing a parent method.
+```typescript
+class Animal {
+  constructor(public name: string) {}
+
+  speak(): void {
+    console.log(`${this.name} makes a sound.`);
+  }
+}
+
+class Dog extends Animal {
+  constructor(name: string, public breed: string) {
+    super(name);
+  }
+
+  override speak(): void {
+    console.log(`${this.name} barks!`);
+  }
+}
+
+const dog = new Dog("Buddy", "Labrador");
+console.log(dog.breed); // Labrador
+dog.speak();           // Buddy barks!
+```
+
+### Static members
+A `static` property or method belongs to the class. You use the class name to access it.
+```typescript
+class Calculator {
+  static readonly pi = Math.PI;
+
+  static add(a: number, b: number): number {
+    return a + b;
+  }
+}
+
+console.log(Calculator.pi);
+console.log(Calculator.add(5, 10)); // 15
+```
+
+### Abstract classes
+Use an *abstract class* as a starting point for subclasses. You can put shared code in it and require subclasses to supply certain methods. In this example, each shape has an area, but the calculation depends on the shape.
+```typescript
+abstract class Shape {
+  abstract getArea(): number;
+
+  printArea(): void {
+    console.log(`Area: ${this.getArea().toFixed(2)}`);
+  }
+}
+
+class Circle extends Shape {
+  constructor(private readonly radius: number) {
+    super();
+  }
+
+  override getArea(): number {
+    return Math.PI * this.radius ** 2;
+  }
+}
+
+new Circle(10).printArea(); // Area: 314.16
+```
+In the above example, a **Circle** instance was created. TypeScript prevents you from creating a **Shape** instance directly.
+
+### Interfaces extending classes
+An *interface* can extend the instance type of a class. If that class has a private or protected member, a class implementing the interface needs the member from the same inheritance chain. This is useful to recognize when reading code.
+```typescript
+class Control {
+  protected enabled = false;
+}
+
+interface StatefulControl extends Control {
+  enable(): void;
+}
+
+class Button extends Control implements StatefulControl {
+  enable(): void {
+    this.enabled = true;
+  }
+}
+```
+### Generics
+A generic lets you write a function once and keep track of the type passed to it. `T` stands for a type that TypeScript can work out from the argument. This works a bit like reusing a Python function with different input types, with TypeScript also tracking the type of the result.
+```typescript
+function first<T>(items: readonly T[]): T | undefined {
+  return items[0];
+}
+
+const firstCity = first(["Jerusalem", "Tel Aviv"]); // string | undefined
+const firstScore = first([98, 85]);                // number | undefined
+```
+
+The `return` type includes undefined because the array can be empty. `readonly T[]` lets the function read from the array and prevents it from changing the array through that parameter.
+
+### Generic constraints
+
+A generic constraint uses `extends` to require certain properties while preserving the original input type.
+
+```typescript
+function getLength<T extends { length: number }>(value: T): number {
+  return value.length;
+}
+
+console.log(getLength("Hello")); // 5
+console.log(getLength([10, 20, 30])); // 3
+// getLength(42); // Type error
+```
+
+### keyof and indexed access types
+
+The `keyof` operator creates a union of the property names of a type. Indexed access types let you retrieve the type of a particular property.
+
+```typescript
+interface Product {
+  name: string;
+  price: number;
+}
+
+function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+
+const product: Product = { name: "Laptop", price: 900 };
+const productName = getProperty(product, "name"); // string
+const price = getProperty(product, "price"); // number
+// getProperty(product, "quantity"); // Type error
+```
+
+This technique is useful for reusable helpers that work with different object shapes.
+
+### Utility types
+Utility types let you create a variation of a type you already have.
+
+| Utility | What it does | Example |
+| --- | --- | --- |
+|Pick	|Keeps selected properties	| `Pick<Product, "id" \| "name">`|
+|Omit	| Removes selected properties	| `Omit<Product, "id">`|
+|Partial	| Makes all properties optional	| `Partial<Product>`|
+|Required	| Makes all properties required	| `Required<Product>`|
+|Readonly	| Prevents top-level property reassignment through the type	| `Readonly<Product>`|
+|Record	| Describes an object with the given keys and value type	| `Record<"pending" \| "done", number>`|
+
+```typescript
+interface Product {
+  id: number;
+  name: string;
+  price: number;
+  description?: string;
+}
+
+type ProductUpdate = Partial<Omit<Product, "id">>;
+const update: ProductUpdate = { price: 89.99 };
+```
+
+This is useful when updating a product. The caller can send only the fields that need changing, and the update type leaves out the ID.
+
+### Enums and constant values
+
+An enum defines a named set of *possible values*. String enums are useful for fixed categories, but a union of string literals is often simpler when you only need type checking.
+
+```typescript
+enum TestStatus {
+  Pass = "Pass",
+  Fail = "Fail",
+  Blocked = "Blocked",
+  NotRun = "Not Run",
+}
+
+const testStatus: TestStatus = TestStatus.Pass;
+console.log(testStatus); // Pass
+```
+
+**Enums** can create JavaScript objects at runtime. A literal union such as `type Status = "Pass" | "Fail"` exists only for type checking. You can also use `as const` to preserve the literal types of values in an object or array.
+
+```typescript
+const statuses = ["Pass", "Fail", "Blocked", "Not Run"] as const;
+type Status = typeof statuses[number];
+
+const result: Status = "Pass";
+// const invalid: Status = "Passed"; // Type error
+```
+
+### Type assertions and runtime validation
+
+A type assertion uses `as` to tell the compiler that you know more about the value than it can infer. It does not convert or validate the value. Prefer a runtime check when you receive data from external sources.
+
+```typescript
+function isMovie(value: unknown): value is { title: string; year: number } {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "title" in value &&
+    typeof value.title === "string" &&
+    "year" in value &&
+    typeof value.year === "number"
+  );
+}
+
+const data: unknown = JSON.parse('{"title":"Amadeus","year":1984}');
+
+if (isMovie(data)) {
+  console.log(data.title); // Amadeus
+}
+```
+
+The return type `value is ...` makes this function a user-defined type guard. This matters when reading JSON, API responses, files, or user input.
+
+### Modules: import and export
+
+Like JavaScript, TypeScript lets you split a program into multiple files. Export values or types from one file and import them where needed.
+
+**math.ts**
+
+```typescript
+export function add(a: number, b: number): number {
+  return a + b;
+}
+
+export type Calculation = { result: number };
+```
+
+**app.ts**
+
+```typescript
+import { add } from "./math";
+import type { Calculation } from "./math";
+
+const calculation: Calculation = { result: add(2, 3) };
+console.log(calculation.result); // 5
+```
+
+For this standalone Node.js example, compile in a fresh CommonJS project (without `"type": "module"` in package.json).
+
+```bash
+npx tsc --strict --target es2020 --module commonjs --noEmitOnError app.ts
+node app.js
+```
+
+An `import type` is removed from generated JavaScript. Module settings and import paths may differ for browser bundlers or Node.js projects using ES modules.
+
+### Asynchronous functions and API requests
+
+Promises and `async/await` work as in JavaScript. A typed asynchronous function specifies what its promise resolves to. The response should still be validated at runtime.
+
+```typescript
+interface Post {
+  id: number;
+  title: string;
+}
+
+function isPost(value: unknown): value is Post {
+  return typeof value === "object" && value !== null &&
+    "id" in value && typeof value.id === "number" &&
+    "title" in value && typeof value.title === "string";
+}
+
+async function getPost(id: number): Promise<Post> {
+  const response = await fetch(
+    `https://jsonplaceholder.typicode.com/posts/${id}`
+  );
+
+  if (!response.ok) {
+    throw new Error(`HTTP error: ${response.status}`);
+  }
+
+  const data: unknown = await response.json();
+  if (!isPost(data)) {
+    throw new Error("Unexpected response format");
+  }
+
+  return data;
+}
+
+getPost(1)
+  .then(post => console.log(post.title))
+  .catch(error => console.error(error));
+```
+
+Run this example in a modern browser or a Node.js version with built-in fetch and an internet connection. Notice how TypeScript helps describe the expected response but the type guard verifies it.
+
+### DOM elements and missing values
+When you select an element from a web page, the result can be `null`. Here, the result is checked to confirm that it is an input before reading its value.
+```typescript
+const field = document.querySelector("#movie-title");
+
+if (field instanceof HTMLInputElement) {
+  console.log(field.value);
+}
+```
+
+You may also see an expression such as `document.querySelector("#movie-title") as HTMLInputElement`. This is a type assertion. It tells TypeScript which type to use. It does not convert the element or check it at runtime. The `instanceof` check handles both a missing element and an element of the wrong kind.
+
+### DOM events and form input
+
+TypeScript can help prevent errors when selecting HTML elements and reading user input. The following HTML and TypeScript files form a small interactive example.
+
+**index.html**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TypeScript example</title>
+</head>
+<body>
+  <input id="movie-title" type="text">
+  <button id="search">Search</button>
+  <p id="result"></p>
+  <script src="app.js" defer></script>
+</body>
+</html>
+```
+
+**app.ts**
+
+```typescript
+const input = document.querySelector("#movie-title");
+const button = document.querySelector("#search");
+const result = document.querySelector("#result");
+
+if (
+  input instanceof HTMLInputElement &&
+  button instanceof HTMLButtonElement &&
+  result instanceof HTMLElement
+) {
+  button.addEventListener("click", () => {
+    const title = input.value.trim();
+    result.textContent = title
+      ? `Searching for: ${title}`
+      : "Please enter a movie title.";
+  });
+}
+```
+
+Compile with `npx tsc --strict --target es2020 --noEmitOnError app.ts` and open **index.html** in a browser.
+
+### Putting it together with a library
+This example uses an interface for the book data, a private array, and a child class that can call a protected method. An ISBN is stored as text because it is used as an identifier.
+```typescript
+interface Book {
+  title: string;
+  author: string;
+  isbn: string;
+  publishedYear: number;
+  genre?: string;
+}
+
+class Library {
+  private books: Book[] = [];
+
+  addBook(book: Book): void {
+    this.books.push(book);
+  }
+
+  getBookDetails(isbn: string): Book | undefined {
+    return this.books.find(book => book.isbn === isbn);
+  }
+
+  protected getBookTitles(): string[] {
+    return this.books.map(book => book.title);
+  }
+}
+
+class DigitalLibrary extends Library {
+  constructor(public readonly website: string) {
+    super();
+  }
+
+  listBooks(): string[] {
+    return this.getBookTitles();
+  }
+}
+
+const myLibrary = new DigitalLibrary("https://www.mylibrary.com");
+
+myLibrary.addBook({
+  title: "1984",
+  author: "George Orwell",
+  isbn: "9780451524935",
+  publishedYear: 1949,
+  genre: "dystopian fiction",
+});
+
+myLibrary.addBook({
+  title: "The Hobbit",
+  author: "J.R.R. Tolkien",
+  isbn: "9780547928227",
+  publishedYear: 1937,
+});
+
+const book = myLibrary.getBookDetails("9780451524935");
+console.log(book?.title ?? "Book unavailable"); // 1984
+console.log(myLibrary.listBooks());             // ["1984", "The Hobbit"]
+console.log(myLibrary.website);
+```
+The return type of `getBookDetails()` includes `undefined` because `find()` may come up empty. The example uses `?.` and `??` to handle that case.
+
+### Configuring a TypeScript project
+
+The **tsconfig.json** file controls how TypeScript checks and compiles a project. For example, the following configuration is suitable for a small CommonJS Node.js project with source files in a **src** folder.
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "strict": true,
+    "noEmitOnError": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src/**/*.ts"]
+}
+```
+
+| Setting | Description |
+| --- | --- |
+| `target` | Determines the JavaScript version produced by the compiler. |
+| `module` | Determines how module code is emitted. |
+| `strict` | Enables a group of stronger type-checking rules. |
+| `noEmitOnError` | Prevents JavaScript generation when there are compiler errors. |
+| `rootDir` | Identifies the source directory structure. |
+| `outDir` | Specifies where generated JavaScript is written. |
+| `include` | Identifies which source files belong to the project. |
+
+Run `npx tsc` from the project folder to compile, `npx tsc --noEmit` to check types without generating files, or `npx tsc --watch` to recompile when files change.
+
+### Common mistakes to avoid
+
+| Mistake | Better approach |
+| --- | --- |
+| Using any everywhere | Use inference, specific types, or unknown with runtime checks. |
+| Assuming an interface validates JSON | Validate incoming data using type guards or a validation library. |
+| Ignoring null or undefined | Use narrowing, optional chaining, and appropriate fallbacks. |
+| Using assertions to silence errors | Understand the error and verify the actual value first. |
+| Running browser DOM code in Node.js | Run DOM examples in the browser with the required HTML. |
+| Running old generated JavaScript | Recompile after changing the .ts file. |
+
+## React
+
+React is an open-source JavaScript library originally developed at Facebook (now Meta) for creating interactive user interfaces. It allows developers to divide a web application into small, reusable pieces called components, each of which can have its own appearance and behavior. Instead of manually finding HTML elements and changing the DOM every time data changes, developers describe what the interface should look like, and React updates the necessary parts of the DOM. React works with HTML, CSS, JavaScript, and TypeScript; it is not a replacement for any of these languages.
+
+React primarily handles the user interface. For a full-stack application, it can communicate with a backend built using Node.js, Python/FastAPI, or another server technology through an API. React itself does not provide a database, backend server, or complete routing system.
+
+### JavaScript versus React
+
+In a traditional JavaScript application, you might select a button and a paragraph and manually change the paragraph when the button is clicked.
+
+```html
+<button id="increase">Increase</button>
+<p id="count">Count: 0</p>
+
+<script>
+  let count = 0;
+  document.querySelector("#increase").addEventListener("click", () => {
+    count++;
+    document.querySelector("#count").textContent = "Count: " + count;
+  });
+</script>
+```
+
+In React, you describe the same interface using a component and a state variable.
+
+```jsx
+import { useState } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <button onClick={() => setCount(c => c + 1)}>Increase</button>
+      <p>Count: {count}</p>
+    </>
+  );
+}
+```
+
+When the button is clicked, the state changes. React renders the component again and updates the displayed count. You do not need to call querySelector or change textContent yourself.
+
+### Getting started
+
+Make sure Node.js and npm are installed. Vite is a development and build tool that can set up a small React project. Use a current supported Node.js version that satisfies Vite's requirements.
+
+```bash
+node --version
+npm --version
+npm create vite@latest my-react-app -- --template react
+cd my-react-app
+npm install
+npm run dev
+```
+
+Open the local URL printed in the terminal. Changes to the source files are usually reflected in the development page automatically.
+
+For a TypeScript project, use the react-ts template instead:
+
+```bash
+npm create vite@latest my-react-ts-app -- --template react-ts
+cd my-react-ts-app
+npm install
+npm run dev
+```
+
+The examples below are separate examples. Unless otherwise indicated, replace the contents of src/App.jsx with one example at a time. TypeScript examples use src/App.tsx in the TypeScript project.
+
+### React project structure
+
+A typical small Vite React project contains the following files:
+
+```text
+my-react-app/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+| File or folder | Purpose |
+| --- | --- |
+| src/App.jsx | The main application component |
+| src/main.jsx | Application entry point that connects React to the DOM |
+| src/App.css | CSS styles imported by the application |
+| src/index.css | Global stylesheet |
+| src/assets/ | Images and other imported resources |
+| public/ | Static assets served directly |
+| index.html | The HTML page containing the root DOM element |
+| package.json | Dependencies and npm scripts |
+| vite.config.js | Vite configuration |
+
+In a React TypeScript project, files containing JSX normally have the .tsx extension. Ordinary TypeScript modules can still use .ts.
+
+### JSX (JavaScript XML)
+
+JSX is a syntax extension used to describe an interface inside JavaScript. It resembles HTML, but is transformed into JavaScript by the build tool before execution. Curly braces allow JavaScript expressions to be inserted into markup.
+
+```jsx
+export default function App() {
+  const movie = "Amadeus";
+  const year = 1984;
+
+  return (
+    <section className="movie">
+      <h1>{movie}</h1>
+      <p>Released in {year}</p>
+      <p>Next year: {year + 1}</p>
+    </section>
+  );
+}
+```
+
+| HTML | JSX |
+| --- | --- |
+| class | className |
+| for (on a label) | htmlFor |
+| onclick | onClick |
+| img tag without a closing slash | Self-closing img tag |
+| Text inserted through DOM operations | JavaScript expression inside braces |
+
+Adjacent JSX elements must be grouped, for example inside a parent div or a fragment (the shorthand empty tag). JavaScript statements such as if and for cannot be placed directly where JSX expects an expression.
+
+### Components
+
+A component is a reusable part of an application. It can contain markup, logic, event handlers, and state. Modern React development usually uses function components. Component names begin with an uppercase letter.
+
+```jsx
+function Header() {
+  return <h1>Movie Finder</h1>;
+}
+
+function Footer() {
+  return <footer>My movie collection</footer>;
+}
+
+export default function App() {
+  return (
+    <>
+      <Header />
+      <main>Search for your favorite movies.</main>
+      <Footer />
+    </>
+  );
+}
+```
+
+The component tree in this example is:
+
+```text
+App
+├── Header
+├── main
+└── Footer
+```
+
+Older React code may contain class components that extend React.Component. They still exist, but a new student should concentrate on function components and hooks first.
+
+### Props (properties)
+
+Props are values supplied to a component by its parent. They work like function arguments and should be treated as read-only. One component can be reused with different prop values.
+
+```jsx
+function MovieCard({ title, year, genre = "Unknown" }) {
+  return (
+    <article>
+      <h2>{title}</h2>
+      <p>{year} - {genre}</p>
+    </article>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <MovieCard title="Amadeus" year={1984} genre="Drama" />
+      <MovieCard title="Some Like It Hot" year={1959} />
+    </>
+  );
+}
+```
+
+The title, year and genre are passed as props. Strings can be written in quotes; numbers and other JavaScript values are placed inside braces. Destructuring the props object makes the code easier to read.
+
+### Children and component composition
+
+The children prop lets a component wrap content provided by another component. This is useful for reusable cards, panels and layouts.
+
+```jsx
+function Panel({ title, children }) {
+  return (
+    <section>
+      <h2>{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+export default function App() {
+  return (
+    <Panel title="Test summary">
+      <p>All five regression tests passed.</p>
+    </Panel>
+  );
+}
+```
+
+### Event handling
+
+React event properties use camelCase, such as `onClick`, `onChange` and `onSubmit`. Supply a function, rather than executing that function while the component renders.
+
+```jsx
+export default function App() {
+  function handleClick() {
+    alert("Search started!");
+  }
+
+  return <button onClick={handleClick}>Search</button>;
+}
+```
+
+Calling `handleClick()` directly in the event prop would execute it during render. To pass an argument, use an arrow function, such as `onClick={() => searchMovie("Amadeus")}`.
+
+### State and useState
+
+State is data that a component remembers between renders. The useState hook returns the current value and a setter function. Calling the setter queues a state update rather than immediately changing the variable in the current function call.
+
+```jsx
+import { useState } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(previous => previous + 1)}>
+        Increase
+      </button>
+      <button onClick={() => setCount(0)}>Reset</button>
+    </>
+  );
+}
+```
+
+Use the functional form of a setter when the next value depends on the previous value. Changing an ordinary local variable does not tell React to update the interface.
+
+| Props | State |
+| --- | --- |
+| Passed by a parent | Remembered by a component |
+| Read-only to the receiving component | Updated through a setter or reducer |
+| Can change when a parent renders with new values | Can change through events or other logic |
+
+### Conditional rendering
+
+React uses normal JavaScript logic to decide which elements should appear. You can use an if statement before the JSX, the ternary operator, or a logical AND expression.
+
+```jsx
+import { useState } from "react";
+
+export default function App() {
+  const [loggedIn, setLoggedIn] = useState(false);
+
+  return (
+    <>
+      <p>{loggedIn ? "Welcome back!" : "Please log in."}</p>
+      {loggedIn && <p>Your profile is available.</p>}
+      <button onClick={() => setLoggedIn(value => !value)}>
+        {loggedIn ? "Log out" : "Log in"}
+      </button>
+    </>
+  );
+}
+```
+
+This only demonstrates a UI state change; it is not a real authentication mechanism.
+
+### Lists and keys
+
+The JavaScript map method is often used to turn data into a list of components. Each item needs a stable key that is unique among its siblings. Keys help React associate an item with its existing component when the list changes.
+
+```jsx
+export default function App() {
+  const movies = [
+    { id: 1, title: "Amadeus" },
+    { id: 2, title: "Some Like It Hot" },
+    { id: 3, title: "Raiders of the Lost Ark" }
+  ];
+
+  return (
+    <ul>
+      {movies.map(movie => (
+        <li key={movie.id}>{movie.title}</li>
+      ))}
+    </ul>
+  );
+}
+```
+
+Avoid random keys or array indexes when a list can be reordered, filtered, or edited. A stable identifier from the data is preferable.
+
+### Updating objects and arrays in state
+
+Treat objects and arrays held in state as immutable. Create a new object or array instead of modifying the old one with push, splice, or direct property assignment.
+
+```jsx
+import { useState } from "react";
+
+export default function App() {
+  const [tests, setTests] = useState([
+    { id: 1, name: "Upload file", status: "Not Run" },
+    { id: 2, name: "Search document", status: "Not Run" }
+  ]);
+
+  function markPassed(id) {
+    setTests(previous => previous.map(test =>
+      test.id === id ? { ...test, status: "Pass" } : test
+    ));
+  }
+
+  function removeTest(id) {
+    setTests(previous => previous.filter(test => test.id !== id));
+  }
+
+  return (
+    <ul>
+      {tests.map(test => (
+        <li key={test.id}>
+          {test.name}: {test.status}
+          <button onClick={() => markPassed(test.id)}>Pass</button>
+          <button onClick={() => removeTest(test.id)}>Remove</button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
+| Operation | Typical approach |
+| --- | --- |
+| Add an item | Spread syntax: [...previous, newItem] |
+| Remove an item | filter() |
+| Update an item | map() and object spread |
+| Sort items | Copy the array before calling sort(), or use toSorted() |
+
+Spread syntax creates a shallow copy. If you update nested objects, copy each relevant level.
+
+### Forms and controlled inputs
+
+A controlled input receives its value from React state and updates that state when the user types. A normal submit event can be handled without refreshing the page by calling `preventDefault()`.
+
+```jsx
+import { useState } from "react";
+
+export default function App() {
+  const [title, setTitle] = useState("");
+  const [message, setMessage] = useState("");
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    if (!title.trim()) {
+      setMessage("Please enter a movie title.");
+      return;
+    }
+
+    setMessage("Searching for: " + title.trim());
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <label htmlFor="title">Movie title:</label>
+      <input
+        id="title"
+        value={title}
+        onChange={event => setTitle(event.target.value)}
+      />
+      <button type="submit">Search</button>
+      <p role="status">{message}</p>
+    </form>
+  );
+}
+```
+
+Because this is a form, pressing Enter in the input can also submit it. For real applications, validate incoming data on the backend as well.
+
+### Sharing state between components
+
+When several components need to use the same state, place it in their closest shared parent. The parent passes data and callback functions to the children as props. This is known as **lifting state up**.
+
+```jsx
+import { useState } from "react";
+
+function SearchBox({ query, onQueryChange }) {
+  return (
+    <input
+      aria-label="Search movies"
+      value={query}
+      onChange={event => onQueryChange(event.target.value)}
+    />
+  );
+}
+
+function SearchResults({ query }) {
+  const movies = ["Amadeus", "The Hobbit", "Some Like It Hot"];
+  const matches = movies.filter(movie =>
+    movie.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    <ul>
+      {matches.map(movie => <li key={movie}>{movie}</li>)}
+    </ul>
+  );
+}
+
+export default function App() {
+  const [query, setQuery] = useState("");
+
+  return (
+    <>
+      <SearchBox query={query} onQueryChange={setQuery} />
+      <SearchResults query={query} />
+    </>
+  );
+}
+```
+
+The results are calculated from query during rendering. They do not require a separate state variable or an effect.
+
+### Rendering and the virtual DOM
+
+React rendering calculates which interface should be displayed from the current props and state. During reconciliation, React identifies how the newly produced tree relates to the previous one, and during the commit it makes the necessary changes to the actual DOM.
+
+```text
+User interaction
+      |
+      v
+State update
+      |
+      v
+Render: calculate next UI
+      |
+      v
+Commit: update actual DOM where necessary
+      |
+      v
+Updated interface
+```
+
+Rendering a component does not necessarily mean every element will be replaced. Keep rendering pure: do not modify external variables, start requests, or create subscriptions directly in the component's render logic.
+
+### Hooks
+
+Hooks are React functions that allow function components to use React features such as state, context, references and effects.
+
+| Hook | Purpose |
+| --- | --- |
+| `useState` | Store and update local state |
+| `useEffect` | Synchronize a component with an external system |
+| `useRef` | Keep a mutable reference or access a DOM element |
+| `useContext` | Read a shared context value |
+| `useReducer` | Manage state through actions and a reducer function |
+| `useMemo` | Cache a calculated value when useful for performance |
+| `useCallback` | Cache a function reference when useful for performance |
+
+Call ordinary hooks at the top level of a function component or custom hook, rather than inside loops, conditions or event handlers. React relies on a consistent hook call order. The special React use API has different rules and is outside the scope of this introduction.
+
+### useEffect and cleanup
+
+An effect is useful when a component needs to interact with something outside React, such as a browser timer, network connection or external library. Effects run after a commit. They can return a function to clean up resources.
+
+```jsx
+import { useEffect, useState } from "react";
+
+export default function App() {
+  const [seconds, setSeconds] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSeconds(previous => previous + 1);
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  return <p>Elapsed seconds: {seconds}</p>;
+}
+```
+
+| Dependency argument | Effect behavior |
+| --- | --- |
+| No dependency array | Runs after every component commit |
+| [] | Runs on mount, with cleanup on unmount |
+| [query] | Runs on mount and when query changes |
+
+Cleanup also runs before the effect synchronizes again after dependency changes. In development, Strict Mode may perform an additional setup and cleanup cycle to expose bugs. Include every reactive dependency used by the effect; do not suppress warnings just to force the desired timing.
+
+Use an event handler for actions caused by a specific click or submit. Do not use an effect simply to calculate values that can be derived from existing props or state.
+
+### useRef
+
+A `ref` can hold a value that survives rendering without causing a render when it changes. It is also useful for focusing an input, scrolling, or interacting with a DOM element.
+
+```jsx
+import { useRef } from "react";
+
+export default function App() {
+  const inputRef = useRef(null);
+
+  return (
+    <>
+      <input ref={inputRef} aria-label="Movie title" />
+      <button onClick={() => inputRef.current?.focus()}>
+        Focus search field
+      </button>
+    </>
+  );
+}
+```
+
+Use state when a change needs to appear on the screen, and a ref when React does not need to re-render in response to that change.
+
+### Context and useContext
+
+**Context** allows components within a provider to read shared information without passing the same prop through every intermediate component. Examples include a theme or language selection.
+
+```jsx
+import { createContext, useContext, useState } from "react";
+
+const ThemeContext = createContext("light");
+
+function Toolbar() {
+  const theme = useContext(ThemeContext);
+  return <p>Current theme: {theme}</p>;
+}
+
+export default function App() {
+  const [theme, setTheme] = useState("light");
+
+  return (
+    <ThemeContext.Provider value={theme}>
+      <Toolbar />
+      <button onClick={() =>
+        setTheme(previous => previous === "light" ? "dark" : "light")
+      }>
+        Toggle theme
+      </button>
+    </ThemeContext.Provider>
+  );
+}
+```
+
+Context distributes values; it is not a replacement for all local state. For unrelated components with extensive shared state, a state management library may be useful later.
+
+### useReducer
+
+A **reducer** is a function that receives the current state and an action and returns the next state. `useReducer` can make state changes easier to follow when several related actions are involved.
+
+```jsx
+import { useReducer } from "react";
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "pass":
+      return { ...state, passed: state.passed + 1 };
+    case "fail":
+      return { ...state, failed: state.failed + 1 };
+    case "reset":
+      return { passed: 0, failed: 0 };
+    default:
+      throw new Error("Unknown action");
+  }
+}
+
+export default function App() {
+  const [state, dispatch] = useReducer(reducer, { passed: 0, failed: 0 });
+
+  return (
+    <>
+      <p>Passed: {state.passed}; Failed: {state.failed}</p>
+      <button onClick={() => dispatch({ type: "pass" })}>Pass</button>
+      <button onClick={() => dispatch({ type: "fail" })}>Fail</button>
+      <button onClick={() => dispatch({ type: "reset" })}>Reset</button>
+    </>
+  );
+}
+```
+
+Reducers should be pure and should not mutate the previous state.
+
+### Custom hooks
+
+A custom hook is a function whose name starts with use and that can call other hooks. It lets you reuse stateful behavior across components while each call maintains its own state.
+
+```jsx
+import { useState } from "react";
+
+function useToggle(initialValue = false) {
+  const [value, setValue] = useState(initialValue);
+  const toggle = () => setValue(previous => !previous);
+  return [value, toggle];
+}
+
+export default function App() {
+  const [visible, toggleVisible] = useToggle();
+
+  return (
+    <>
+      <button onClick={toggleVisible}>Show / hide details</button>
+      {visible && <p>Additional information about the movie.</p>}
+    </>
+  );
+}
+```
+
+### Styling React applications
+
+Ordinary CSS still works in React. Import a CSS stylesheet and refer to a class using className.
+
+**App.css**
+
+```css
+.movie-card {
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 10px;
+}
+```
+
+**App.jsx**
+
+```jsx
+import "./App.css";
+
+export default function App() {
+  return (
+    <article className="movie-card">
+      <h2>Amadeus</h2>
+      <p>1984</p>
+    </article>
+  );
+}
+```
+
+Inline styles use a JavaScript object, for example `style={{ backgroundColor: "white" }}`. CSS Modules, Tailwind CSS and component libraries are additional styling options, not requirements for React.
+
+### Modules and imports
+
+As applications grow, keep reusable components in their own files.
+
+**src/components/MovieCard.jsx**
+
+```jsx
+export default function MovieCard({ title }) {
+  return <h2>{title}</h2>;
+}
+```
+
+**src/App.jsx**
+
+```jsx
+import MovieCard from "./components/MovieCard";
+
+export default function App() {
+  return <MovieCard title="Amadeus" />;
+}
+```
+
+Vite resolves this relative component import. Named exports are also supported; their import syntax uses braces.
+
+### API calls with fetch and async/await
+
+React uses JavaScript's fetch API just like a traditional JavaScript application. It is important to handle loading, successful responses, empty results and errors. For a request made when a component appears, an effect can start the request and cancel it when no longer needed.
+
+```jsx
+import { useEffect, useState } from "react";
+
+export default function App() {
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadPosts() {
+      try {
+        const response = await fetch(
+          "https://jsonplaceholder.typicode.com/posts",
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) {
+          throw new Error("HTTP error: " + response.status);
+        }
+
+        const data = await response.json();
+        if (!Array.isArray(data)) {
+          throw new Error("Unexpected response");
+        }
+
+        if (!controller.signal.aborted) {
+          setPosts(data);
+        }
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          setError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadPosts();
+    return () => controller.abort();
+  }, []);
+
+  if (loading) return <p role="status">Loading...</p>;
+  if (error) return <p role="alert">{error}</p>;
+  if (posts.length === 0) return <p>No posts found.</p>;
+
+  return (
+    <ul>
+      {posts.slice(0, 5).map(post => (
+        <li key={post.id}>{post.title}</li>
+      ))}
+    </ul>
+  );
+}
+```
+
+This example requires an internet connection and the API to be available. It assumes the demo API returns posts with id and title properties; production code should also validate each item. A request triggered by a form submission can be made directly in the submit handler. Larger applications often use framework data loading or a library such as TanStack Query to manage caching, retries and request lifecycles.
+
+### React and a full-stack application
+
+React can act as the presentation layer in a full-stack architecture.
+
+```text
+User
+  |
+React front end (browser)
+  | HTTP request / JSON response
+Backend API (FastAPI or Express)
+  |
+Application logic
+  |
+PostgreSQL / external API
+```
+
+For example, a React interface for your RAG handbook project could send an uploaded document and question to a Python backend. The Python backend would continue handling parsing, chunking, embeddings, FAISS retrieval and response generation. React would display upload status, the user's question, the answer and any error messages.
+
+For different front-end and backend origins, configure CORS on the server or use an appropriate development proxy. Keep API secrets and database credentials on the server; front-end variables and bundled code are visible to users.
+
+### Routing and single-page applications
+
+A **single-page application** (SPA) can change its visible screen as the URL changes without requiring a new full HTML page from the server for every navigation. React itself does not include a full routing library.
+
+React Router is one popular option. Install it in your Vite project:
+
+```bash
+npm install react-router
+```
+
+**App.jsx**
+
+```jsx
+import {
+  BrowserRouter, Routes, Route, Link
+} from "react-router";
+
+function Home() {
+  return <h1>Home page</h1>;
+}
+
+function About() {
+  return <h1>About this application</h1>;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <nav>
+        <Link to="/">Home</Link>{" | "}
+        <Link to="/about">About</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="*" element={<h1>Page not found</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+```
+
+When deploying a browser-history SPA, configure the host to serve index.html for application routes. A client-side route is not a security boundary; protected backend endpoints still require authorization.
+
+### Using React with TypeScript
+
+TypeScript is particularly useful for defining component props, state and expected API data. Use the `react-ts` Vite template and the .tsx extension for components containing JSX.
+
+```tsx
+import { useState } from "react";
+import type { ChangeEvent } from "react";
+
+interface Movie {
+  id: number;
+  title: string;
+  year: number;
+}
+
+interface MovieCardProps {
+  movie: Movie;
+}
+
+function MovieCard({ movie }: MovieCardProps) {
+  return <p>{movie.title} ({movie.year})</p>;
+}
+
+export default function App() {
+  const [movies] = useState<Movie[]>([
+    { id: 1, title: "Amadeus", year: 1984 },
+    { id: 2, title: "Some Like It Hot", year: 1959 }
+  ]);
+  const [query, setQuery] = useState("");
+
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+    setQuery(event.currentTarget.value);
+  }
+
+  return (
+    <>
+      <input
+        aria-label="Search movies"
+        value={query}
+        onChange={handleChange}
+      />
+
+      {movies
+        .filter(movie =>
+          movie.title.toLowerCase().includes(query.toLowerCase())
+        )
+        .map(movie => <MovieCard key={movie.id} movie={movie} />)}
+    </>
+  );
+}
+```
+
+TypeScript can often infer a state type from its initial value. Specify a generic type when inference is insufficient, such as `useState<Movie[]>([])` for an initially empty movie list. Type annotations do not validate API data at runtime.
+
+### Performance and memoization
+
+React provides useMemo, useCallback and memo to avoid certain repeated calculations, changing function references or component renders. They are optimization tools, not something you need for every component. Measure the performance problem before applying them.
+
+```jsx
+import { useMemo, useState } from "react";
+
+const movies = ["Amadeus", "The Hobbit", "Some Like It Hot"];
+
+export default function App() {
+  const [query, setQuery] = useState("");
+
+  const matches = useMemo(() =>
+    movies.filter(movie =>
+      movie.toLowerCase().includes(query.toLowerCase())
+    ), [query]);
+
+  return (
+    <>
+      <input
+        aria-label="Filter movies"
+        value={query}
+        onChange={event => setQuery(event.target.value)}
+      />
+      <p>{matches.join(", ")}</p>
+    </>
+  );
+}
+```
+
+For three movies this optimization is unnecessary. It illustrates the syntax, which may be useful for genuinely expensive calculations on larger datasets.
+
+### Testing React applications
+
+For QA engineers, React applications are tested at several levels.
+
+| Type of test | What is tested | Common tools |
+| --- | --- | --- |
+| **Unit test** | Pure functions and isolated logic | Vitest, Jest |
+| **Component test** | Behavior of an individual component | React Testing Library |
+| **Integration test** | Interaction between components or with an API | Testing Library, MSW |
+| **End-to-end test** | Complete user journeys in a browser | Playwright, Cypress, Selenium |
+| **Accessibility test** | Keyboard access, labels, roles and other accessibility requirements | axe-core and manual checks |
+
+For example, the following component test uses Vitest and Testing Library. Install the dependencies:
+
+```bash
+npm install -D vitest jsdom @testing-library/react @testing-library/user-event
+```
+
+**src/Counter.jsx**
+
+```jsx
+import { useState } from "react";
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+  return (
+    <>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(c => c + 1)}>Increase</button>
+    </>
+  );
+}
+```
+
+**src/Counter.test.jsx**
+
+```jsx
+import { afterEach, expect, test } from "vitest";
+import { render, screen, cleanup } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import Counter from "./Counter";
+
+afterEach(cleanup);
+
+test("increases the count after a button click", async () => {
+  const user = userEvent.setup();
+  render(<Counter />);
+  await user.click(screen.getByRole("button", { name: "Increase" }));
+  expect(screen.getByText("Count: 1")).toBeTruthy();
+});
+```
+
+Run the test using the Vite React project configuration:
+
+```bash
+npx vitest run --environment jsdom
+```
+
+Test behavior from the user's perspective: interact with the rendered interface and check the observable result instead of relying on internal state or implementation details.
+
+### Putting it together: a QA test tracker
+
+This example combines components, props, state, form submission, array methods, controlled inputs, conditional rendering and derived data. It can run in src/App.jsx without additional libraries.
+
+```jsx
+import { useState } from "react";
+
+const initialTests = [
+  { id: 1, name: "Upload document", status: "Not Run" },
+  { id: 2, name: "Ask a question", status: "Not Run" }
+];
+
+function TestRow({ test, onStatusChange, onRemove }) {
+  return (
+    <tr>
+      <td>{test.name}</td>
+      <td>
+        <select
+          aria-label={"Status for " + test.name}
+          value={test.status}
+          onChange={event => onStatusChange(test.id, event.target.value)}
+        >
+          {["Not Run", "Pass", "Fail", "Blocked"].map(status => (
+            <option key={status} value={status}>{status}</option>
+          ))}
+        </select>
+      </td>
+      <td>
+        <button onClick={() => onRemove(test.id)}>Remove</button>
+      </td>
+    </tr>
+  );
+}
+
+export default function App() {
+  const [tests, setTests] = useState(initialTests);
+  const [name, setName] = useState("");
+  const [error, setError] = useState("");
+
+  const passed = tests.filter(test => test.status === "Pass").length;
+  const failed = tests.filter(test => test.status === "Fail").length;
+
+  function addTest(event) {
+    event.preventDefault();
+
+    if (!name.trim()) {
+      setError("Enter a test name.");
+      return;
+    }
+
+    const newTest = {
+      id: crypto.randomUUID(),
+      name: name.trim(),
+      status: "Not Run"
+    };
+
+    setTests(previous => [...previous, newTest]);
+    setName("");
+    setError("");
+  }
+
+  function updateStatus(id, status) {
+    setTests(previous => previous.map(test =>
+      test.id === id ? { ...test, status } : test
+    ));
+  }
+
+  function removeTest(id) {
+    setTests(previous => previous.filter(test => test.id !== id));
+  }
+
+  return (
+    <main>
+      <h1>QA Test Tracker</h1>
+
+      <form onSubmit={addTest}>
+        <label htmlFor="test-name">Test name:</label>
+        <input
+          id="test-name"
+          value={name}
+          onChange={event => setName(event.target.value)}
+        />
+        <button type="submit">Add test</button>
+        {error && <p role="alert">{error}</p>}
+      </form>
+
+      <p>Total: {tests.length} | Passed: {passed} | Failed: {failed}</p>
+
+      {tests.length === 0 ? (
+        <p>No tests available.</p>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Test</th>
+              <th scope="col">Status</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tests.map(test => (
+              <TestRow
+                key={test.id}
+                test={test}
+                onStatusChange={updateStatus}
+                onRemove={removeTest}
+              />
+            ))}
+          </tbody>
+        </table>
+      )}
+    </main>
+  );
+}
+```
+
+Run this on the local development server, which supports `crypto.randomUUID()` in a secure context such as `localhost`. State is stored in memory, so a refresh resets the tracker. Future enhancements could include persistent storage, filtering by status, API integration and automated tests.
+
+### Building the application
+
+Vite generates optimized files for deployment with the following command.
+
+```bash
+npm run build
+npm run preview
+```
+
+The build output is normally in **dist/**. The preview command helps inspect the production build locally; it is not a production hosting service. TypeScript projects generated by Vite normally include type checking in their build script; check package.json for the actual command.
+
+### Common React libraries and tools
+
+| Tool | Purpose |
+| --- | --- |
+| **Vite** | Development server and production build |
+| **React Router** | Routing and navigation |
+| **TanStack Query** | Server data caching and request management |
+| **Redux Toolkit / Zustand** | Shared application state |
+| **React Hook Form** | Form management |
+| **Zod** | Runtime validation |
+| **Material UI** | Prebuilt UI components |
+| **Vitest / React Testing Library** | Unit and component testing |
+| **Playwright / Cypress** | Browser automation and end-to-end testing |
+| **Next.js** | React-based framework with routing and server rendering capabilities |
+
+React is the core UI library; the tools listed here are optional additions. Start with React itself before adding extra dependencies.
+
+### Common beginner mistakes
+
+| Mistake | Better approach |
+| --- | --- |
+| Changing DOM elements manually | Update state and describe the UI in JSX |
+| Calling an event handler during rendering | Pass a function as the event handler |
+| Mutating state directly | Create a new object or array and use the setter |
+| Missing or unstable list keys | Use a stable ID from the data |
+| Calling ordinary hooks inside conditions | Call them at the top level |
+| Using effects to calculate derived state | Calculate from props or state during rendering |
+| Forgetting effect cleanup | Cancel requests, timers and subscriptions when needed |
+| Keeping secrets in the frontend | Store credentials on the backend |
+| Assuming TypeScript validates API data | Verify external values at runtime |
+| Adding too many libraries at the start | Learn the built-in features first |
+
+### Further reading
+
+- [React Learn](https://react.dev/learn) — official introductory tutorials.
+- [React: Synchronizing with Effects](https://react.dev/learn/synchronizing-with-effects) — effects and cleanup.
+- [React: Updating Arrays in State](https://react.dev/learn/updating-arrays-in-state) — immutable updates.
+- [React: Using TypeScript](https://react.dev/learn/typescript) — typed components and events.
+- [Vite: Getting Started](https://vite.dev/guide/) — project setup.
+- [React Router](https://reactrouter.com/) — navigation.
+- [Testing Library](https://testing-library.com/docs/react-testing-library/intro/) — component testing.
+
+## Advanced Python
+In the following sections, the topics will discuss using libraries and methods for advanced Python programs. The student is not expected to memorize all of the different libraries and methods used. However, there will be a table that displays some of the more often used libraries and methods with a brief description. After this, we will discuss a few of the most commonly used libraries and methods and present some code examples.
+
+### Importing to Python programs
+Use a **library** when you need your code to do something, such as read a CSV, validate input, or send an HTTP request. A **framework** also provides a structure for part or all of your application. The names in the second column are the distribution packages you install with `pip`.     
+    
+A **distribution package** is used when installing Python software with `pip`. You use an import package or module when bringing its code into a program. The names can differ. For example, you install `scikit-learn` and `import sklearn`.	`LangChain` is a good example of one project distributed through several packages. The pieces are installed as your project needs them.	
+
+Python also comes with a standard library. You can import these modules directly without installing them with `pip`.	
+
+Use an **AI model** when you want to classify text, turn it into embeddings, or generate an answer. You can load a trained model through a library, run it through an application such as **Ollama**, or call it through a provider’s API. In this context, a **Pydantic** model is a Python class that defines the expected structure of data.
+
+#### Python Libraries, Frameworks, and Tools
+| Library, framework, or tool | Install name | When you'd use it |
+| --- | --- | --- |
+| **Alembic** | alembic | Track and apply database schema changes, such as adding a column. |
+| **Asyncio** | Standard library | Write concurrent code using `async` and `await`, particularly for I/O-bound tasks. |
+| **Celery** | celery | Run jobs such as processing PDFs or sending email in background workers. |
+| **Chroma** | chromadb | Store and search embeddings alongside document text and metadata. |
+| **DSPy* | dspy | Build and optimize LLM workflows using examples and an evaluation metric. |
+| **FAISS** | faiss-cpu | Index and quickly search vectors on a CPU. |
+| **FastAPI** | fastapi | Build HTTP endpoints with input validation and interactive API documentation. |
+| **Hugging Face Accelerate** | accelerate | Manage which devices run PyTorch training, including setups with multiple GPUs. |
+| **Hugging Face Datasets** | datasets | Load and prepare data, such as IMDb reviews with training and test splits. |
+| **Hugging Face Evaluate** | evaluate | Compute evaluation metrics such as accuracy and F1. |
+| **Hugging Face Transformers** | transformers | Load tokenizers and pretrained models, run them, or fine-tune them. |
+| **Instructor** | instructor | Validate an LLM's structured response against fields defined with Pydantic. |
+| **Jinja** | Jinja2 | Fill a reusable template with data to generate HTML, emails, or prompts. |
+| **LangChain** | langchain | Connect language models, tools, and data sources in an application. |
+| **LangGraph** | langgraph | Build workflows that keep state, branch, or repeat steps. |
+| **Matplotlib** | matplotlib | Plot data or results, such as monthly sales or training loss. |
+| **NumPy** | numpy | Perform calculations on arrays, vectors, and matrices. |
+| **Ollama Python client** | ollama | Call a model through Ollama from Python. |
+| **pandas** | pandas | Load, clean, and summarize tabular data using a DataFrame. |
+| **Psycopg** | psycopg | Connect Python to PostgreSQL, run SQL queries, and read the results. |
+| **Pydantic** | pydantic | Validate and convert data using Python type hints, such as checking an incoming order. |
+| **Pydantic Settings** | pydantic-settings | Load and validate application settings from environment variables or `.env` files. |
+| **PyMongo** | pymongo | Read and write documents in MongoDB. |
+| **pypdf** | pypdf | Read PDFs and extract text for processing or search. |
+| **pytest** | pytest | Automate tests, such as checking how a FastAPI endpoint handles missing fields. |
+| **Python Dotenv** | python-dotenv | Load values from a `.env` file so your code can read them as environment variables. |
+| **PyTorch** | torch | Work with tensors and train or run machine learning models. |
+| **Requests / HTTPX** | requests / httpx | Call HTTP APIs from Python. HTTPX also supports async requests. |
+| **scikit-learn** | scikit-learn | Prepare data, train traditional machine learning models, and calculate metrics such as F1. |
+| **Sentence Transformers** | sentence-transformers | Run an embedding model that turns text into vectors for similarity search. |
+| **SQLAlchemy** | SQLAlchemy | Build SQL queries in Python or map database tables to Python classes. |
+
+#### LangChain Distribution Packages
+
+| Distribution package | Import name | When you'd use it |
+| --- | --- | --- |
+| langchain-core | langchain_core | Work with shared LangChain components such as prompts, messages, and documents. |
+| langchain-community | langchain_community | Use community integrations, such as LangChain's FAISS wrapper. |
+| langchain-text-splitters | langchain_text_splitters | Split documents into smaller chunks for retrieval. |
+| langchain-huggingface | langchain_huggingface | Connect Hugging Face components, such as embedding models, to LangChain. |
+
+#### Python Standard Library Modules
+
+| Standard-library module | When you'd use it |
+| --- | --- |
+| asyncio | Write concurrent code using `async` and `await`, particularly for I/O-bound tasks. |
+| csv | Read or write CSV files. |
+| json | Convert between JSON text and Python values. |
+| logging | Record application activity, warnings, and errors. |
+| os | Access environment variables and other operating system features. |
+| pathlib | Work with file and folder paths, such as finding all Markdown files in `docs/`. |
+
+#### AI Models and Model Families
+
+| Model or model family | When you'd use it |
+| --- | --- |
+| all-MiniLM-L6-v2 | Turn text into embeddings so you can search for passages with similar meaning. |
+| BERT / DistilBERT | Understand text. A version fine-tuned for sentiment analysis can classify an IMDb review as positive or negative. DistilBERT is a smaller model derived from BERT. |
+| Llama / Qwen / Gemma | Use instruction-tuned models from these families to answer questions, summarize text, or generate replies. Compatible versions can run locally through Ollama. |
+| paraphrase-multilingual-MiniLM-L12-v2 | Create embeddings for multilingual search. You could test it with English and Hebrew documents. |
+
+#### General AI and Development Terminology
+
+| Term | What it refers to |
+| --- | --- |
+| LLM model providers | Companies or services, such as OpenAI, Anthropic, and Google, that make models available through APIs. |
+| LLM frameworks | A category of software for building LLM applications. LangChain and LlamaIndex are examples. |
+| Vector databases | Systems that store and search embeddings along with related data. Chroma is an example. FAISS is a library for vector similarity search. |
+| Observability | The practice of using logs, metrics, and traces to see what your application did, such as which passages it retrieved and how long a model call took. |
+| PDF parsers | A category of tools for extracting content from PDFs. pypdf and pdfplumber are examples. Scanned pages usually need OCR (Optical Character Recognition) to recover the text. |
