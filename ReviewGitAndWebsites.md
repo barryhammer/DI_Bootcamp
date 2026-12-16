@@ -84,3 +84,28 @@ https://glama.ai/blog/2024-11-25-model-context-protocol-quickstart
 
 ## Claude can use your SQLite Database
 https://www.youtube.com/watch?v=wxCCzo9dGj0
+
+## Colab CLI
+https://github.com/googlecolab/google-colab-cli
+Google Colab CLI turns your local terminal into a direct control center for Google Colab's cloud CPUs, GPUs, and TPUs, letting you offload heavy computing without opening a web browser.
+- One-Shot Ephemeral Jobs. Run a local Python script on a cloud GPU with a single command (colab run script.py). It automatically spins up a VM, executes the code, streams outputs back to your terminal, and tears down the runtime when finished to save compute units. You can even use it as a script shebang (#!/usr/bin/env -S colab run --gpu T4).
+- Interactive & Persistent Sessions. Keep a named runtime alive (colab new -s work) for multi-step workflows, drop into a remote interactive Python REPL (colab console / colab repl), or open an SSH shell with port forwarding (colab ssh).
+- File & Artifact Management. Transfer datasets up (colab upload) and pull trained model weights, generated media, or results back to your machine (colab download).
+- Workspace Automation. Mount your Google Drive (colab drivemount), authenticate Google Cloud services like BigQuery (colab auth), and install dependencies rapidly using uv (colab install).
+- Local AI & Machine Learning. Fine-tune LLMs (like Gemma) or run heavy embedding and speech-to-text models (like Whisper) from a lightweight laptop without draining your battery or heating up your machine.
+### Using uv (recommended)
+uv tool install google-colab-cli
+
+### Using pip
+pip install google-colab-cli
+
+### Google Antigravity Plugin
+agy plugin install https://github.com/googlecolab/google-colab-cli
+
+### Quick Start
+1. Provision a new session
+`colab new`
+2. Execute code from stdin
+`echo 'print("Hello from Google Colab!")' | colab exec`
+3. Stop and release the VM resource
+`colab stop`
